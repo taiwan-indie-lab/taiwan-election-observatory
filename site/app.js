@@ -266,7 +266,7 @@ function renderVoters() {
     <div class="coef">${Object.entries(CN).map(([k, [n, u]]) => `<div>${n}<b style="color:${rc[k] >= 0 ? "var(--dpp)" : "var(--kmt)"}">${rc[k] > 0 ? "+" : ""}${fmt(rc[k], k === "south" || k === "kinma" ? 1 : 2)}</b><span class="hint" style="margin:0">${u}</span></div>`).join("")}</div>
     <div class="table-scroll"><table><tr><th>縣市</th><th>65+</th><th>客家</th><th>原住民</th><th>結構預期傾向</th><th>實際綜合傾向</th><th>超額表現</th></tr>
     ${rows.map(x => `<tr><td>${x.c.name}</td><td>${fmt(x.d.age65, 1)}%</td><td>${fmt(x.d.hakka, 0)}%</td><td>${fmt(x.d.indigenous, 1)}%</td><td>${sg(x.r.fitted)}</td><td>${sg(F.county_pvi[x.c.id])}</td><td><b>${sg(x.r.residual)}</b></td></tr>`).join("")}</table></div>
-    <p class="hint">「超額表現」＝實際傾向減去人口結構預期，代表人口結構以外的因素（地方經營、派系、候選人）。例如宜蘭比結構預期更偏綠、嘉義市與花蓮更偏藍。只有 22 個樣本、6 個變數，可能過度配適，請把係數視為描述而非因果。客家、原住民與部分高齡比例為近似值（標示見 data/demographics.json）。</p>`;
+    <p class="hint">「超額表現」＝實際傾向減去人口結構預期，代表人口結構以外的因素（地方經營、派系、候選人）。例如宜蘭比結構預期更偏綠、嘉義市與花蓮更偏藍。只有 22 個樣本、6 個變數，可能過度配適，請把係數視為描述而非因果。資料皆為官方數字：高齡與原住民比例為內政部戶政司 2025 年 12 月底，客家比例為客委會 110 年調查。</p>`;
 }
 
 // ---------- v1.1 結構模擬：戰場與縣市結構指數 ----------

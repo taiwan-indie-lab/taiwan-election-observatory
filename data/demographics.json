@@ -1,37 +1,40 @@
 {
- "_note": "選民結構資料。verified=已在公開報導/官方發布中查到；approx=依過往官方調查與趨勢的近似值，待以 data.gov.tw 開放資料覆核（每日任務會逐步補正）。 高齡比例 22 縣市為內政部戶政司 114 年 12 月底村里單一年齡人口（ODRP014）加總之官方數字；客家比例 22 縣市已改為客委會 110 年調查官方數字；原住民比例花蓮、屏東、台東為內政部 114 年底官方數字。",
+ "_note": "選民結構資料，三項欄位 22 縣市皆為官方數字：高齡比例與原住民比例為內政部戶政司 114 年 12 月底村里資料加總（ODRP014 單一年齡人口、ODRP018 原住民人口）；客家比例為客委會 110 年全國客家人口調查。",
  "county": {
   "TPE": {
    "age65": 24.18,
    "hakka": 17.4,
-   "indigenous": 0.7,
+   "indigenous": 0.79,
    "v": [
     "age65",
-    "hakka"
+    "hakka",
+    "indigenous"
    ]
   },
   "NTPC": {
    "age65": 19.95,
    "hakka": 16.7,
-   "indigenous": 1.4,
+   "indigenous": 1.6,
    "v": [
     "age65",
-    "hakka"
+    "hakka",
+    "indigenous"
    ]
   },
   "KEE": {
    "age65": 22.28,
    "hakka": 12.5,
-   "indigenous": 2.6,
+   "indigenous": 2.87,
    "v": [
     "age65",
-    "hakka"
+    "hakka",
+    "indigenous"
    ]
   },
   "TYN": {
    "age65": 16.72,
    "hakka": 39.9,
-   "indigenous": 3.9,
+   "indigenous": 3.83,
    "v": [
     "age65",
     "hakka",
@@ -41,115 +44,127 @@
   "YIL": {
    "age65": 20.77,
    "hakka": 7.7,
-   "indigenous": 3.7,
+   "indigenous": 4.38,
    "v": [
     "age65",
-    "hakka"
+    "hakka",
+    "indigenous"
    ]
   },
   "HSC": {
    "age65": 16.16,
    "hakka": 30.3,
-   "indigenous": 0.9,
+   "indigenous": 1.18,
    "v": [
     "age65",
-    "hakka"
+    "hakka",
+    "indigenous"
    ]
   },
   "HSZ": {
    "age65": 15.08,
    "hakka": 67.8,
-   "indigenous": 3.7,
+   "indigenous": 3.94,
    "v": [
     "age65",
-    "hakka"
+    "hakka",
+    "indigenous"
    ]
   },
   "MIA": {
    "age65": 20.23,
    "hakka": 62.5,
-   "indigenous": 2.1,
+   "indigenous": 2.37,
    "v": [
     "age65",
-    "hakka"
+    "hakka",
+    "indigenous"
    ]
   },
   "TXG": {
    "age65": 17.4,
    "hakka": 17.5,
-   "indigenous": 1.3,
+   "indigenous": 1.47,
    "v": [
     "age65",
-    "hakka"
+    "hakka",
+    "indigenous"
    ]
   },
   "CHA": {
    "age65": 20.37,
    "hakka": 7.8,
-   "indigenous": 0.5,
+   "indigenous": 0.61,
    "v": [
     "age65",
-    "hakka"
+    "hakka",
+    "indigenous"
    ]
   },
   "NAN": {
    "age65": 22.66,
    "hakka": 12.3,
-   "indigenous": 5.9,
+   "indigenous": 6.44,
    "v": [
     "age65",
-    "hakka"
+    "hakka",
+    "indigenous"
    ]
   },
   "YUN": {
    "age65": 21.76,
    "hakka": 8.5,
-   "indigenous": 0.3,
+   "indigenous": 0.55,
    "v": [
     "age65",
-    "hakka"
+    "hakka",
+    "indigenous"
    ]
   },
   "CYI": {
    "age65": 19.9,
    "hakka": 9.1,
-   "indigenous": 0.4,
+   "indigenous": 0.55,
    "v": [
     "age65",
-    "hakka"
+    "hakka",
+    "indigenous"
    ]
   },
   "CYQ": {
    "age65": 24.11,
    "hakka": 8.3,
-   "indigenous": 1.2,
+   "indigenous": 1.35,
    "v": [
     "age65",
-    "hakka"
+    "hakka",
+    "indigenous"
    ]
   },
   "TNN": {
    "age65": 20.48,
    "hakka": 7.1,
-   "indigenous": 0.5,
+   "indigenous": 0.6,
    "v": [
     "age65",
-    "hakka"
+    "hakka",
+    "indigenous"
    ]
   },
   "KHH": {
    "age65": 20.79,
    "hakka": 14.7,
-   "indigenous": 1.3,
+   "indigenous": 1.52,
    "v": [
     "age65",
-    "hakka"
+    "hakka",
+    "indigenous"
    ]
   },
   "PIF": {
    "age65": 21.84,
    "hakka": 23.1,
-   "indigenous": 8.1,
+   "indigenous": 8.07,
    "v": [
     "age65",
     "hakka",
@@ -159,7 +174,7 @@
   "HUA": {
    "age65": 21.52,
    "hakka": 34.2,
-   "indigenous": 30.3,
+   "indigenous": 30.35,
    "v": [
     "age65",
     "hakka",
@@ -169,7 +184,7 @@
   "TTT": {
    "age65": 20.93,
    "hakka": 20.6,
-   "indigenous": 38.1,
+   "indigenous": 38.09,
    "v": [
     "age65",
     "hakka",
@@ -179,28 +194,31 @@
   "PEN": {
    "age65": 21.03,
    "hakka": 9.5,
-   "indigenous": 0.4,
+   "indigenous": 0.78,
    "v": [
     "age65",
-    "hakka"
+    "hakka",
+    "indigenous"
    ]
   },
   "KIN": {
    "age65": 19.69,
    "hakka": 16.5,
-   "indigenous": 0.5,
+   "indigenous": 1.0,
    "v": [
     "age65",
-    "hakka"
+    "hakka",
+    "indigenous"
    ]
   },
   "LIE": {
    "age65": 17.14,
    "hakka": 16.0,
-   "indigenous": 0.5,
+   "indigenous": 2.47,
    "v": [
     "age65",
-    "hakka"
+    "hakka",
+    "indigenous"
    ]
   }
  },
@@ -214,8 +232,8 @@
   "indigenous": {
    "value": 2.7,
    "as_of": "2025-12",
-   "source": "內政部統計處",
-   "url": "https://www.moi.gov.tw/News_Content.aspx?n=2905&s=336847"
+   "source": "內政部戶政司 村里原住民人口（ODRP018，114年12月，計 629,456 人）",
+   "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP018/11412"
   },
   "hakka": {
    "value": 19.8,

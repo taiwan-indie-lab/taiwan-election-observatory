@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T23:08:44",
+  "generated": "2026-11-29T23:28:56",
   "as_of": "2026-11-29",
   "model_version": "v1.6",
   "signals": {
@@ -892,104 +892,104 @@
     },
     "regression": {
       "coef": {
-        "const": 6.17,
+        "const": 6.23,
         "age65": -0.245,
         "hakka": -0.114,
-        "indigenous": -0.33,
-        "south": 6.81,
-        "kinma": -25.31
+        "indigenous": -0.331,
+        "south": 6.79,
+        "kinma": -25.14
       },
       "r2_weighted": 0.934,
       "n": 22
     },
     "county": {
       "TPE": {
-        "fitted": -1.97,
-        "residual": -0.13
+        "fitted": -1.93,
+        "residual": -0.16
       },
       "NTPC": {
-        "fitted": -1.08,
-        "residual": 0.25
+        "fitted": -1.09,
+        "residual": 0.26
       },
       "KEE": {
-        "fitted": -1.57,
-        "residual": -1.64
+        "fitted": -1.6,
+        "residual": -1.61
       },
       "TYN": {
-        "fitted": -3.75,
-        "residual": 0.93
+        "fitted": -3.69,
+        "residual": 0.87
       },
       "YIL": {
-        "fitted": -1.02,
-        "residual": 5.01
+        "fitted": -1.18,
+        "residual": 5.17
       },
       "HSC": {
-        "fitted": -1.53,
-        "residual": -0.96
+        "fitted": -1.58,
+        "residual": -0.92
       },
       "HSZ": {
-        "fitted": -6.45,
-        "residual": -1.25
+        "fitted": -6.51,
+        "residual": -1.19
       },
       "MIA": {
-        "fitted": -6.58,
-        "residual": 0.1
+        "fitted": -6.65,
+        "residual": 0.17
       },
       "TXG": {
         "fitted": -0.51,
         "residual": -0.14
       },
       "CHA": {
-        "fitted": 0.12,
-        "residual": -1.05
+        "fitted": 0.15,
+        "residual": -1.08
       },
       "NAN": {
-        "fitted": -2.73,
-        "residual": -2.01
+        "fitted": -2.85,
+        "residual": -1.89
       },
       "YUN": {
-        "fitted": 6.57,
-        "residual": -1.28
+        "fitted": 6.55,
+        "residual": -1.26
       },
       "CYI": {
         "fitted": 6.93,
-        "residual": -4.74
+        "residual": -4.75
       },
       "CYQ": {
-        "fitted": 5.72,
+        "fitted": 5.73,
         "residual": 2.37
       },
       "TNN": {
-        "fitted": 6.98,
-        "residual": 0.83
+        "fitted": 7.0,
+        "residual": 0.81
       },
       "KHH": {
-        "fitted": 5.78,
-        "residual": -0.8
+        "fitted": 5.75,
+        "residual": -0.78
       },
       "PIF": {
-        "fitted": 2.33,
-        "residual": 1.87
+        "fitted": 2.37,
+        "residual": 1.83
       },
       "HUA": {
-        "fitted": -12.98,
-        "residual": -1.57
+        "fitted": -12.99,
+        "residual": -1.56
       },
       "TTT": {
-        "fitted": -13.86,
-        "residual": -0.22
+        "fitted": -13.85,
+        "residual": -0.23
       },
       "PEN": {
-        "fitted": -0.2,
-        "residual": 0.15
+        "fitted": -0.26,
+        "residual": 0.2
       },
       "KIN": {
-        "fitted": -26.01,
-        "residual": 0.34
+        "fitted": -25.94,
+        "residual": 0.26
       },
       "LIE": {
-        "fitted": -25.33,
-        "residual": -1.98
+        "fitted": -25.75,
+        "residual": -1.56
       }
     }
   },
