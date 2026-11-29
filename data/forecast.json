@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T16:29:43",
+  "generated": "2026-11-29T17:03:24",
   "as_of": "2026-11-29",
   "model_version": "v1.2",
   "signals": {
@@ -24,26 +24,26 @@
       "dpp_two_party_p10": 44.35,
       "dpp_two_party_p90": 53.25,
       "county_dpp_prob": {
-        "TPE": 21.3,
-        "NTPC": 28.1,
-        "KEE": 11.2,
-        "TYN": 17.2,
-        "YIL": 71.0,
-        "HSC": 11.2,
-        "HSZ": 3.3,
-        "MIA": 1.7,
-        "TXG": 31.2,
-        "CHA": 44.4,
-        "NAN": 10.1,
-        "YUN": 76.4,
-        "CYI": 64.2,
-        "CYQ": 93.3,
-        "TNN": 92.6,
-        "KHH": 85.8,
-        "PIF": 83.7,
+        "TPE": 21.4,
+        "NTPC": 31.3,
+        "KEE": 13.7,
+        "TYN": 16.1,
+        "YIL": 73.6,
+        "HSC": 15.6,
+        "HSZ": 4.7,
+        "MIA": 1.5,
+        "TXG": 35.0,
+        "CHA": 32.9,
+        "NAN": 9.1,
+        "YUN": 70.1,
+        "CYI": 61.0,
+        "CYQ": 87.9,
+        "TNN": 93.3,
+        "KHH": 84.8,
+        "PIF": 82.4,
         "HUA": 0.0,
-        "TTT": 0.6,
-        "PEN": 28.5,
+        "TTT": 0.2,
+        "PEN": 28.7,
         "KIN": 0.0,
         "LIE": 0.0
       },
@@ -60,26 +60,26 @@
       "dpp_two_party_p10": 44.92,
       "dpp_two_party_p90": 53.96,
       "county_dpp_prob": {
-        "TPE": 26.4,
-        "NTPC": 33.8,
-        "KEE": 15.0,
-        "TYN": 22.2,
-        "YIL": 75.7,
-        "HSC": 14.8,
-        "HSZ": 4.8,
-        "MIA": 2.5,
-        "TXG": 36.8,
-        "CHA": 50.1,
-        "NAN": 13.5,
-        "YUN": 80.1,
-        "CYI": 69.4,
-        "CYQ": 95.0,
-        "TNN": 94.1,
-        "KHH": 88.6,
-        "PIF": 86.9,
+        "TPE": 26.6,
+        "NTPC": 37.2,
+        "KEE": 17.8,
+        "TYN": 21.0,
+        "YIL": 77.8,
+        "HSC": 19.8,
+        "HSZ": 6.7,
+        "MIA": 2.3,
+        "TXG": 40.6,
+        "CHA": 38.4,
+        "NAN": 12.2,
+        "YUN": 74.7,
+        "CYI": 66.3,
+        "CYQ": 90.2,
+        "TNN": 94.7,
+        "KHH": 87.9,
+        "PIF": 85.9,
         "HUA": 0.0,
-        "TTT": 0.7,
-        "PEN": 34.0,
+        "TTT": 0.3,
+        "PEN": 34.3,
         "KIN": 0.0,
         "LIE": 0.0
       },
@@ -96,26 +96,26 @@
       "dpp_two_party_p10": 46.13,
       "dpp_two_party_p90": 55.08,
       "county_dpp_prob": {
-        "TPE": 34.8,
-        "NTPC": 43.2,
-        "KEE": 22.0,
-        "TYN": 31.1,
-        "YIL": 83.2,
-        "HSC": 21.8,
-        "HSZ": 8.3,
-        "MIA": 4.5,
-        "TXG": 47.0,
-        "CHA": 61.3,
-        "NAN": 19.7,
-        "YUN": 86.8,
-        "CYI": 78.0,
-        "CYQ": 97.2,
-        "TNN": 96.9,
-        "KHH": 93.0,
-        "PIF": 91.9,
+        "TPE": 35.0,
+        "NTPC": 47.0,
+        "KEE": 25.5,
+        "TYN": 29.7,
+        "YIL": 84.8,
+        "HSC": 27.9,
+        "HSZ": 10.8,
+        "MIA": 4.2,
+        "TXG": 51.0,
+        "CHA": 49.1,
+        "NAN": 18.0,
+        "YUN": 82.3,
+        "CYI": 75.4,
+        "CYQ": 94.3,
+        "TNN": 97.2,
+        "KHH": 92.4,
+        "PIF": 91.0,
         "HUA": 0.1,
-        "TTT": 1.7,
-        "PEN": 44.6,
+        "TTT": 0.6,
+        "PEN": 45.0,
         "KIN": 0.0,
         "LIE": 0.0
       },
@@ -132,26 +132,26 @@
       "dpp_two_party_p10": 47.83,
       "dpp_two_party_p90": 56.82,
       "county_dpp_prob": {
-        "TPE": 50.5,
-        "NTPC": 59.4,
-        "KEE": 35.3,
-        "TYN": 45.3,
-        "YIL": 91.5,
-        "HSC": 35.0,
-        "HSZ": 16.3,
-        "MIA": 9.9,
-        "TXG": 62.5,
-        "CHA": 75.0,
-        "NAN": 32.4,
-        "YUN": 93.8,
-        "CYI": 88.3,
-        "CYQ": 98.9,
-        "TNN": 98.7,
-        "KHH": 97.1,
-        "PIF": 96.5,
+        "TPE": 50.7,
+        "NTPC": 63.0,
+        "KEE": 39.6,
+        "TYN": 43.8,
+        "YIL": 92.7,
+        "HSC": 42.6,
+        "HSZ": 19.9,
+        "MIA": 9.3,
+        "TXG": 66.3,
+        "CHA": 64.7,
+        "NAN": 30.2,
+        "YUN": 90.9,
+        "CYI": 86.4,
+        "CYQ": 97.6,
+        "TNN": 98.9,
+        "KHH": 96.8,
+        "PIF": 96.0,
         "HUA": 0.3,
-        "TTT": 4.0,
-        "PEN": 60.0,
+        "TTT": 1.7,
+        "PEN": 60.4,
         "KIN": 0.0,
         "LIE": 0.0
       },
@@ -168,26 +168,26 @@
       "dpp_two_party_p10": 48.3,
       "dpp_two_party_p90": 58.98,
       "county_dpp_prob": {
-        "TPE": 57.8,
-        "NTPC": 65.6,
-        "KEE": 41.9,
-        "TYN": 52.1,
-        "YIL": 93.8,
-        "HSC": 42.0,
-        "HSZ": 20.8,
-        "MIA": 13.4,
-        "TXG": 69.1,
-        "CHA": 80.1,
-        "NAN": 39.1,
-        "YUN": 95.2,
-        "CYI": 91.2,
-        "CYQ": 99.4,
+        "TPE": 57.9,
+        "NTPC": 69.1,
+        "KEE": 46.3,
+        "TYN": 50.5,
+        "YIL": 94.5,
+        "HSC": 49.8,
+        "HSZ": 25.1,
+        "MIA": 12.7,
+        "TXG": 72.6,
+        "CHA": 71.1,
+        "NAN": 36.7,
+        "YUN": 93.1,
+        "CYI": 89.8,
+        "CYQ": 98.2,
         "TNN": 99.2,
-        "KHH": 98.0,
-        "PIF": 97.5,
+        "KHH": 97.7,
+        "PIF": 97.2,
         "HUA": 0.5,
-        "TTT": 6.0,
-        "PEN": 67.2,
+        "TTT": 2.7,
+        "PEN": 67.6,
         "KIN": 0.0,
         "LIE": 0.0
       },
@@ -204,26 +204,26 @@
       "dpp_two_party_p10": 47.37,
       "dpp_two_party_p90": 58.27,
       "county_dpp_prob": {
-        "TPE": 51.1,
-        "NTPC": 59.2,
-        "KEE": 35.4,
-        "TYN": 45.8,
-        "YIL": 91.1,
-        "HSC": 36.1,
-        "HSZ": 16.5,
-        "MIA": 10.6,
-        "TXG": 62.7,
-        "CHA": 75.0,
-        "NAN": 33.0,
-        "YUN": 93.2,
-        "CYI": 88.1,
-        "CYQ": 98.9,
-        "TNN": 98.5,
-        "KHH": 97.0,
-        "PIF": 96.2,
+        "TPE": 51.3,
+        "NTPC": 63.0,
+        "KEE": 39.8,
+        "TYN": 44.1,
+        "YIL": 92.2,
+        "HSC": 43.6,
+        "HSZ": 20.5,
+        "MIA": 10.0,
+        "TXG": 66.5,
+        "CHA": 64.7,
+        "NAN": 30.9,
+        "YUN": 90.5,
+        "CYI": 86.4,
+        "CYQ": 97.6,
+        "TNN": 98.7,
+        "KHH": 96.7,
+        "PIF": 95.7,
         "HUA": 0.4,
-        "TTT": 4.3,
-        "PEN": 60.1,
+        "TTT": 1.7,
+        "PEN": 60.5,
         "KIN": 0.0,
         "LIE": 0.0
       },
@@ -236,37 +236,37 @@
     }
   ],
   "county_pvi": {
-    "TPE": -2.22,
-    "NTPC": -1.31,
-    "KEE": -3.97,
-    "TYN": -2.81,
-    "YIL": 3.57,
-    "HSC": -3.97,
-    "HSZ": -6.59,
-    "MIA": -7.84,
-    "TXG": -0.93,
-    "CHA": 0.61,
-    "NAN": -4.26,
-    "YUN": 4.23,
-    "CYI": 2.79,
-    "CYQ": 7.69,
-    "TNN": 7.35,
-    "KHH": 5.77,
-    "PIF": 5.44,
-    "HUA": -14.06,
-    "TTT": -9.86,
-    "PEN": -1.21,
-    "KIN": -30.57,
-    "LIE": -28.94
+    "TPE": -2.19,
+    "NTPC": -0.88,
+    "KEE": -3.48,
+    "TYN": -2.98,
+    "YIL": 3.9,
+    "HSC": -3.11,
+    "HSZ": -5.96,
+    "MIA": -7.99,
+    "TXG": -0.48,
+    "CHA": -0.68,
+    "NAN": -4.52,
+    "YUN": 3.43,
+    "CYI": 2.42,
+    "CYQ": 6.21,
+    "TNN": 7.56,
+    "KHH": 5.59,
+    "PIF": 5.21,
+    "HUA": -14.0,
+    "TTT": -11.43,
+    "PEN": -1.17,
+    "KIN": -30.66,
+    "LIE": -27.29
   },
   "county_detail": {
     "TPE": {
       "components": {
-        "pvi24": -2.68,
+        "pvi24": -2.66,
         "mayor26": -2.33,
         "council26": -0.64
       },
-      "lean": -2.22,
+      "lean": -2.19,
       "electorate_10k": 148.5,
       "margin2026": 8.03,
       "median_dpp_by_matchup": {
@@ -275,320 +275,320 @@
         "lai_han_unified": 48.4,
         "lai_cheng_unified": 50.1
       },
-      "battleground": 78.4
+      "battleground": 79.0
     },
     "NTPC": {
       "components": {
-        "pvi24": -2.12,
+        "pvi24": -1.44,
         "mayor26": -1.05,
         "council26": 1.07
       },
-      "lean": -1.31,
+      "lean": -0.88,
       "electorate_10k": 215.6,
       "margin2026": 2.96,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 47.5,
-        "lai_lu_unified": 48.2,
-        "lai_han_unified": 49.3,
-        "lai_cheng_unified": 51.0
+        "lai_chiang_unified": 47.9,
+        "lai_lu_unified": 48.6,
+        "lai_han_unified": 49.7,
+        "lai_cheng_unified": 51.4
       },
-      "battleground": 145.8
+      "battleground": 160.4
     },
     "KEE": {
       "components": {
-        "pvi24": -6.11,
+        "pvi24": -5.32,
         "mayor26": -1.23,
         "council26": -0.42
       },
-      "lean": -3.97,
+      "lean": -3.48,
       "electorate_10k": 18.9,
       "margin2026": 3.65,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 44.8,
-        "lai_lu_unified": 45.5,
-        "lai_han_unified": 46.6,
-        "lai_cheng_unified": 48.3
+        "lai_chiang_unified": 45.3,
+        "lai_lu_unified": 46.0,
+        "lai_han_unified": 47.1,
+        "lai_cheng_unified": 48.8
       },
-      "battleground": 5.7
+      "battleground": 6.7
     },
     "TYN": {
       "components": {
-        "pvi24": -3.27,
+        "pvi24": -3.58,
         "mayor26": -3.15,
         "council26": -0.84
       },
-      "lean": -2.81,
+      "lean": -2.98,
       "electorate_10k": 116.9,
       "margin2026": 11.36,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 46.0,
-        "lai_lu_unified": 46.7,
-        "lai_han_unified": 47.8,
-        "lai_cheng_unified": 49.5
+        "lai_chiang_unified": 45.8,
+        "lai_lu_unified": 46.5,
+        "lai_han_unified": 47.6,
+        "lai_cheng_unified": 49.3
       },
-      "battleground": 51.9
+      "battleground": 49.1
     },
     "YIL": {
       "components": {
-        "pvi24": 4.48,
+        "pvi24": 4.99,
         "mayor26": 2.09,
         "council26": 1.98
       },
-      "lean": 3.57,
+      "lean": 3.9,
       "electorate_10k": 24.5,
       "margin2026": 9.41,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 52.3,
-        "lai_lu_unified": 53.0,
-        "lai_han_unified": 54.1,
-        "lai_cheng_unified": 55.8
+        "lai_chiang_unified": 52.7,
+        "lai_lu_unified": 53.4,
+        "lai_han_unified": 54.5,
+        "lai_cheng_unified": 56.2
       },
-      "battleground": 11.9
+      "battleground": 10.9
     },
     "HSC": {
       "components": {
-        "pvi24": -4.36,
+        "pvi24": -2.96,
         "mayor26": -4.88,
         "council26": -1.31
       },
-      "lean": -3.97,
+      "lean": -3.11,
       "electorate_10k": 23.9,
       "margin2026": 17.74,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 44.8,
-        "lai_lu_unified": 45.5,
-        "lai_han_unified": 46.6,
-        "lai_cheng_unified": 48.3
+        "lai_chiang_unified": 45.7,
+        "lai_lu_unified": 46.4,
+        "lai_han_unified": 47.5,
+        "lai_cheng_unified": 49.2
       },
-      "battleground": 7.1
+      "battleground": 9.5
     },
     "HSZ": {
       "components": {
-        "pvi24": -11.41,
+        "pvi24": -10.4,
         "mayor26": 4.03,
         "council26": -5.42
       },
-      "lean": -6.59,
+      "lean": -5.96,
       "electorate_10k": 31.7,
       "margin2026": 16.97,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 42.2,
-        "lai_lu_unified": 42.9,
-        "lai_han_unified": 44.0,
-        "lai_cheng_unified": 45.7
+        "lai_chiang_unified": 42.8,
+        "lai_lu_unified": 43.5,
+        "lai_han_unified": 44.6,
+        "lai_cheng_unified": 46.3
       },
-      "battleground": 3.0
+      "battleground": 4.2
     },
     "MIA": {
       "components": {
-        "pvi24": -10.29,
+        "pvi24": -10.56,
         "mayor26": -6.42,
         "council26": -0.84
       },
-      "lean": -7.84,
+      "lean": -7.99,
       "electorate_10k": 28.6,
       "margin2026": 24.42,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 40.9,
-        "lai_lu_unified": 41.6,
-        "lai_han_unified": 42.7,
-        "lai_cheng_unified": 44.4
+        "lai_chiang_unified": 40.8,
+        "lai_lu_unified": 41.5,
+        "lai_han_unified": 42.6,
+        "lai_cheng_unified": 44.3
       },
-      "battleground": 1.4
+      "battleground": 1.3
     },
     "TXG": {
       "components": {
-        "pvi24": -2.05,
+        "pvi24": -1.33,
         "mayor26": 0.27,
         "council26": 1.09
       },
-      "lean": -0.93,
+      "lean": -0.48,
       "electorate_10k": 155.0,
       "margin2026": 2.29,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 47.8,
-        "lai_lu_unified": 48.5,
-        "lai_han_unified": 49.6,
-        "lai_cheng_unified": 51.3
+        "lai_chiang_unified": 48.3,
+        "lai_lu_unified": 49.0,
+        "lai_han_unified": 50.1,
+        "lai_cheng_unified": 51.8
       },
-      "battleground": 114.0
+      "battleground": 125.8
     },
     "CHA": {
       "components": {
-        "pvi24": 1.08,
+        "pvi24": -1.1,
         "mayor26": 1.25,
         "council26": -2.74
       },
-      "lean": 0.61,
+      "lean": -0.68,
       "electorate_10k": 66.7,
       "margin2026": 5.45,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 49.4,
-        "lai_lu_unified": 50.1,
-        "lai_han_unified": 51.2,
-        "lai_cheng_unified": 52.9
+        "lai_chiang_unified": 48.1,
+        "lai_lu_unified": 48.8,
+        "lai_han_unified": 49.9,
+        "lai_cheng_unified": 51.6
       },
-      "battleground": 66.6
+      "battleground": 51.2
     },
     "NAN": {
       "components": {
-        "pvi24": -3.79,
+        "pvi24": -4.25,
         "mayor26": -6.56,
         "council26": -2.74
       },
-      "lean": -4.26,
+      "lean": -4.52,
       "electorate_10k": 27.0,
       "margin2026": 25.0,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 44.5,
-        "lai_lu_unified": 45.2,
-        "lai_han_unified": 46.3,
-        "lai_cheng_unified": 48.0
+        "lai_chiang_unified": 44.3,
+        "lai_lu_unified": 45.0,
+        "lai_han_unified": 46.1,
+        "lai_cheng_unified": 47.8
       },
-      "battleground": 7.3
+      "battleground": 6.6
     },
     "YUN": {
       "components": {
-        "pvi24": 6.11,
+        "pvi24": 4.74,
         "mayor26": -0.3,
         "council26": 3.83
       },
-      "lean": 4.23,
+      "lean": 3.43,
       "electorate_10k": 36.9,
       "margin2026": 0.05,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 53.0,
-        "lai_lu_unified": 53.7,
-        "lai_han_unified": 54.8,
-        "lai_cheng_unified": 56.5
+        "lai_chiang_unified": 52.2,
+        "lai_lu_unified": 52.9,
+        "lai_han_unified": 54.0,
+        "lai_cheng_unified": 55.7
       },
-      "battleground": 14.7
+      "battleground": 18.7
     },
     "CYI": {
       "components": {
-        "pvi24": 3.8,
+        "pvi24": 3.16,
         "mayor26": 2.58,
         "council26": -1.31
       },
-      "lean": 2.79,
+      "lean": 2.42,
       "electorate_10k": 13.3,
       "margin2026": 11.03,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 51.6,
-        "lai_lu_unified": 52.3,
-        "lai_han_unified": 53.4,
-        "lai_cheng_unified": 55.1
+        "lai_chiang_unified": 51.2,
+        "lai_lu_unified": 51.9,
+        "lai_han_unified": 53.0,
+        "lai_cheng_unified": 54.7
       },
-      "battleground": 8.1
+      "battleground": 8.9
     },
     "CYQ": {
       "components": {
-        "pvi24": 9.53,
+        "pvi24": 7.04,
         "mayor26": 2.62,
         "council26": 8.33
       },
-      "lean": 7.69,
+      "lean": 6.21,
       "electorate_10k": 26.5,
       "margin2026": 11.74,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 56.5,
-        "lai_lu_unified": 57.2,
-        "lai_han_unified": 58.3,
-        "lai_cheng_unified": 60.0
+        "lai_chiang_unified": 55.0,
+        "lai_lu_unified": 55.7,
+        "lai_han_unified": 56.8,
+        "lai_cheng_unified": 58.5
       },
-      "battleground": 2.7
+      "battleground": 5.2
     },
     "TNN": {
       "components": {
-        "pvi24": 10.22,
+        "pvi24": 10.55,
         "mayor26": 1.69,
         "council26": 4.85
       },
-      "lean": 7.35,
+      "lean": 7.56,
       "electorate_10k": 98.0,
       "margin2026": 7.79,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 56.1,
-        "lai_lu_unified": 56.8,
-        "lai_han_unified": 57.9,
-        "lai_cheng_unified": 59.6
+        "lai_chiang_unified": 56.3,
+        "lai_lu_unified": 57.0,
+        "lai_han_unified": 58.1,
+        "lai_cheng_unified": 59.8
       },
-      "battleground": 11.6
+      "battleground": 10.4
     },
     "KHH": {
       "components": {
-        "pvi24": 8.24,
+        "pvi24": 7.91,
         "mayor26": 1.49,
         "council26": 2.61
       },
-      "lean": 5.77,
+      "lean": 5.59,
       "electorate_10k": 145.2,
       "margin2026": 7.11,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 54.6,
-        "lai_lu_unified": 55.3,
-        "lai_han_unified": 56.4,
-        "lai_cheng_unified": 58.1
+        "lai_chiang_unified": 54.4,
+        "lai_lu_unified": 55.1,
+        "lai_han_unified": 56.2,
+        "lai_cheng_unified": 57.9
       },
-      "battleground": 33.1
+      "battleground": 35.1
     },
     "PIF": {
       "components": {
-        "pvi24": 6.81,
+        "pvi24": 6.41,
         "mayor26": 5.42,
         "council26": -0.46
       },
-      "lean": 5.44,
+      "lean": 5.21,
       "electorate_10k": 44.2,
       "margin2026": 22.92,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 54.2,
-        "lai_lu_unified": 54.9,
-        "lai_han_unified": 56.0,
-        "lai_cheng_unified": 57.7
+        "lai_chiang_unified": 54.0,
+        "lai_lu_unified": 54.7,
+        "lai_han_unified": 55.8,
+        "lai_cheng_unified": 57.5
       },
-      "battleground": 11.6
+      "battleground": 12.5
     },
     "HUA": {
       "components": {
-        "pvi24": -16.36,
+        "pvi24": -16.3,
         "council26": -5.17
       },
-      "lean": -14.06,
+      "lean": -14.0,
       "electorate_10k": 17.1,
       "margin2026": 0.21,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 34.7,
-        "lai_lu_unified": 35.4,
-        "lai_han_unified": 36.5,
-        "lai_cheng_unified": 38.2
+        "lai_chiang_unified": 34.8,
+        "lai_lu_unified": 35.5,
+        "lai_han_unified": 36.6,
+        "lai_cheng_unified": 38.3
       },
       "battleground": 0.0
     },
     "TTT": {
       "components": {
-        "pvi24": -11.34,
+        "pvi24": -13.97,
         "mayor26": -6.7,
         "council26": -9.67
       },
-      "lean": -9.86,
+      "lean": -11.43,
       "electorate_10k": 11.3,
       "margin2026": 24.96,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 38.9,
-        "lai_lu_unified": 39.6,
-        "lai_han_unified": 40.7,
-        "lai_cheng_unified": 42.4
+        "lai_chiang_unified": 37.4,
+        "lai_lu_unified": 38.1,
+        "lai_han_unified": 39.2,
+        "lai_cheng_unified": 40.9
       },
-      "battleground": 0.2
+      "battleground": 0.1
     },
     "PEN": {
       "components": {
-        "pvi24": -1.91,
+        "pvi24": -1.87,
         "mayor26": -4.01,
         "council26": 5.83
       },
-      "lean": -1.21,
+      "lean": -1.17,
       "electorate_10k": 5.1,
       "margin2026": 10.9,
       "median_dpp_by_matchup": {
@@ -601,32 +601,32 @@
     },
     "KIN": {
       "components": {
-        "pvi24": -30.64
+        "pvi24": -30.74
       },
-      "lean": -30.57,
+      "lean": -30.66,
       "electorate_10k": 4.6,
       "margin2026": 34.23,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 18.2,
-        "lai_lu_unified": 18.9,
-        "lai_han_unified": 20.0,
-        "lai_cheng_unified": 21.7
+        "lai_chiang_unified": 18.1,
+        "lai_lu_unified": 18.8,
+        "lai_han_unified": 19.9,
+        "lai_cheng_unified": 21.6
       },
       "battleground": 0.0
     },
     "LIE": {
       "components": {
-        "pvi24": -32.71,
+        "pvi24": -30.67,
         "council26": -14.17
       },
-      "lean": -28.94,
+      "lean": -27.29,
       "electorate_10k": 0.8,
       "margin2026": 16.66,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 19.8,
-        "lai_lu_unified": 20.5,
-        "lai_han_unified": 21.6,
-        "lai_cheng_unified": 23.3
+        "lai_chiang_unified": 21.5,
+        "lai_lu_unified": 22.2,
+        "lai_han_unified": 23.3,
+        "lai_cheng_unified": 25.0
       },
       "battleground": 0.0
     }
@@ -705,104 +705,104 @@
     },
     "regression": {
       "coef": {
-        "const": 6.55,
-        "age65": -0.277,
-        "hakka": -0.114,
-        "indigenous": -0.253,
-        "south": 7.26,
-        "kinma": -31.56
+        "const": 7.52,
+        "age65": -0.317,
+        "hakka": -0.115,
+        "indigenous": -0.276,
+        "south": 6.96,
+        "kinma": -31.66
       },
-      "r2_weighted": 0.93,
+      "r2_weighted": 0.928,
       "n": 22
     },
     "county": {
       "TPE": {
-        "fitted": -1.92,
-        "residual": -0.3
+        "fitted": -1.94,
+        "residual": -0.25
       },
       "NTPC": {
-        "fitted": -1.21,
-        "residual": -0.1
+        "fitted": -1.09,
+        "residual": 0.21
       },
       "KEE": {
-        "fitted": -1.73,
-        "residual": -2.24
+        "fitted": -1.75,
+        "residual": -1.74
       },
       "TYN": {
-        "fitted": -3.32,
-        "residual": 0.51
+        "fitted": -3.09,
+        "residual": 0.1
       },
       "YIL": {
         "fitted": -1.92,
-        "residual": 5.49
+        "residual": 5.81
       },
       "HSC": {
-        "fitted": -1.91,
-        "residual": -2.06
+        "fitted": -1.6,
+        "residual": -1.51
       },
       "HSZ": {
-        "fitted": -6.96,
-        "residual": 0.37
+        "fitted": -6.73,
+        "residual": 0.77
       },
       "MIA": {
-        "fitted": -7.17,
-        "residual": -0.67
+        "fitted": -7.13,
+        "residual": -0.85
       },
       "TXG": {
-        "fitted": -0.76,
-        "residual": -0.17
+        "fitted": -0.55,
+        "residual": 0.07
       },
       "CHA": {
-        "fitted": -0.37,
-        "residual": 0.99
+        "fitted": -0.22,
+        "residual": -0.46
       },
       "NAN": {
-        "fitted": -3.55,
-        "residual": -0.71
+        "fitted": -3.63,
+        "residual": -0.89
       },
       "YUN": {
-        "fitted": 6.25,
-        "residual": -2.02
+        "fitted": 6.01,
+        "residual": -2.58
       },
       "CYI": {
-        "fitted": 7.03,
-        "residual": -4.24
+        "fitted": 6.89,
+        "residual": -4.46
       },
       "CYQ": {
-        "fitted": 5.58,
-        "residual": 2.12
+        "fitted": 5.25,
+        "residual": 0.96
       },
       "TNN": {
-        "fitted": 7.07,
-        "residual": 0.28
+        "fitted": 6.89,
+        "residual": 0.68
       },
       "KHH": {
-        "fitted": 6.16,
-        "residual": -0.39
+        "fitted": 5.93,
+        "residual": -0.34
       },
       "PIF": {
-        "fitted": 3.1,
-        "residual": 2.34
+        "fitted": 2.69,
+        "residual": 2.53
       },
       "HUA": {
-        "fitted": -10.47,
-        "residual": -3.59
+        "fitted": -11.04,
+        "residual": -2.96
       },
       "TTT": {
-        "fitted": -11.44,
-        "residual": 1.57
+        "fitted": -12.18,
+        "residual": 0.76
       },
       "PEN": {
-        "fitted": 0.04,
-        "residual": -1.25
+        "fitted": 0.14,
+        "residual": -1.31
       },
       "KIN": {
-        "fitted": -30.47,
-        "residual": -0.1
+        "fitted": -30.32,
+        "residual": -0.33
       },
       "LIE": {
-        "fitted": -29.53,
-        "residual": 0.59
+        "fitted": -29.26,
+        "residual": 1.97
       }
     }
   },

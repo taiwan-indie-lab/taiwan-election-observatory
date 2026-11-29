@@ -3,7 +3,10 @@ const D = window.DATA;
 const C = D.counties.counties, F = D.forecast, P = D.polls, AI = D.ai_views;
 const byId = Object.fromEntries(C.map(c => [c.id, c]));
 const $ = s => document.querySelector(s);
-const PC = { DPP: "#1f8a3b", KMT: "#2547a8", TPP: "#1aa6a6", IND: "#8a8a8f" };
+const DARK = matchMedia("(prefers-color-scheme: dark)").matches;
+// 政黨色：經 dataviz 驗證器檢查（淺色／深色各自通過色盲與一般視覺分辨門檻）
+const PC = DARK ? { DPP: "#3f9a3a", KMT: "#7166e8", TPP: "#1c9fba", IND: "#8a8a8f" } : { DPP: "#2e8b2e", KMT: "#2547a8", TPP: "#1ba3c6", IND: "#8a8a8f" };
+const NEUTRAL = DARK ? "#3a3a3e" : "#e9e7e1";
 const PN = { DPP: "民進黨", KMT: "國民黨", TPP: "民眾黨", IND: "無黨籍" };
 const fmt = (v, d = 1) => (v == null ? "—" : Number(v).toFixed(d));
 const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
@@ -12,8 +15,8 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": 
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const mix = (a, b, t) => { const A = hex(a), B = hex(b); return "#" + A.map((x, i) => Math.round(x + (B[i] - x) * t).toString(16).padStart(2, "0")).join(""); };
 // t: 0 = 全藍, .5 = 中性, 1 = 全綠
-const diverge = t => t < .5 ? mix("#2547a8", "#e9e7e1", t / .5) : mix("#e9e7e1", "#1f8a3b", (t - .5) / .5);
-const seq = t => mix("#efe6dc", "#8a3b16", t);
+const diverge = t => t < .5 ? mix(PC.KMT, NEUTRAL, t / .5) : mix(NEUTRAL, PC.DPP, (t - .5) / .5);
+const seq = t => DARK ? mix("#2a2622", "#e08a5c", t) : mix("#efe6dc", "#8a3b16", t);
 const isLight = h => { const [r, g, b] = hex(h); return (r * 299 + g * 587 + b * 114) / 1000 > 165; };
 
 // ---------- state ----------
@@ -56,7 +59,7 @@ function renderMatchups() {
       ${rangeBar(m)}
       <div class="note">${esc(m.note)}</div></button>`;
   }).join("");
-  document.querySelectorAll(".mu").forEach(b => b.onclick = () => { sel = b.dataset.id; layer = "p2028"; renderMatchups(); renderTabs(); renderMap(); renderDetail(); renderRegions(); renderStructure(); });
+  document.querySelectorAll(".mu").forEach(b => b.onclick = () => { sel = b.dataset.id; layer = "p2028"; renderMatchups(); renderTabs(); renderMap(); renderDetail(); renderRegions(); renderStructure(); renderBubble(); });
 }
 
 // ---------- what-if（常態近似） ----------
@@ -103,12 +106,33 @@ function renderTabs() {
 }
 function renderMap() {
   const L = LAYERS[layer];
-  $("#tilemap").innerHTML = C.map(c => {
-    const [r, col, rs, cs] = c.grid, v = L.val(c), bg = L.color(v, c);
-    return `<button class="tile ${c.id === selCounty ? "sel" : ""} ${isLight(bg) ? "dark-text" : ""}" data-id="${c.id}" style="grid-row:${r + 1}/span ${rs};grid-column:${col + 1}/span ${cs};background:${bg}" aria-label="${c.name}">
-      ${({ HSC: "竹市", HSZ: "竹縣", CYI: "嘉市", CYQ: "嘉縣" })[c.id] || c.name.slice(0, 2)}<small>${esc(L.lab(v, c))}</small></button>`;
-  }).join("");
-  document.querySelectorAll(".tile").forEach(t => t.onclick = () => { selCounty = t.dataset.id; renderMap(); renderDetail(); });
+  const G = window.TW_GEO;
+  const SHORT = { HSC: "竹市", HSZ: "竹縣", CYI: "嘉市", CYQ: "嘉縣" };
+  const SMALL = new Set(["TPE", "HSC", "CYI", "KEE"]);
+  const LABEL_OFF = { TPE: [-2, 2], NTPC: [14, 20], KEE: [8, -4], HSC: [-10, 0], CYI: [-12, 0], CHA: [-4, 0], YUN: [-6, 0], TNN: [-6, 4], KHH: [-14, -10], PEN: [8, 0] };
+  const cells = C.map(c => {
+    const v = L.val(c), bg = v == null ? NEUTRAL : L.color(v, c), b = G.bbox[c.id];
+    const [ox, oy] = LABEL_OFF[c.id] || [0, 0];
+    const cx = (b[0] + b[2]) / 2 + ox, cy = (b[1] + b[3]) / 2 + oy, txt = isLight(bg) ? "#1d1d1f" : "#fff";
+    return { c, v, bg, cx, cy, txt };
+  });
+  $("#tilemap").innerHTML = `<svg class="twmap" viewBox="${G.viewBox.join(" ")}" role="img" aria-label="台灣縣市地圖：${esc(L.name())}">
+    ${G.insets.map(i => `<rect class="inset" x="${i.box[0]}" y="${i.box[1]}" width="${i.box[2]}" height="${i.box[3]}" rx="6"/><text class="inset-t" x="${i.box[0] + 6}" y="${i.box[1] + 12}">${byId[i.id].name}</text>`).join("")}
+    ${cells.map(x => `<path class="cty ${x.c.id === selCounty ? "sel" : ""}" data-id="${x.c.id}" d="${G.paths[x.c.id]}" fill="${x.bg}" tabindex="0"><title>${x.c.name}：${esc(L.lab(x.v, x.c))}</title></path>`).join("")}
+    ${cells.filter(x => !["KIN", "LIE"].includes(x.c.id)).map(x => `<text class="lab ${SMALL.has(x.c.id) ? "sm" : ""}" x="${x.cx.toFixed(1)}" y="${x.cy.toFixed(1)}" fill="${x.txt}">${SHORT[x.c.id] || x.c.name.slice(0, 2)}${SMALL.has(x.c.id) ? "" : `<tspan x="${x.cx.toFixed(1)}" dy="12">${esc(L.lab(x.v, x.c))}</tspan>`}</text>`).join("")}
+  </svg><div class="maptip" id="maptip" hidden></div><p class="hint" style="margin:4px 0 0">地圖：${esc(G.attribution)}；金門、連江以小框放大顯示（金門小框不含烏坵）。</p>`;
+  const tip = $("#maptip");
+  document.querySelectorAll(".twmap .cty").forEach(el => {
+    const c = byId[el.dataset.id], v = L.val(c);
+    el.onclick = () => { selCounty = c.id; renderMap(); renderDetail(); };
+    el.onkeydown = e => { if (e.key === "Enter") el.onclick(); };
+    el.onmousemove = e => {
+      const r = $("#tilemap").getBoundingClientRect();
+      tip.hidden = false; tip.style.left = (e.clientX - r.left + 14) + "px"; tip.style.top = (e.clientY - r.top + 10) + "px";
+      tip.innerHTML = `<b>${c.name}</b><br>${esc(L.name())}：${esc(L.lab(v, c))}<br><span class="muted">2026 縣市長：${esc(c.mayor2026.winner)}（${PN[c.mayor2026.party]}）</span>`;
+    };
+    el.onmouseleave = () => { tip.hidden = true; };
+  });
   if (L.legend) {
     const g = L.seq ? `linear-gradient(90deg,${seq(0)},${seq(1)})` : `linear-gradient(90deg,${diverge(0)},${diverge(.5)},${diverge(1)})`;
     $("#legend").innerHTML = `<span>${L.legend[0]}</span><span class="grad" style="background:${g}"></span><span>${L.legend[1]}</span>`;
@@ -133,7 +157,7 @@ function renderDetail() {
       <dt>議會席次</dt><dd>${["KMT", "DPP", "TPP", "IND"].filter(k => c.council2026?.[k]).map(k => `${PN[k].slice(0, 1)} ${c.council2026[k]}`).join("、")}（共 ${c.council2026?.total ?? "—"} 席）</dd>
       <dt>2028 預測</dt><dd>${esc(mu().label)}：賴清德在此縣市勝出機率 <b>${fmt(prob, 0)}%</b></dd>
     </dl>
-    <div class="hint" style="margin:0 0 4px">2024 總統得票（近似值）</div>${stack(c.pres2024)}
+    <div class="hint" style="margin:0 0 4px">2024 總統得票（中選會）</div>${stack(c.pres2024)}
     ${m.note ? `<p class="hint" style="margin-top:12px">${esc(m.note)}</p>` : ""}`;
 }
 function renderRegions() {
@@ -154,7 +178,7 @@ function hbar(obj, order) {
   const tot = Object.values(obj).reduce((a, b) => a + b, 0);
   return `<div class="hbar">${order.filter(k => obj[k]).map(k => `<span style="width:${obj[k] / tot * 100}%;background:${PC[k] || "#8a8a8f"}">${obj[k]}</span>`).join("")}</div>`;
 }
-$("#seat-bar").innerHTML = hbar(seats, ["DPP", "IND", "KMT"]) + `<div class="hint">2022：國民黨 14、民進黨 5、民眾黨 1、無黨籍 2</div>`;
+$("#seat-bar").innerHTML = `<div class="hint">2022：國民黨 14、民進黨 5、民眾黨 1、無黨籍 2 → 2026：國民黨 ${seats.KMT}、民進黨 ${seats.DPP}、無黨籍 ${seats.IND}</div>`;
 $("#flip-list").innerHTML = `<h3 style="margin-top:14px">翻轉縣市（7）</h3><div class="flips">${C.filter(c => c.mayor2026.flip).map(c => `<span><span class="pill" style="background:${PC[c.mayor2026.party]}">${PN[c.mayor2026.party].slice(0, 1)}</span>${c.name}</span>`).join("")}</div>`;
 const cc = D.counties.councils2026;
 const maxc = Math.max(...Object.values(cc.by_party));
@@ -271,6 +295,55 @@ $("#schedule").innerHTML = `<h3>資料更新頻率（選舉日：${esc(sch.elect
   ${sch.phases.map(p => `<tr><td>${esc(p.phase)}</td><td style="white-space:normal">${esc(p.polls)}</td><td style="white-space:normal">${esc(p.model)}</td><td style="white-space:normal">${esc(p.deep_report)}</td><td style="white-space:normal">${esc(p.structural)}</td></tr>`).join("")}</table></div>
   <p class="hint">事件觸發即時更新：${sch.triggers.map(esc).join("；")}</p>`;
 
+// ---------- 圖表 ----------
+const CH = window.Charts;
+function renderBubble() {
+  const det = F.county_detail || {};
+  CH.scatter($("#bubble"), {
+    pts: C.map(c => ({ label: c.name, x: mu().county_dpp_prob[c.id], y: det[c.id]?.electorate_10k || 0,
+      color: diverge(mu().county_dpp_prob[c.id] / 100), r: 5 + Math.sqrt(det[c.id]?.battleground || 0) / 1.6,
+      extra: `戰場指數 ${fmt(det[c.id]?.battleground, 0)}` })),
+    xName: `賴清德在該縣市勝出機率（${mu().label}）`, yName: "選舉人數（萬，依投票率調整）", xMid: 50,
+    labelIf: p => p.y > 40 || (p.x > 15 && p.x < 85),
+    note: "越靠近中間虛線（50%）、位置越高（選民越多）、圓點越大，就越是兩黨必爭之地。點選上方對決情境會即時重算。",
+  });
+}
+function renderCharts() {
+  const tot = C.length;
+  CH.donut($("#hero-donut"), { slices: [{ label: "賴清德連任", value: +fmt(F.overall_dpp_win_prob, 1), color: PC.DPP }, { label: "在野勝選", value: +fmt(100 - F.overall_dpp_win_prob, 1), color: PC.KMT }],
+    center: `${fmt(F.overall_dpp_win_prob, 0)}%`, sub: "賴清德連任機率", size: 150 });
+  const G2 = D.counties.grassroots2026, cc2 = D.counties.councils2026.by_party;
+  const sl = o => [["DPP", "民進黨"], ["KMT", "國民黨"], ["TPP", "民眾黨"], ["IND", "無黨籍及其他"]].map(([k, n]) => ({ label: n, value: o[k] || 0, color: PC[k] }));
+  const blocks = [
+    ["縣市長（22 席）", sl({ DPP: seats.DPP, KMT: seats.KMT, IND: seats.IND }), `${seats.KMT}:${seats.DPP}`, "藍：綠"],
+    ["縣市議員（919 席）", sl({ DPP: cc2.DPP, KMT: cc2.KMT, TPP: cc2.TPP, IND: cc2["IND/其他"] }), "919", "席"],
+    ["鄉鎮市長（204 席）", sl({ DPP: G2.township_mayor.DPP, KMT: G2.township_mayor.KMT, IND: G2.township_mayor.IND }), "204", "席"],
+    ["村里長（7,781 席）", sl({ DPP: G2.village_chief.DPP, KMT: G2.village_chief.KMT, TPP: G2.village_chief.TPP, IND: G2.village_chief.IND + G2.village_chief.other }), "87%", "無黨籍"],
+  ];
+  $("#donuts").innerHTML = blocks.map((b, i) => `<div><h4>${b[0]}</h4><div id="dn${i}"></div></div>`).join("");
+  blocks.forEach((b, i) => CH.donut($("#dn" + i), { slices: b[1], center: b[2], sub: b[3], size: 140 }));
+
+  // 2024 → 2026 啞鈴圖：綠 vs 在野主要對手的二黨得票
+  const OPP = new Set(["KMT", "TPP", "IND"]);
+  const rows = C.map(c => {
+    const p = c.pres2024, m = c.mayor2026;
+    const a = p.DPP / (p.DPP + p.KMT) * 100;
+    let b = null;
+    if (m.party === "DPP" && OPP.has(m.opp_party)) b = m.share / (m.share + m.opp_share) * 100;
+    else if (m.opp_party === "DPP" && OPP.has(m.party)) b = m.opp_share / (m.share + m.opp_share) * 100;
+    return { label: c.name, a, b, extra: `2026：${m.winner}（${PN[m.party]}）${m.flip ? "・翻轉" : ""}` };
+  }).sort((x, y) => (y.b ?? -1) - (x.b ?? -1));
+  CH.dumbbell($("#swing"), { rows, aName: "2024 總統：賴 ÷（賴＋侯）", bName: "2026 縣市長：綠 ÷（綠＋主要對手）", aColor: mix(PC.DPP, "#ffffff", .45), bColor: PC.DPP, lo: 10, hi: 90,
+    note: "右欄為變化（百分點）。兩者都排除白營／第三人，只看綠營對主要對手的比例；縣市長選舉含候選人個人因素，不能直接等同政黨實力。花蓮、金門、連江 2026 沒有綠營候選人進入前二名。" });
+
+  const pts = D.demographics?.party_id_trend?.points || [];
+  if (pts.length) CH.bars($("#pid"), {
+    groups: [["DPP", "民進黨"], ["KMT", "國民黨"], ["TPP", "民眾黨"], ["neutral", "中立無反應"]].map(([k, n]) => ({ label: n, values: pts.map(p => p[k]) })),
+    series: pts.map((p, i) => ({ name: p.date + (p.verified === false ? "（待覆核）" : ""), color: i === pts.length - 1 ? (DARK ? "#d6d6da" : "#3a3a3e") : (DARK ? "#6a6a70" : "#b9b8b2") })),
+    note: "民眾黨認同跌破一成、民進黨與國民黨小幅回升；三分之一以上選民無政黨傾向，是 2028 的真正戰場。",
+  });
+}
+
 renderMatchups(); renderTabs(); renderMap(); whatif();
-selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters();
+selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble();
 })();

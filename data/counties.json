@@ -1,5 +1,5 @@
 {
- "_note": "population_10k：2025年戶籍人口近似值（萬人），正式數字以內政部戶政司月報為準。pres2024：2024總統各縣市得票率近似值（模型會以全國官方結果校正），待以中選會資料覆核。mayor2026：2026-11-28 開票結果（非官方，中選會預定12/4公告；雲林、花蓮可能驗票）。grid：磚塊地圖座標 [row, col, rowspan, colspan]。",
+ "_note": "population_10k：2025年戶籍人口近似值（萬人），正式數字以內政部戶政司月報為準。pres2024/turnout2024：2024總統各縣市得票率與投票率（中選會結果，經維基百科 2024年中華民國總統選舉 §7.2 逐筆核對，三人合計=100%）。mayor2026：2026-11-28 開票結果（非官方，中選會預定12/4公告；雲林、花蓮可能驗票）。grid：磚塊地圖座標 [row, col, rowspan, colspan]。",
  "counties": [
   {
    "id": "TPE",
@@ -14,9 +14,9 @@
    "population_10k": 248,
    "urban": "都會",
    "pres2024": {
-    "DPP": 38.6,
-    "KMT": 37.6,
-    "TPP": 23.8
+    "DPP": 38.13,
+    "KMT": 38.08,
+    "TPP": 23.79
    },
    "holder2022": "KMT",
    "mayor2026": {
@@ -35,7 +35,8 @@
     "DPP": 23,
     "TPP": 6,
     "IND": null
-   }
+   },
+   "turnout2024": 74.28
   },
   {
    "id": "NTPC",
@@ -50,9 +51,9 @@
    "population_10k": 404,
    "urban": "都會",
    "pres2024": {
-    "DPP": 39.0,
-    "KMT": 36.7,
-    "TPP": 24.3
+    "DPP": 38.59,
+    "KMT": 35.17,
+    "TPP": 26.24
    },
    "holder2022": "KMT",
    "mayor2026": {
@@ -71,6 +72,13 @@
     "DPP": 31,
     "TPP": null,
     "IND": 4
+   },
+   "turnout2024": 72.78,
+   "township2026": {
+    "total": 1,
+    "KMT": 0,
+    "DPP": 0,
+    "IND": 1
    }
   },
   {
@@ -86,9 +94,9 @@
    "population_10k": 36,
    "urban": "城市",
    "pres2024": {
-    "DPP": 34.5,
-    "KMT": 39.0,
-    "TPP": 26.5
+    "DPP": 34.77,
+    "KMT": 38.63,
+    "TPP": 26.6
    },
    "holder2022": "KMT",
    "mayor2026": {
@@ -107,7 +115,8 @@
     "DPP": 11,
     "TPP": null,
     "IND": 5
-   }
+   },
+   "turnout2024": 70.57
   },
   {
    "id": "TYN",
@@ -122,9 +131,9 @@
    "population_10k": 233,
    "urban": "都會",
    "pres2024": {
-    "DPP": 36.4,
-    "KMT": 34.1,
-    "TPP": 29.5
+    "DPP": 35.27,
+    "KMT": 34.12,
+    "TPP": 30.61
    },
    "holder2022": "KMT",
    "mayor2026": {
@@ -143,6 +152,13 @@
     "DPP": 24,
     "TPP": null,
     "IND": 9
+   },
+   "turnout2024": 72.22,
+   "township2026": {
+    "total": 1,
+    "KMT": 0,
+    "DPP": 0,
+    "IND": 1
    }
   },
   {
@@ -158,9 +174,9 @@
    "population_10k": 45,
    "urban": "鄉村",
    "pres2024": {
-    "DPP": 45.3,
-    "KMT": 30.0,
-    "TPP": 24.7
+    "DPP": 44.74,
+    "KMT": 28.99,
+    "TPP": 26.27
    },
    "holder2022": "KMT",
    "mayor2026": {
@@ -179,6 +195,13 @@
     "DPP": 14,
     "TPP": null,
     "IND": 7
+   },
+   "turnout2024": 70.99,
+   "township2026": {
+    "total": 12,
+    "KMT": 4,
+    "DPP": 7,
+    "IND": 1
    }
   },
   {
@@ -194,9 +217,9 @@
    "population_10k": 46,
    "urban": "科技城",
    "pres2024": {
-    "DPP": 34.5,
-    "KMT": 33.0,
-    "TPP": 32.5
+    "DPP": 34.79,
+    "KMT": 30.9,
+    "TPP": 34.3
    },
    "holder2022": "TPP",
    "mayor2026": {
@@ -216,7 +239,8 @@
     "DPP": 9,
     "TPP": null,
     "IND": 6
-   }
+   },
+   "turnout2024": 74.59
   },
   {
    "id": "HSZ",
@@ -231,9 +255,9 @@
    "population_10k": 59,
    "urban": "科技/客家",
    "pres2024": {
-    "DPP": 28.0,
-    "KMT": 40.6,
-    "TPP": 31.4
+    "DPP": 27.42,
+    "KMT": 37.03,
+    "TPP": 35.55
    },
    "holder2022": "KMT",
    "mayor2026": {
@@ -253,6 +277,13 @@
     "DPP": 7,
     "TPP": null,
     "IND": 5
+   },
+   "turnout2024": 73.45,
+   "township2026": {
+    "total": 13,
+    "KMT": 9,
+    "DPP": 1,
+    "IND": 3
    }
   },
   {
@@ -268,9 +299,9 @@
    "population_10k": 53,
    "urban": "客家/鄉村",
    "pres2024": {
-    "DPP": 30.6,
-    "KMT": 43.5,
-    "TPP": 25.9
+    "DPP": 28.81,
+    "KMT": 41.18,
+    "TPP": 30.01
    },
    "holder2022": "IND",
    "mayor2026": {
@@ -290,6 +321,13 @@
     "DPP": 8,
     "TPP": null,
     "IND": 19
+   },
+   "turnout2024": 71.69,
+   "township2026": {
+    "total": 18,
+    "KMT": 3,
+    "DPP": 0,
+    "IND": 15
    }
   },
   {
@@ -305,9 +343,9 @@
    "population_10k": 287,
    "urban": "都會",
    "pres2024": {
-    "DPP": 38.5,
-    "KMT": 35.2,
-    "TPP": 26.3
+    "DPP": 37.58,
+    "KMT": 32.37,
+    "TPP": 30.05
    },
    "holder2022": "KMT",
    "mayor2026": {
@@ -327,6 +365,13 @@
     "DPP": 29,
     "TPP": null,
     "IND": 5
+   },
+   "turnout2024": 73.85,
+   "township2026": {
+    "total": 1,
+    "KMT": 0,
+    "DPP": 0,
+    "IND": 1
    }
   },
   {
@@ -342,9 +387,9 @@
    "population_10k": 122,
    "urban": "農業/製造",
    "pres2024": {
-    "DPP": 41.3,
-    "KMT": 31.6,
-    "TPP": 27.1
+    "DPP": 38.11,
+    "KMT": 32.93,
+    "TPP": 28.96
    },
    "holder2022": "KMT",
    "mayor2026": {
@@ -364,6 +409,13 @@
     "DPP": 16,
     "TPP": null,
     "IND": 10
+   },
+   "turnout2024": 72.41,
+   "township2026": {
+    "total": 26,
+    "KMT": 8,
+    "DPP": 1,
+    "IND": 17
    }
   },
   {
@@ -379,9 +431,9 @@
    "population_10k": 47,
    "urban": "山區/鄉村",
    "pres2024": {
-    "DPP": 37.4,
-    "KMT": 38.4,
-    "TPP": 24.2
+    "DPP": 35.95,
+    "KMT": 38.0,
+    "TPP": 26.05
    },
    "holder2022": "KMT",
    "mayor2026": {
@@ -400,6 +452,13 @@
     "DPP": 8,
     "TPP": null,
     "IND": 16
+   },
+   "turnout2024": 71.11,
+   "township2026": {
+    "total": 13,
+    "KMT": 9,
+    "DPP": 1,
+    "IND": 3
    }
   },
   {
@@ -415,9 +474,9 @@
    "population_10k": 66,
    "urban": "農業",
    "pres2024": {
-    "DPP": 46.3,
-    "KMT": 27.0,
-    "TPP": 26.7
+    "DPP": 44.54,
+    "KMT": 29.33,
+    "TPP": 26.13
    },
    "holder2022": "KMT",
    "mayor2026": {
@@ -438,6 +497,13 @@
     "DPP": 12,
     "TPP": null,
     "IND": 23
+   },
+   "turnout2024": 68.54,
+   "township2026": {
+    "total": 20,
+    "KMT": 2,
+    "DPP": 5,
+    "IND": 13
    }
   },
   {
@@ -453,9 +519,9 @@
    "population_10k": 26,
    "urban": "城市",
    "pres2024": {
-    "DPP": 44.7,
-    "KMT": 30.8,
-    "TPP": 24.5
+    "DPP": 43.26,
+    "KMT": 31.4,
+    "TPP": 25.34
    },
    "holder2022": "KMT",
    "mayor2026": {
@@ -475,7 +541,8 @@
     "DPP": 6,
     "TPP": null,
     "IND": 9
-   }
+   },
+   "turnout2024": 72.9
   },
   {
    "id": "CYQ",
@@ -490,9 +557,9 @@
    "population_10k": 48,
    "urban": "農業",
    "pres2024": {
-    "DPP": 50.6,
-    "KMT": 26.0,
-    "TPP": 23.4
+    "DPP": 47.69,
+    "KMT": 29.28,
+    "TPP": 23.03
    },
    "holder2022": "DPP",
    "mayor2026": {
@@ -511,6 +578,13 @@
     "DPP": 21,
     "TPP": null,
     "IND": 9
+   },
+   "turnout2024": 69.71,
+   "township2026": {
+    "total": 18,
+    "KMT": 1,
+    "DPP": 9,
+    "IND": 8
    }
   },
   {
@@ -527,8 +601,8 @@
    "urban": "都會",
    "pres2024": {
     "DPP": 50.95,
-    "KMT": 24.6,
-    "TPP": 24.45
+    "KMT": 25.61,
+    "TPP": 23.44
    },
    "holder2022": "DPP",
    "mayor2026": {
@@ -548,7 +622,8 @@
     "DPP": 26,
     "TPP": null,
     "IND": 14
-   }
+   },
+   "turnout2024": 71.98
   },
   {
    "id": "KHH",
@@ -563,9 +638,9 @@
    "population_10k": 272,
    "urban": "都會",
    "pres2024": {
-    "DPP": 49.4,
-    "KMT": 27.4,
-    "TPP": 23.2
+    "DPP": 48.89,
+    "KMT": 29.23,
+    "TPP": 21.88
    },
    "holder2022": "DPP",
    "mayor2026": {
@@ -584,6 +659,13 @@
     "DPP": 33,
     "TPP": null,
     "IND": 6
+   },
+   "turnout2024": 71.25,
+   "township2026": {
+    "total": 3,
+    "KMT": 0,
+    "DPP": 0,
+    "IND": 3
    }
   },
   {
@@ -599,9 +681,9 @@
    "population_10k": 79,
    "urban": "農業",
    "pres2024": {
-    "DPP": 48.3,
-    "KMT": 29.5,
-    "TPP": 22.2
+    "DPP": 47.51,
+    "KMT": 30.84,
+    "TPP": 21.65
    },
    "holder2022": "DPP",
    "mayor2026": {
@@ -620,6 +702,13 @@
     "DPP": 16,
     "TPP": null,
     "IND": 20
+   },
+   "turnout2024": 70.33,
+   "township2026": {
+    "total": 33,
+    "KMT": 5,
+    "DPP": 8,
+    "IND": 20
    }
   },
   {
@@ -635,9 +724,9 @@
    "population_10k": 32,
    "urban": "原民/鄉村",
    "pres2024": {
-    "DPP": 25.8,
-    "KMT": 52.4,
-    "TPP": 21.8
+    "DPP": 24.78,
+    "KMT": 50.5,
+    "TPP": 24.72
    },
    "holder2022": "KMT",
    "mayor2026": {
@@ -658,6 +747,13 @@
     "DPP": 6,
     "TPP": null,
     "IND": 12
+   },
+   "turnout2024": 65.72,
+   "township2026": {
+    "total": 13,
+    "KMT": 5,
+    "DPP": 0,
+    "IND": 8
    }
   },
   {
@@ -673,9 +769,9 @@
    "population_10k": 21,
    "urban": "原民/鄉村",
    "pres2024": {
-    "DPP": 30.9,
-    "KMT": 48.0,
-    "TPP": 21.1
+    "DPP": 27.41,
+    "KMT": 49.32,
+    "TPP": 23.28
    },
    "holder2022": "KMT",
    "mayor2026": {
@@ -694,6 +790,13 @@
     "DPP": 3,
     "TPP": null,
     "IND": 10
+   },
+   "turnout2024": 62.01,
+   "township2026": {
+    "total": 16,
+    "KMT": 11,
+    "DPP": 0,
+    "IND": 5
    }
   },
   {
@@ -709,9 +812,9 @@
    "population_10k": 10.8,
    "urban": "離島",
    "pres2024": {
-    "DPP": 39.4,
-    "KMT": 37.0,
-    "TPP": 23.6
+    "DPP": 38.6,
+    "KMT": 36.63,
+    "TPP": 24.76
    },
    "holder2022": "DPP",
    "mayor2026": {
@@ -730,6 +833,13 @@
     "DPP": 4,
     "TPP": null,
     "IND": 13
+   },
+   "turnout2024": 53.7,
+   "township2026": {
+    "total": 6,
+    "KMT": 1,
+    "DPP": 2,
+    "IND": 3
    }
   },
   {
@@ -745,9 +855,9 @@
    "population_10k": 14.5,
    "urban": "離島",
    "pres2024": {
-    "DPP": 10.8,
-    "KMT": 63.3,
-    "TPP": 25.9
+    "DPP": 10.02,
+    "KMT": 61.4,
+    "TPP": 28.58
    },
    "holder2022": "IND",
    "mayor2026": {
@@ -767,6 +877,13 @@
     "DPP": null,
     "TPP": 1,
     "IND": 13
+   },
+   "turnout2024": 36.37,
+   "township2026": {
+    "total": 6,
+    "KMT": 4,
+    "DPP": 0,
+    "IND": 2
    }
   },
   {
@@ -782,9 +899,9 @@
    "population_10k": 1.4,
    "urban": "離島",
    "pres2024": {
-    "DPP": 9.0,
-    "KMT": 66.0,
-    "TPP": 25.0
+    "DPP": 10.52,
+    "KMT": 62.67,
+    "TPP": 26.81
    },
    "holder2022": "KMT",
    "mayor2026": {
@@ -803,6 +920,13 @@
     "DPP": null,
     "TPP": null,
     "IND": 4
+   },
+   "turnout2024": 51.32,
+   "township2026": {
+    "total": 4,
+    "KMT": 4,
+    "DPP": 0,
+    "IND": 0
    }
   }
  ],
@@ -852,7 +976,7 @@
   "source": "https://www.storm.mg/article/11186132",
   "per_county_source": "https://0u0n.org/councilor（11/29 02:14，僅列各縣市前三大黨；null=未列出，不代表 0）"
  },
- "grassroots_note": "鄉鎮市長（204席）與村里長（約7,700席）多為無黨籍或地方派系，政黨標籤弱；建議由中選會開票檔逐筆匯入（vote.cec.gov.tw），以『派系／政黨親近度』而非黨籍分析。本版尚未匯入。",
+ "grassroots_note": "基層選舉政黨標籤弱：村里長 87% 為無黨籍，但國民黨掛牌村里長（805）是民進黨（173）的 4.7 倍，鄉鎮市長藍 66、綠 34——基層組織仍是國民黨的結構性優勢，也是 2028 動員能量的來源。",
  "mayor_aggregate_2026": {
   "DPP": 48.04,
   "KMT": 46.86,
@@ -860,5 +984,36 @@
   "TPP": 0.44,
   "OTHER": 0.28,
   "total_votes": 12556956
+ },
+ "grassroots2026": {
+  "source": "https://0u0n.org/local（11/29 02:14；中選會資料彙整，非官方）",
+  "township_mayor": {
+   "total": 204,
+   "KMT": 66,
+   "DPP": 34,
+   "IND": 104,
+   "note": "含 6 席直轄市山地原住民區長（皆無黨籍）"
+  },
+  "township_rep": {
+   "total": 2124,
+   "IND": 1685,
+   "KMT": 257,
+   "DPP": 155,
+   "TPP": 21,
+   "NPP": 2
+  },
+  "village_chief": {
+   "total": 7781,
+   "IND": 6794,
+   "KMT": 805,
+   "DPP": 173,
+   "TPP": 2,
+   "other": 3
+  },
+  "change_vs_2022_township_mayor": {
+   "KMT": -9,
+   "DPP": -1,
+   "IND": 10
+  }
  }
 }

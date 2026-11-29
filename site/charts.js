@@ -1,0 +1,109 @@
+// 輕量 SVG 圖表：甜甜圈、啞鈴圖、散布圖、分組長條。皆附 hover 提示與文字標籤（不只靠顏色）。
+window.Charts = (() => {
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+  const f1 = v => Number(v).toFixed(1);
+
+  function tipFor(host) {
+    host.style.position = "relative";
+    let t = host.querySelector(".ctip");
+    if (!t) { t = document.createElement("div"); t.className = "ctip"; t.hidden = true; host.appendChild(t); }
+    return {
+      show(e, html) {
+        const r = host.getBoundingClientRect();
+        t.innerHTML = html; t.hidden = false;
+        const x = Math.min(e.clientX - r.left + 12, r.width - 200);
+        t.style.left = x + "px"; t.style.top = (e.clientY - r.top + 12) + "px";
+      },
+      hide() { t.hidden = true; },
+    };
+  }
+  function bindTips(host, sel, html) {
+    const tip = tipFor(host);
+    host.querySelectorAll(sel).forEach((el, i) => {
+      el.addEventListener("mousemove", e => tip.show(e, html(i, el)));
+      el.addEventListener("mouseleave", () => tip.hide());
+    });
+  }
+
+  // 甜甜圈：slices = [{label, value, color}]；center = 中央大字
+  function donut(host, { slices, center, sub, size = 168 }) {
+    const tot = slices.reduce((a, s) => a + s.value, 0), R = size / 2, r = R * 0.62, gap = 0.012;
+    let a0 = -Math.PI / 2;
+    const arcs = slices.filter(s => s.value > 0).map(s => {
+      const a1 = a0 + (s.value / tot) * Math.PI * 2;
+      const g = Math.min(gap, (a1 - a0) / 3), s0 = a0 + g, s1 = a1 - g, big = s1 - s0 > Math.PI ? 1 : 0;
+      const p = (ang, rad) => `${(R + rad * Math.cos(ang)).toFixed(2)},${(R + rad * Math.sin(ang)).toFixed(2)}`;
+      const d = `M${p(s0, R)}A${R},${R} 0 ${big} 1 ${p(s1, R)}L${p(s1, r)}A${r},${r} 0 ${big} 0 ${p(s0, r)}Z`;
+      a0 = a1;
+      return { ...s, d, pct: s.value / tot * 100 };
+    });
+    host.innerHTML = `<div class="donut"><svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" role="img" aria-label="${esc(sub)}">
+      ${arcs.map(a => `<path d="${a.d}" fill="${a.color}" class="seg"/>`).join("")}
+      <text x="${R}" y="${R - 2}" class="dc">${esc(center)}</text><text x="${R}" y="${R + 16}" class="ds">${esc(sub)}</text></svg>
+      <ul class="dlegend">${arcs.map(a => `<li><i style="background:${a.color}"></i>${esc(a.label)}<b>${a.value.toLocaleString()}</b><span>${f1(a.pct)}%</span></li>`).join("")}</ul></div>`;
+    bindTips(host, ".seg", i => `<b>${esc(arcs[i].label)}</b><br>${arcs[i].value.toLocaleString()}（${f1(arcs[i].pct)}%）`);
+  }
+
+  // 啞鈴圖：rows = [{label, a, b, aLabel, bLabel}]，數值 0–100，50 為勝負線
+  function dumbbell(host, { rows, aName, bName, aColor, bColor, lo = 20, hi = 80, note }) {
+    const W = 640, rowH = 22, top = 26, left = 70, right = 56, H = top + rows.length * rowH + 22;
+    const x = v => left + (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * (W - left - right);
+    const ticks = []; for (let t = lo; t <= hi; t += 10) ticks.push(t);
+    host.innerHTML = `<div class="chart-legend"><span><i class="dot" style="background:${aColor}"></i>${esc(aName)}</span><span><i class="dot" style="background:${bColor}"></i>${esc(bName)}</span></div>
+    <svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="${esc(aName)} 與 ${esc(bName)} 比較">
+      ${ticks.map(t => `<line x1="${x(t)}" x2="${x(t)}" y1="${top - 8}" y2="${H - 18}" class="${t === 50 ? "mid" : "grid"}"/><text x="${x(t)}" y="${H - 4}" class="tick">${t}%</text>`).join("")}
+      ${rows.map((r, i) => {
+        const y = top + i * rowH + rowH / 2;
+        const seg = r.b == null ? "" : `<line x1="${x(r.a)}" x2="${x(r.b)}" y1="${y}" y2="${y}" class="conn"/>`;
+        return `<g class="row"><rect x="0" y="${y - rowH / 2}" width="${W}" height="${rowH}" class="hit"/>
+          <text x="${left - 8}" y="${y + 4}" class="rl">${esc(r.label)}</text>${seg}
+          <circle cx="${x(r.a)}" cy="${y}" r="5" fill="${aColor}" class="pt"/>
+          ${r.b == null ? `<text x="${x(r.a) + 10}" y="${y + 4}" class="na">${esc(r.naText || "無綠營對決")}</text>` : `<circle cx="${x(r.b)}" cy="${y}" r="5" fill="${bColor}" class="pt"/>
+          <text x="${W - 4}" y="${y + 4}" class="dv">${r.b - r.a >= 0 ? "+" : ""}${f1(r.b - r.a)}</text>`}</g>`;
+      }).join("")}
+    </svg>${note ? `<p class="hint">${note}</p>` : ""}`;
+    bindTips(host, ".row", i => { const r = rows[i]; return `<b>${esc(r.label)}</b><br>${esc(aName)}：${f1(r.a)}%${r.b == null ? "" : `<br>${esc(bName)}：${f1(r.b)}%<br>變化：${r.b - r.a >= 0 ? "+" : ""}${f1(r.b - r.a)} 點`}${r.extra ? `<br><span class="muted">${esc(r.extra)}</span>` : ""}`; });
+  }
+
+  // 散布圖：pts = [{label, x, y, color, r}]
+  function scatter(host, { pts, xName, yName, xMin = 0, xMax = 100, yMax, xMid, labelIf = () => true, note }) {
+    const W = 640, H = 340, L = 54, R = 16, T = 22, B = 40;
+    yMax = yMax || Math.max(...pts.map(p => p.y)) * 1.2;
+    const X = v => L + (v - xMin) / (xMax - xMin) * (W - L - R), Y = v => T + (1 - v / yMax) * (H - T - B);
+    const xt = []; for (let t = xMin; t <= xMax; t += (xMax - xMin) / 5) xt.push(t);
+    const yt = [0, yMax / 4, yMax / 2, yMax * 3 / 4];
+    host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="${esc(xName)} 對 ${esc(yName)}">
+      ${yt.map(t => `<line x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}" class="grid"/><text x="${L - 6}" y="${Y(t) + 4}" class="tick end">${Math.round(t)}</text>`).join("")}
+      ${xt.map(t => `<text x="${X(t)}" y="${H - B + 16}" class="tick">${Math.round(t)}%</text>`).join("")}
+      ${xMid != null ? `<line x1="${X(xMid)}" x2="${X(xMid)}" y1="${T}" y2="${H - B}" class="mid"/>` : ""}
+      <text x="${(L + W - R) / 2}" y="${H - 6}" class="axt">${esc(xName)}</text>
+      <text x="14" y="${(T + H - B) / 2}" class="axt" transform="rotate(-90 14 ${(T + H - B) / 2})">${esc(yName)}</text>
+      ${pts.map(p => `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.r || 6}" fill="${p.color}" class="pt bub"/>`).join("")}
+      ${pts.filter(labelIf).map(p => `<text x="${X(p.x) + (p.r || 6) + 3}" y="${Y(p.y) + 4}" class="pl">${esc(p.label)}</text>`).join("")}
+    </svg>${note ? `<p class="hint">${note}</p>` : ""}`;
+    bindTips(host, ".bub", i => `<b>${esc(pts[i].label)}</b><br>${esc(xName)}：${f1(pts[i].x)}%<br>${esc(yName)}：${f1(pts[i].y)}${pts[i].extra ? `<br><span class="muted">${esc(pts[i].extra)}</span>` : ""}`);
+  }
+
+  // 分組長條（直式）：groups = [{label, values:[...]}]，series = [{name,color}]
+  function bars(host, { groups, series, max, unit = "%", note }) {
+    const W = 640, H = 240, L = 40, R = 10, T = 16, B = 34;
+    max = max || Math.max(...groups.flatMap(g => g.values)) * 1.15;
+    const gw = (W - L - R) / groups.length, bw = Math.min(34, (gw - 18) / series.length);
+    const Y = v => T + (1 - v / max) * (H - T - B);
+    const marks = [];
+    host.innerHTML = `<div class="chart-legend">${series.map(s => `<span><i class="dot" style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>
+    <svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="分組長條圖">
+      ${[0, .25, .5, .75].map(k => `<line x1="${L}" x2="${W - R}" y1="${Y(max * k)}" y2="${Y(max * k)}" class="grid"/><text x="${L - 6}" y="${Y(max * k) + 4}" class="tick end">${Math.round(max * k)}</text>`).join("")}
+      ${groups.map((g, gi) => {
+        const x0 = L + gi * gw + (gw - bw * series.length - 2 * (series.length - 1)) / 2;
+        return g.values.map((v, si) => { marks.push({ g, s: series[si], v }); const x = x0 + si * (bw + 2), y = Y(v);
+          return `<path d="M${x},${H - B}V${y + 4}Q${x},${y} ${x + 4},${y}H${x + bw - 4}Q${x + bw},${y} ${x + bw},${y + 4}V${H - B}Z" fill="${series[si].color}" class="bar"/>
+            <text x="${x + bw / 2}" y="${y - 4}" class="bv">${f1(v)}</text>`; }).join("")
+          + `<text x="${L + gi * gw + gw / 2}" y="${H - B + 18}" class="tick">${esc(g.label)}</text>`;
+      }).join("")}
+    </svg>${note ? `<p class="hint">${note}</p>` : ""}`;
+    bindTips(host, ".bar", i => `<b>${esc(marks[i].g.label)}</b><br>${esc(marks[i].s.name)}：${f1(marks[i].v)}${unit}`);
+  }
+
+  return { donut, dumbbell, scatter, bars };
+})();
