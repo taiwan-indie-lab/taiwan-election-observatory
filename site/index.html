@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>台灣選舉觀測站｜2028 總統大選預測</title>
-<link rel="stylesheet" href="style.css?v=202611291735">
+<link rel="stylesheet" href="style.css?v=202611291747">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand">台灣選舉觀測站 <span class="tag">2028 預測 v1.2</span></div>
+    <div class="brand">台灣選舉觀測站 <span class="tag">2028 預測 v1.5</span></div>
     <nav>
-      <a href="#forecast">2028 預測</a><a href="#candidates">候選人</a><a href="#map">縣市版圖</a><a href="#voters">選民結構</a><a href="#local">九合一結果</a><a href="#polls">民調</a><a href="#cross">交叉比對</a><a href="#ai">AI 觀點</a><a href="#method">方法與更新</a>
+      <a href="#forecast">2028 預測</a><a href="#candidates">候選人</a><a href="#legis">立委</a><a href="#map">縣市版圖</a><a href="#voters">選民結構</a><a href="#local">九合一結果</a><a href="#polls">民調</a><a href="#cross">交叉比對</a><a href="#ai">AI 觀點</a><a href="#method">方法與更新</a>
     </nav>
   </div>
 </header>
@@ -44,6 +44,18 @@
       <div class="whatif-out" id="whatif-out"></div>
       <p class="hint">What-if 以常態近似即時計算（藍白合情境），與正式模擬結果可能差 1–2 個百分點。</p>
     </div>
+  </section>
+
+  <section id="legis">
+    <h2>2028 立委選舉：國會過半誰掌握？</h2>
+    <p class="hint">立委與總統同日投票，113 席（區域 73、不分區 34、原住民 6），57 席過半。與總統大選共用同一套模擬，因此能算出「總統＋國會」的組合機率。</p>
+    <div class="kpis kpis4" id="legis-kpis"></div>
+    <div class="two">
+      <div class="panel"><h3>預測國會席次（中位數）</h3><div id="hemi"></div></div>
+      <div class="panel"><h3>總統 × 國會：四種執政組合</h3><div id="combo"></div></div>
+    </div>
+    <div class="panel"><h3>民進黨席次分布（20,000 次模擬）</h3><div id="legis-hist"></div></div>
+    <div class="panel"><h3>73 個區域立委選區：綠營勝選機率</h3><div id="legis-districts"></div></div>
   </section>
 
   <section id="candidates">
@@ -135,9 +147,9 @@
   </section>
 </main>
 <footer class="wrap foot">資料：中選會、各民調機構、媒體與智庫公開報導 · 分析：Claude（Anthropic）· 交叉驗證：Gemini（Google，待啟用）</footer>
-<script src="geo/taiwan.js?v=202611291735"></script>
-<script src="charts.js?v=202611291735"></script>
-<script src="data.js?v=202611291735"></script>
-<script src="app.js?v=202611291735"></script>
+<script src="geo/taiwan.js?v=202611291747"></script>
+<script src="charts.js?v=202611291747"></script>
+<script src="data.js?v=202611291747"></script>
+<script src="app.js?v=202611291747"></script>
 </body>
 </html>

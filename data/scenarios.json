@@ -98,5 +98,19 @@
  },
  "_calibration": "county_sd 由 2.0 調為 2.5：TPOC 六都預測平均誤差 2.98 點（data/pollster_track.json）",
  "voting_age_18_in_2028": false,
- "_voting_age_note": "青年基本法（2025/12 三讀）要求 2 年內完備 18 歲選舉權法制；修法完成前以 20 歲計"
+ "_voting_age_note": "青年基本法（2025/12 三讀）要求 2 年內完備 18 歲選舉權法制；修法完成前以 20 歲計",
+ "legislative": {
+  "_note": "立委模擬參數。tpp_list_mean：民眾黨 2028 不分區得票中心值（2024 為 22.07%；政黨認同由 2023 高峰 14.3% 跌至 2026 年 8.8%，但世代替換 +1.7，故取 17%）。district_beta：全國擺盪傳導到選區的比例。threeway_district_bonus：藍白合破局時綠營在選區的額外優勢（在野分票）。",
+  "district_beta": 0.9,
+  "district_sd": 3.0,
+  "county_sd": 1.5,
+  "threeway_district_bonus": 1.5,
+  "tpp_list_mean": 17.0,
+  "tpp_list_sd": 3.0,
+  "other_list_mean": 6.5,
+  "dpp_list_2024": 36.16,
+  "other_own": 0.7,
+  "other_cross": 0.15,
+  "_calibration": "2024 重現：區域綠 37（實際 36），不符 3 區（台北5、苗栗1 因當選人本人除外後已修正、台東）"
+ }
 }

@@ -263,7 +263,7 @@ blend = sum(r["dpp_win_prob"] * m["likelihood"] for r, m in zip(results, MATCHUP
 out = {
     "generated": datetime.datetime.now().isoformat(timespec="seconds"),
     "as_of": sc["as_of"],
-    "model_version": "v1.4",
+    "model_version": "v1.5",
     "signals": signals,
     "overall_dpp_win_prob": round(blend, 1),
     "matchups": results,
@@ -283,6 +283,12 @@ out = {
         "approval_slope": sc["approval_slope"], "simulations": N,
     },
 }
+# ---------- 立委席次（與總統同一套擺盪的聯合模擬） ----------
+if (D / "legislative.json").exists():
+    _ls = importlib.util.spec_from_file_location("legislative", pathlib.Path(__file__).with_name("legislative.py"))
+    legislative = importlib.util.module_from_spec(_ls); _ls.loader.exec_module(legislative)
+    out["legislative"] = legislative.run(D, sc, MATCHUPS, national_core, T, P24, n_sims=sc["simulations"], seed=sc["seed"])
+
 (D / "forecast.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 print(json.dumps({k: out[k] for k in ("signals", "overall_dpp_win_prob")}, ensure_ascii=False, indent=2))
 for r in results:

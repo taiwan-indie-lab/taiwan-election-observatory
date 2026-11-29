@@ -1,0 +1,1225 @@
+{
+ "_note": "2024 立委選舉結果與 2028 席次模擬輸入。區域資料取自維基百科 2024 立委區域暨原住民選舉區投票結果列表；基隆至雲林第1選區約14區為模型摘要所得，待以中選會資料逐筆覆核（unverified=true）。others 的 align：G 綠系、B 藍系（含藍營黨團無黨籍）、W 白系、N 中性。2028 選區可能因重劃調整，屆時需更新。",
+ "source": "https://zh.wikipedia.org/wiki/2024年中華民國立法委員選舉區域暨原住民選舉區投票結果列表；不分區：https://en.wikipedia.org/wiki/2024_Taiwanese_legislative_election",
+ "seats_2024": {
+  "total": 113,
+  "majority": 57,
+  "DPP": {
+   "total": 51,
+   "district": 36,
+   "list": 13,
+   "indigenous": 2
+  },
+  "KMT": {
+   "total": 52,
+   "district": 36,
+   "list": 13,
+   "indigenous": 3
+  },
+  "TPP": {
+   "total": 8,
+   "district": 0,
+   "list": 8,
+   "indigenous": 0
+  },
+  "IND": {
+   "total": 2,
+   "district": 1,
+   "list": 0,
+   "indigenous": 1,
+   "note": "陳超明（苗栗1）、高金素梅（山地原住民），皆屬國民黨黨團"
+  }
+ },
+ "list_share_2024": {
+  "DPP": 36.16,
+  "KMT": 34.58,
+  "TPP": 22.07,
+  "NPP": 2.57,
+  "other": 4.62
+ },
+ "indigenous_2024": {
+  "plains": [
+   "鄭天財(KMT)",
+   "黃仁(KMT)",
+   "陳瑩(DPP)"
+  ],
+  "mountain": [
+   "盧縣一(KMT)",
+   "伍麗華(DPP)",
+   "高金素梅(無黨籍，KMT黨團)"
+  ]
+ },
+ "recall_2025": "2025 年 7、8 月兩波大罷免共 31 案全數未通過，第 11 屆立院席次未變。",
+ "districts": [
+  {
+   "county": "TPE",
+   "no": 1,
+   "winner": "吳思瑤",
+   "party": "DPP",
+   "DPP": 47.22,
+   "KMT": 36.89,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "侯漢廷",
+     "share": 14.64,
+     "align": "B"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "TPE",
+   "no": 2,
+   "winner": "王世堅",
+   "party": "DPP",
+   "DPP": 60.53,
+   "KMT": 37.83,
+   "TPP": 0,
+   "others": [],
+   "unverified": false
+  },
+  {
+   "county": "TPE",
+   "no": 3,
+   "winner": "王鴻薇",
+   "party": "KMT",
+   "DPP": 44.92,
+   "KMT": 52.52,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "陳源發",
+     "share": 0.93,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "TPE",
+   "no": 4,
+   "winner": "李彥秀",
+   "party": "KMT",
+   "DPP": 40.24,
+   "KMT": 47.64,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "吳欣岱(基進)",
+     "share": 11.15,
+     "align": "G"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "TPE",
+   "no": 5,
+   "winner": "吳沛憶",
+   "party": "DPP",
+   "DPP": 39.81,
+   "KMT": 34.28,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "于美人",
+     "share": 23.14,
+     "align": "W"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "TPE",
+   "no": 6,
+   "winner": "羅智強",
+   "party": "KMT",
+   "DPP": 0,
+   "KMT": 52.96,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "苗博雅(社民黨)",
+     "share": 44.78,
+     "align": "G"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "TPE",
+   "no": 7,
+   "winner": "徐巧芯",
+   "party": "KMT",
+   "DPP": 44.64,
+   "KMT": 52.62,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "陳韋安",
+     "share": 1.93,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "TPE",
+   "no": 8,
+   "winner": "賴士葆",
+   "party": "KMT",
+   "DPP": 32.42,
+   "KMT": 47.46,
+   "TPP": 15.44,
+   "others": [],
+   "unverified": false
+  },
+  {
+   "county": "NTPC",
+   "no": 1,
+   "winner": "洪孟楷",
+   "party": "KMT",
+   "DPP": 39.41,
+   "KMT": 58.71,
+   "TPP": 0,
+   "others": [],
+   "unverified": false
+  },
+  {
+   "county": "NTPC",
+   "no": 2,
+   "winner": "林淑芬",
+   "party": "DPP",
+   "DPP": 57.05,
+   "KMT": 0,
+   "TPP": 40.62,
+   "others": [],
+   "unverified": false
+  },
+  {
+   "county": "NTPC",
+   "no": 3,
+   "winner": "李坤城",
+   "party": "DPP",
+   "DPP": 53.3,
+   "KMT": 42.49,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "蘇卿彥",
+     "share": 2.56,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "NTPC",
+   "no": 4,
+   "winner": "吳秉叡",
+   "party": "DPP",
+   "DPP": 50.21,
+   "KMT": 41.52,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "洪懿馥",
+     "share": 6.91,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "NTPC",
+   "no": 5,
+   "winner": "蘇巧慧",
+   "party": "DPP",
+   "DPP": 54.17,
+   "KMT": 45.83,
+   "TPP": 0,
+   "others": [],
+   "unverified": false
+  },
+  {
+   "county": "NTPC",
+   "no": 6,
+   "winner": "張宏陸",
+   "party": "DPP",
+   "DPP": 48.99,
+   "KMT": 46.38,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "黃淑珍",
+     "share": 4.63,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "NTPC",
+   "no": 7,
+   "winner": "葉元之",
+   "party": "KMT",
+   "DPP": 44.76,
+   "KMT": 46.11,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "劉書婷",
+     "share": 9.13,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "NTPC",
+   "no": 8,
+   "winner": "張智倫",
+   "party": "KMT",
+   "DPP": 36.97,
+   "KMT": 42.7,
+   "TPP": 20.33,
+   "others": [],
+   "unverified": false
+  },
+  {
+   "county": "NTPC",
+   "no": 9,
+   "winner": "林德福",
+   "party": "KMT",
+   "DPP": 29.73,
+   "KMT": 57.73,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "陳愷寧",
+     "share": 12.54,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "NTPC",
+   "no": 10,
+   "winner": "吳琪銘",
+   "party": "DPP",
+   "DPP": 50.58,
+   "KMT": 46.52,
+   "TPP": 0,
+   "others": [],
+   "unverified": false
+  },
+  {
+   "county": "NTPC",
+   "no": 11,
+   "winner": "羅明才",
+   "party": "KMT",
+   "DPP": 36.68,
+   "KMT": 59.38,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "張家榛",
+     "share": 1.94,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "NTPC",
+   "no": 12,
+   "winner": "廖先翔",
+   "party": "KMT",
+   "DPP": 45.03,
+   "KMT": 50.83,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "黃瑞傳",
+     "share": 1.29,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "TYN",
+   "no": 1,
+   "winner": "牛煦庭",
+   "party": "KMT",
+   "DPP": 43.0,
+   "KMT": 48.44,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "馬治薇",
+     "share": 8.56,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "TYN",
+   "no": 2,
+   "winner": "涂權吉",
+   "party": "KMT",
+   "DPP": 47.61,
+   "KMT": 48.19,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "王思玟",
+     "share": 3.31,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "TYN",
+   "no": 3,
+   "winner": "魯明哲",
+   "party": "KMT",
+   "DPP": 43.87,
+   "KMT": 46.84,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "徐鶯慈",
+     "share": 5.17,
+     "align": "N"
+    },
+    {
+     "name": "游智彬(新黨)",
+     "share": 3.8,
+     "align": "B"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "TYN",
+   "no": 4,
+   "winner": "萬美玲",
+   "party": "KMT",
+   "DPP": 38.63,
+   "KMT": 55.46,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "黃明莉",
+     "share": 4.38,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "TYN",
+   "no": 5,
+   "winner": "呂玉玲",
+   "party": "KMT",
+   "DPP": 33.89,
+   "KMT": 43.88,
+   "TPP": 21.45,
+   "others": [],
+   "unverified": false
+  },
+  {
+   "county": "TYN",
+   "no": 6,
+   "winner": "邱若華",
+   "party": "KMT",
+   "DPP": 0,
+   "KMT": 40.93,
+   "TPP": 17.67,
+   "others": [
+    {
+     "name": "趙正宇",
+     "share": 38.34,
+     "align": "G"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "TXG",
+   "no": 1,
+   "winner": "蔡其昌",
+   "party": "DPP",
+   "DPP": 49.63,
+   "KMT": 0,
+   "TPP": 45.13,
+   "others": [
+    {
+     "name": "劉燈鐘",
+     "share": 2.91,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "TXG",
+   "no": 2,
+   "winner": "顏寬恒",
+   "party": "KMT",
+   "DPP": 42.99,
+   "KMT": 53.19,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "洪麗華",
+     "share": 2.83,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "TXG",
+   "no": 3,
+   "winner": "楊瓊瓔",
+   "party": "KMT",
+   "DPP": 42.0,
+   "KMT": 55.72,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "張烱春",
+     "share": 2.29,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "TXG",
+   "no": 4,
+   "winner": "廖偉翔",
+   "party": "KMT",
+   "DPP": 47.35,
+   "KMT": 50.02,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "陳志彬",
+     "share": 1.6,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "TXG",
+   "no": 5,
+   "winner": "黃健豪",
+   "party": "KMT",
+   "DPP": 41.08,
+   "KMT": 51.55,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "蔡善雯",
+     "share": 3.55,
+     "align": "N"
+    },
+    {
+     "name": "陳維新",
+     "share": 1.62,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "TXG",
+   "no": 6,
+   "winner": "羅廷瑋",
+   "party": "KMT",
+   "DPP": 44.58,
+   "KMT": 52.1,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "賀姿華",
+     "share": 1.49,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "TXG",
+   "no": 7,
+   "winner": "何欣純",
+   "party": "DPP",
+   "DPP": 56.58,
+   "KMT": 40.89,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "林振東",
+     "share": 2.53,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "TXG",
+   "no": 8,
+   "winner": "江啟臣",
+   "party": "KMT",
+   "DPP": 42.13,
+   "KMT": 57.87,
+   "TPP": 0,
+   "others": [],
+   "unverified": false
+  },
+  {
+   "county": "TNN",
+   "no": 1,
+   "winner": "賴惠員",
+   "party": "DPP",
+   "DPP": 60.26,
+   "KMT": 30.57,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "魏耀乾",
+     "share": 5.6,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "TNN",
+   "no": 2,
+   "winner": "郭國文",
+   "party": "DPP",
+   "DPP": 54.93,
+   "KMT": 0,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "陳昆和",
+     "share": 42.95,
+     "align": "B"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "TNN",
+   "no": 3,
+   "winner": "陳亭妃",
+   "party": "DPP",
+   "DPP": 70.14,
+   "KMT": 29.86,
+   "TPP": 0,
+   "others": [],
+   "unverified": false
+  },
+  {
+   "county": "TNN",
+   "no": 4,
+   "winner": "林宜瑾",
+   "party": "DPP",
+   "DPP": 57.48,
+   "KMT": 0,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "李全教",
+     "share": 36.98,
+     "align": "B"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "TNN",
+   "no": 5,
+   "winner": "林俊憲",
+   "party": "DPP",
+   "DPP": 76.54,
+   "KMT": 0,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "蕭燐洪",
+     "share": 23.46,
+     "align": "B"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "TNN",
+   "no": 6,
+   "winner": "王定宇",
+   "party": "DPP",
+   "DPP": 46.91,
+   "KMT": 33.65,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "陳永和",
+     "share": 19.44,
+     "align": "B"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "KHH",
+   "no": 1,
+   "winner": "邱議瑩",
+   "party": "DPP",
+   "DPP": 54.67,
+   "KMT": 0,
+   "TPP": 15.23,
+   "others": [
+    {
+     "name": "林義迪",
+     "share": 29.01,
+     "align": "B"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "KHH",
+   "no": 2,
+   "winner": "邱志偉",
+   "party": "DPP",
+   "DPP": 63.38,
+   "KMT": 36.62,
+   "TPP": 0,
+   "others": [],
+   "unverified": false
+  },
+  {
+   "county": "KHH",
+   "no": 3,
+   "winner": "李柏毅",
+   "party": "DPP",
+   "DPP": 49.06,
+   "KMT": 46.03,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "郭璽",
+     "share": 3.24,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "KHH",
+   "no": 4,
+   "winner": "林岱樺",
+   "party": "DPP",
+   "DPP": 65.31,
+   "KMT": 34.69,
+   "TPP": 0,
+   "others": [],
+   "unverified": false
+  },
+  {
+   "county": "KHH",
+   "no": 5,
+   "winner": "李昆澤",
+   "party": "DPP",
+   "DPP": 50.57,
+   "KMT": 41.88,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "張芳愉",
+     "share": 5.7,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "KHH",
+   "no": 6,
+   "winner": "黃捷",
+   "party": "DPP",
+   "DPP": 51.01,
+   "KMT": 42.07,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "郭倍宏(喜樂島)",
+     "share": 6.93,
+     "align": "G"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "KHH",
+   "no": 7,
+   "winner": "許智傑",
+   "party": "DPP",
+   "DPP": 52.65,
+   "KMT": 42.97,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "洪啟修",
+     "share": 3.84,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "KHH",
+   "no": 8,
+   "winner": "賴瑞隆",
+   "party": "DPP",
+   "DPP": 57.75,
+   "KMT": 39.4,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "李政憲",
+     "share": 1.47,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "KEE",
+   "no": 1,
+   "winner": "林沛祥",
+   "party": "KMT",
+   "DPP": 33.07,
+   "KMT": 43.62,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "王醒之",
+     "share": 17.67,
+     "align": "N"
+    }
+   ],
+   "unverified": true
+  },
+  {
+   "county": "YIL",
+   "no": 1,
+   "winner": "陳俊宇",
+   "party": "DPP",
+   "DPP": 41.99,
+   "KMT": 33.7,
+   "TPP": 20.94,
+   "others": [
+    {
+     "name": "林意評(基進)",
+     "share": 2.43,
+     "align": "G"
+    }
+   ],
+   "unverified": true
+  },
+  {
+   "county": "HSZ",
+   "no": 1,
+   "winner": "徐欣瑩",
+   "party": "KMT",
+   "DPP": 29.91,
+   "KMT": 55.91,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "余筱菁(綠黨)",
+     "share": 10.24,
+     "align": "G"
+    }
+   ],
+   "unverified": true
+  },
+  {
+   "county": "HSZ",
+   "no": 2,
+   "winner": "林思銘",
+   "party": "KMT",
+   "DPP": 17.98,
+   "KMT": 44.82,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "王婉諭(時力)",
+     "share": 37.19,
+     "align": "G"
+    }
+   ],
+   "unverified": true
+  },
+  {
+   "county": "HSC",
+   "no": 1,
+   "winner": "鄭正鈐",
+   "party": "KMT",
+   "DPP": 31.89,
+   "KMT": 35.23,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "柯美蘭",
+     "share": 19.78,
+     "align": "W"
+    },
+    {
+     "name": "邱顯智(時力)",
+     "share": 12.64,
+     "align": "G"
+    }
+   ],
+   "unverified": true
+  },
+  {
+   "county": "MIA",
+   "no": 1,
+   "winner": "陳超明",
+   "party": "IND",
+   "DPP": 43.15,
+   "KMT": 0,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "陳超明",
+     "share": 56.85,
+     "align": "B"
+    }
+   ],
+   "unverified": true
+  },
+  {
+   "county": "MIA",
+   "no": 2,
+   "winner": "邱鎮軍",
+   "party": "KMT",
+   "DPP": 0,
+   "KMT": 55.05,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "曾玟學",
+     "share": 44.95,
+     "align": "N"
+    }
+   ],
+   "unverified": true
+  },
+  {
+   "county": "CHA",
+   "no": 1,
+   "winner": "陳秀寳",
+   "party": "DPP",
+   "DPP": 54.57,
+   "KMT": 42.38,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "蘇群傑",
+     "share": 3.05,
+     "align": "N"
+    }
+   ],
+   "unverified": true
+  },
+  {
+   "county": "CHA",
+   "no": 2,
+   "winner": "黃秀芳",
+   "party": "DPP",
+   "DPP": 52.7,
+   "KMT": 47.3,
+   "TPP": 0,
+   "others": [],
+   "unverified": true
+  },
+  {
+   "county": "CHA",
+   "no": 3,
+   "winner": "謝衣鳯",
+   "party": "KMT",
+   "DPP": 43.18,
+   "KMT": 53.75,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "洪建興",
+     "share": 2.7,
+     "align": "N"
+    }
+   ],
+   "unverified": true
+  },
+  {
+   "county": "CHA",
+   "no": 4,
+   "winner": "陳素月",
+   "party": "DPP",
+   "DPP": 52.01,
+   "KMT": 44.34,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "鄭錫懋",
+     "share": 2.27,
+     "align": "N"
+    }
+   ],
+   "unverified": true
+  },
+  {
+   "county": "NAN",
+   "no": 1,
+   "winner": "馬文君",
+   "party": "KMT",
+   "DPP": 39.22,
+   "KMT": 53.09,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "許文忠",
+     "share": 2.76,
+     "align": "N"
+    }
+   ],
+   "unverified": true
+  },
+  {
+   "county": "NAN",
+   "no": 2,
+   "winner": "游顥",
+   "party": "KMT",
+   "DPP": 47.34,
+   "KMT": 49.8,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "陳癸佑",
+     "share": 2.86,
+     "align": "N"
+    }
+   ],
+   "unverified": true
+  },
+  {
+   "county": "YUN",
+   "no": 1,
+   "winner": "丁學忠",
+   "party": "KMT",
+   "DPP": 46.06,
+   "KMT": 47.77,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "陳俊龍",
+     "share": 3.36,
+     "align": "N"
+    }
+   ],
+   "unverified": true
+  },
+  {
+   "county": "YUN",
+   "no": 2,
+   "winner": "劉建國",
+   "party": "DPP",
+   "DPP": 59.48,
+   "KMT": 40.52,
+   "TPP": 0,
+   "others": [],
+   "unverified": false
+  },
+  {
+   "county": "CYQ",
+   "no": 1,
+   "winner": "蔡易餘",
+   "party": "DPP",
+   "DPP": 59.22,
+   "KMT": 40.78,
+   "TPP": 0,
+   "others": [],
+   "unverified": false
+  },
+  {
+   "county": "CYQ",
+   "no": 2,
+   "winner": "陳冠廷",
+   "party": "DPP",
+   "DPP": 49.5,
+   "KMT": 0,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "林國慶",
+     "share": 43.57,
+     "align": "B"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "CYI",
+   "no": 1,
+   "winner": "王美惠",
+   "party": "DPP",
+   "DPP": 50.64,
+   "KMT": 43.34,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "陳玥妗",
+     "share": 4.04,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "PIF",
+   "no": 1,
+   "winner": "鍾佳濱",
+   "party": "DPP",
+   "DPP": 48.4,
+   "KMT": 39.41,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "蔣月惠",
+     "share": 11.25,
+     "align": "B"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "PIF",
+   "no": 2,
+   "winner": "徐富癸",
+   "party": "DPP",
+   "DPP": 53.38,
+   "KMT": 0,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "蘇孟淳",
+     "share": 40.26,
+     "align": "B"
+    },
+    {
+     "name": "何秋葺",
+     "share": 4.33,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "TTT",
+   "no": 1,
+   "winner": "黃建賓",
+   "party": "KMT",
+   "DPP": 31.6,
+   "KMT": 34.79,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "劉櫂豪",
+     "share": 25.29,
+     "align": "G"
+    },
+    {
+     "name": "許瑞貴",
+     "share": 6.1,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "HUA",
+   "no": 1,
+   "winner": "傅崐萁",
+   "party": "KMT",
+   "DPP": 40.45,
+   "KMT": 53.79,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "許願神",
+     "share": 5.08,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "PEN",
+   "no": 1,
+   "winner": "楊曜",
+   "party": "DPP",
+   "DPP": 50.95,
+   "KMT": 41.77,
+   "TPP": 0,
+   "others": [
+    {
+     "name": "陳慧娟",
+     "share": 7.28,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "KIN",
+   "no": 1,
+   "winner": "陳玉珍",
+   "party": "KMT",
+   "DPP": 0,
+   "KMT": 65.28,
+   "TPP": 29.82,
+   "others": [
+    {
+     "name": "洪和成",
+     "share": 4.91,
+     "align": "N"
+    }
+   ],
+   "unverified": false
+  },
+  {
+   "county": "LIE",
+   "no": 1,
+   "winner": "陳雪生",
+   "party": "KMT",
+   "DPP": 23.53,
+   "KMT": 53.08,
+   "TPP": 23.39,
+   "others": [],
+   "unverified": false
+  }
+ ]
+}

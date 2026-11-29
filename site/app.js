@@ -300,6 +300,41 @@ $("#schedule").innerHTML = `<h3>資料更新頻率（選舉日：${esc(sch.elect
 
 
 
+
+// ---------- 立委 ----------
+function renderLegis() {
+  const LG = F.legislative; if (!LG) return;
+  const S = LG.seats, P = LG.prob, MJ = LG.majority;
+  $("#legis-kpis").innerHTML = [
+    [`${fmt(P.dpp_majority, 0)}%`, "民進黨單獨過半機率"], [`${fmt(P.opp_majority, 0)}%`, "藍白合計過半機率"],
+    [`${S.DPP.median}：${S.KMT.median}：${S.TPP.median}`, "中位席次 綠：藍：白"], [`${fmt(P.tpp_kingmaker, 0)}%`, "民眾黨成為關鍵少數機率"],
+  ].map(([v, l]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+  const med = { DPP: Math.round(S.DPP.median), KMT: Math.round(S.KMT.median), TPP: Math.round(S.TPP.median) };
+  const rest = 113 - med.DPP - med.KMT - med.TPP;
+  CH.hemicycle($("#hemi"), { total: 113, majority: MJ,
+    groups: [{ label: "民進黨", n: med.DPP, color: PC.DPP, tip: `80% 區間 ${S.DPP.p10}–${S.DPP.p90} 席` }, ...(rest > 0 ? [{ label: "未定", n: rest, color: NEUTRAL }] : []),
+      { label: "民眾黨", n: med.TPP, color: PC.TPP, tip: `80% 區間 ${S.TPP.p10}–${S.TPP.p90} 席` }, { label: "國民黨（含藍營黨團）", n: med.KMT, color: PC.KMT, tip: `80% 區間 ${S.KMT.p10}–${S.KMT.p90} 席` }],
+    note: `2024 現況：國民黨 52（＋藍營無黨籍 2）、民進黨 51、民眾黨 8。中位數相加可能不等於 113。` });
+  const cm = LG.combo;
+  CH.donut($("#combo"), { size: 160, center: `${fmt(cm["綠總統＋綠過半"] + cm["藍總統＋在野過半"], 0)}%`, sub: "府會一致",
+    slices: [{ label: "綠總統＋綠過半（完全執政）", value: cm["綠總統＋綠過半"], color: PC.DPP }, { label: "綠總統＋在野過半（延續朝小野大）", value: cm["綠總統＋在野過半"], color: mix(PC.DPP, NEUTRAL, .55) },
+      { label: "藍總統＋綠過半", value: cm["藍總統＋綠過半"], color: mix(PC.KMT, NEUTRAL, .55) }, { label: "藍總統＋在野過半（政黨輪替）", value: cm["藍總統＋在野過半"], color: PC.KMT }] });
+  $("#combo").insertAdjacentHTML("beforeend", `<p class="hint">總統與國會由同一股全國民意帶動，結果高度連動：多數情境是「府會一致」。2024 年出現的朝小野大（綠總統＋在野國會）在 2028 約 ${fmt(cm["綠總統＋在野過半"], 0)}%。</p>`);
+  CH.histogram($("#legis-hist"), { hist: S.DPP.hist, color: PC.DPP, threshold: MJ, xName: "民進黨席次",
+    note: `中位數 ${S.DPP.median} 席，80% 區間 ${S.DPP.p10}–${S.DPP.p90} 席。分布很寬，反映總統選情（尤其藍白合與否）與選區誤差的不確定性。` });
+  const ds = [...LG.districts].sort((a, b) => b.dpp_win_prob - a.dpp_win_prob);
+  const tag = p => p >= 85 ? "穩綠" : p >= 60 ? "傾綠" : p > 40 ? "<b>激戰</b>" : p > 15 ? "傾藍" : "穩藍";
+  const counts = { 穩綠: 0, 傾綠: 0, 激戰: 0, 傾藍: 0, 穩藍: 0 };
+  ds.forEach(d => { counts[tag(d.dpp_win_prob).replace(/<\/?b>/g, "")]++; });
+  $("#legis-districts").innerHTML = `<div class="chart-legend">${Object.entries(counts).map(([k, v]) => `<span><b style="color:var(--ink)">${k} ${v}</b></span>`).join("")}</div>
+    <div class="table-scroll" style="max-height:440px;overflow-y:auto"><table><tr><th>選區</th><th>2024 當選</th><th>2024 綠營二黨得票（整合口徑）</th><th>2028 綠營勝率</th><th>分類</th></tr>
+    ${ds.map(d => `<tr><td>${byId[d.county].name}${D.counties.counties.find(c => c.id === d.county) && LGN[d.county] > 1 ? `第${d.no}選區` : ""}</td>
+      <td><span class="pill" style="background:${PC[d.party2024] || PC.IND}">${(PN[d.party2024] || "無").slice(0, 1)}</span>${esc(d.winner2024)}</td>
+      <td>${fmt(d.d2p, 1)}%</td><td><div class="cbar2" style="width:120px;display:inline-block;vertical-align:middle"><i style="width:${d.dpp_win_prob}%;background:${diverge(d.dpp_win_prob / 100)}"></i></div> ${fmt(d.dpp_win_prob, 0)}%</td><td>${tag(d.dpp_win_prob)}</td></tr>`).join("")}</table></div>
+    <p class="hint">「整合口徑」＝把第三人選票依陣營分配（同陣營 70%、跨陣營 15%）、民眾黨票依藍白合流向分配後的綠營比例；以 2024 實際結果校準，重現區域綠 37 席（實際 36）。2028 選區可能因重劃調整；基隆至雲林第 1 選區的 2024 數字待中選會覆核。</p>`;
+}
+const LGN = {}; (F.legislative?.districts || []).forEach(d => { LGN[d.county] = (LGN[d.county] || 0) + 1; });
+
 // ---------- 候選人動態 ----------
 const STATUS = { potential: ["可能人選", "#8a8a8f"], declared: ["表態參選", "#b4572b"], primary: ["初選中", "#c98a12"], nominee: ["正式提名", "#2e7d5b"], withdrawn: ["退出／不選", "#b0b0b5"] };
 function renderCandidates() {
@@ -410,5 +445,5 @@ function renderCharts() {
 }
 
 renderMatchups(); renderTabs(); renderMap(); whatif();
-selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble(); renderLevels(); renderCandidates();
+selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble(); renderLevels(); renderCandidates(); renderLegis();
 })();

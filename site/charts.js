@@ -120,5 +120,45 @@ window.Charts = (() => {
     });
   }
 
-  return { donut, dumbbell, scatter, bars, matrix };
+  // 國會半圓：groups = [{label, n, color}]，依序由左到右填色
+  function hemicycle(host, { groups, total, majority, note }) {
+    const W = 520, H = 280, cx = W / 2, cy = H - 20, rows = 7, r0 = 110, r1 = 240;
+    const pts = [];
+    const radii = Array.from({ length: rows }, (_, i) => r0 + (r1 - r0) * i / (rows - 1));
+    const circ = radii.reduce((a, r) => a + r, 0);
+    let left = total;
+    radii.forEach((r, i) => {
+      const n = i === rows - 1 ? left : Math.round(total * r / circ); left -= n;
+      for (let j = 0; j < n; j++) { const a = Math.PI - (n === 1 ? Math.PI / 2 : Math.PI * j / (n - 1)); pts.push({ a, x: cx + r * Math.cos(a), y: cy - r * Math.sin(a) }); }
+    });
+    pts.sort((p, q) => q.a - p.a);
+    let k = 0; const cols = [];
+    groups.forEach(g => { for (let i = 0; i < g.n; i++) cols.push(g); });
+    host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="國會席次半圓圖">
+      ${pts.map((p, i) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7" fill="${cols[i]?.color || "var(--line)"}" class="seat" data-g="${cols[i] ? groups.indexOf(cols[i]) : -1}"/>`).join("")}
+      <line x1="${cx}" x2="${cx}" y1="${cy - r1 - 14}" y2="${cy - r0 + 20}" class="mid"/>
+      <text x="${cx}" y="${cy - 30}" class="dc" style="font-size:26px;text-anchor:middle;fill:var(--ink);font-weight:700">${majority}</text>
+      <text x="${cx}" y="${cy - 10}" class="ds" style="font-size:11px;text-anchor:middle;fill:var(--muted)">過半門檻（共 ${total} 席）</text>
+    </svg><div class="chart-legend" style="justify-content:center">${groups.map(g => `<span><i class="dot" style="background:${g.color}"></i>${esc(g.label)} <b style="color:var(--ink)">${g.n}</b></span>`).join("")}</div>${note ? `<p class="hint">${note}</p>` : ""}`;
+    const tip = tipFor(host);
+    host.querySelectorAll(".seat").forEach(el => { const g = groups[+el.dataset.g]; if (!g) return;
+      el.addEventListener("mousemove", e => tip.show(e, `<b>${esc(g.label)}</b><br>${g.n} 席${g.tip ? `<br><span class="muted">${esc(g.tip)}</span>` : ""}`)); el.addEventListener("mouseleave", () => tip.hide()); });
+  }
+
+  // 直方圖：hist = {值: 百分比}，標出門檻線
+  function histogram(host, { hist, color, threshold, xName, note }) {
+    const keys = Object.keys(hist).map(Number).sort((a, b) => a - b);
+    const lo = keys[0], hi = keys[keys.length - 1], max = Math.max(...Object.values(hist));
+    const W = 640, H = 220, L = 36, R = 10, T = 14, B = 36, bw = (W - L - R) / (hi - lo + 1);
+    const X = v => L + (v - lo) * bw, Y = v => T + (1 - v / (max * 1.1)) * (H - T - B);
+    const xt = keys.filter(k => k % 5 === 0);
+    host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="${esc(xName)} 分布">
+      ${keys.map(k => `<rect x="${(X(k) + 0.5).toFixed(1)}" y="${Y(hist[k]).toFixed(1)}" width="${Math.max(1, bw - 1).toFixed(1)}" height="${(H - B - Y(hist[k])).toFixed(1)}" fill="${k >= threshold ? color : "var(--line)"}" class="bar" data-k="${k}"/>`).join("")}
+      <line x1="${X(threshold)}" x2="${X(threshold)}" y1="${T}" y2="${H - B}" class="mid"/><text x="${X(threshold) + 4}" y="${T + 10}" class="tick" style="text-anchor:start">過半 ${threshold}</text>
+      ${xt.map(k => `<text x="${X(k) + bw / 2}" y="${H - B + 16}" class="tick">${k}</text>`).join("")}
+      <text x="${(L + W - R) / 2}" y="${H - 4}" class="axt">${esc(xName)}</text></svg>${note ? `<p class="hint">${note}</p>` : ""}`;
+    bindTips(host, ".bar", (i, el) => `<b>${el.dataset.k} 席</b><br>機率 ${f1(hist[el.dataset.k])}%`);
+  }
+
+  return { donut, dumbbell, scatter, bars, matrix, hemicycle, histogram };
 })();
