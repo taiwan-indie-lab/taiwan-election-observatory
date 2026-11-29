@@ -211,3 +211,8 @@ th{color:var(--muted);font-weight:600;font-size:12px}
 
 .theme-btn{margin-left:8px;font:inherit;font-size:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:4px 12px;cursor:pointer;white-space:nowrap}
 .theme-btn:hover{border-color:var(--accent)}
+
+.biasbar{position:relative;display:inline-block;width:90px;height:8px;background:var(--line);border-radius:4px;vertical-align:middle;overflow:hidden}
+.biasbar::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--muted)}
+.biasbar i{position:absolute;top:0;bottom:0}
+tr.ai-row td{background:color-mix(in srgb,var(--accent) 7%,transparent)}

@@ -60,6 +60,15 @@ def age_months(s):
     y, m = int(s[:4]), int(s[5:7])
     return (today.year - y) * 12 + (today.month - m)
 num = den = 0.0
+# 民調機構評分（data/pollster_track.json，以 2026 九合一實際結果校準）：準確度加權 + 修正系統性偏差（收縮一半）
+_pt = json.loads((D / "pollster_track.json").read_text(encoding="utf-8")) if (D / "pollster_track.json").exists() else {}
+_rating = {r["pollster"]: r for r in _pt.get("ratings", [])}
+def pollster_rating(name):
+    for k, r in _rating.items():
+        if k in name or name.split("／")[0] in k:
+            return r
+    return None
+poll_detail = []
 for p in polls["head_to_head"]:
     r = p["results"]
     vals = list(r.values())
@@ -69,8 +78,12 @@ for p in polls["head_to_head"]:
     kmt = max(others) if others else 0
     tpp = sum(others) - kmt
     est = two_party_from_three(d, kmt, tpp)
-    wt = 0.5 ** (age_months(p["field_end"]) / sc["poll_half_life_months"])
-    num += est * wt; den += wt
+    rt = pollster_rating(p["pollster"])
+    q = rt["weight"] if rt else 1.0
+    adj = est - (rt["bias_dpp"] * 0.5 if rt else 0)
+    wt = 0.5 ** (age_months(p["field_end"]) / sc["poll_half_life_months"]) * q
+    num += adj * wt; den += wt
+    poll_detail.append({"pollster": p["pollster"], "raw": round(est, 2), "adjusted": round(adj, 2), "quality_weight": q, "grade": rt["grade"] if rt else "未評分"})
 sig_poll = num / den if den else sig_fund
 poll_weight_scale = min(1.0, den)  # 舊民調自動降權
 
@@ -98,6 +111,7 @@ signals = {
     "weights": {k: round(v / S, 3) for k, v in wts.items()},
     "core_dpp_two_party": round(national_core, 2),
     "local_mayor": round(sig_local_mayor, 2), "local_council": round(sig_local_council, 2),
+    "poll_detail": poll_detail,
 }
 
 # ---------- 縣市基準（藍白合下的二黨得票） ----------
@@ -263,7 +277,7 @@ blend = sum(r["dpp_win_prob"] * m["likelihood"] for r, m in zip(results, MATCHUP
 out = {
     "generated": datetime.datetime.now().isoformat(timespec="seconds"),
     "as_of": sc["as_of"],
-    "model_version": "v1.5",
+    "model_version": "v1.6",
     "signals": signals,
     "overall_dpp_win_prob": round(blend, 1),
     "matchups": results,

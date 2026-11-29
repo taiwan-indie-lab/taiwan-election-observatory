@@ -1,15 +1,18 @@
 """把 data/*.json 打包成 site/data.js（讓網站可直接以 file:// 或任何靜態主機開啟）。
 執行：python -I scripts/build.py
 """
-import json, pathlib, datetime
+import json, pathlib, datetime, importlib.util
 import sys
 for _s in (sys.stdout, sys.stderr):
     _s.reconfigure(encoding="utf-8", errors="replace")
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 D = ROOT / "data"
+# 先更新預測登記簿
+_spec = importlib.util.spec_from_file_location("registry", pathlib.Path(__file__).with_name("registry.py"))
+_reg = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_reg); _reg.update(ROOT / "data")
 bundle = {}
-for name in ("counties", "polls", "scenarios", "forecast", "ai_views", "sources", "schedule", "pollster_track", "demographics", "candidates"):
+for name in ("counties", "polls", "scenarios", "forecast", "ai_views", "sources", "schedule", "pollster_track", "demographics", "candidates", "forecast_registry"):
     p = D / f"{name}.json"
     bundle[name] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 bundle["built"] = datetime.datetime.now().isoformat(timespec="minutes")

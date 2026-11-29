@@ -1,0 +1,26 @@
+{
+ "_note": "預測登記簿：把 Claude 模型、Claude 判讀、Gemini 對 2028 的預測定期留存（git 會保存時間戳，事後不能改），\n開票後與所有民調機構用同一套標準評分：\n  - 總統勝負：Brier 分數 =（預測的賴清德勝率 − 實際結果[勝=1/敗=0]）²，越低越好；另記是否猜中\n  - 得票：綠營二黨得票中位數 vs 實際的誤差（百分點）\n  - 立委：民進黨席次中位數 vs 實際席次的誤差\n規則：距上次登記 ≥ 7 天，或任一預測勝率變動 ≥ 2 個百分點，就新增一筆。由 scripts/build.py 自動呼叫。\n",
+ "target": "2028 中華民國總統副總統及立法委員選舉",
+ "result": null,
+ "snapshots": [
+  {
+   "date": "2026-11-29",
+   "model_version": "v1.6",
+   "forecasters": {
+    "Claude 模型": {
+     "p_dpp": 58.1,
+     "dpp_two_party": 49.87,
+     "dpp_seats": 59.0,
+     "p_dpp_majority": 57.2
+    },
+    "Claude 判讀": {
+     "p_dpp": 58.1
+    },
+    "Gemini": {
+     "p_dpp": 65,
+     "model": "gemini-3.1-flash-lite"
+    }
+   }
+  }
+ ]
+}

@@ -35,7 +35,9 @@ python -m http.server 8765 --directory site     # 本機預覽 http://localhost:
 Gemini 端需要環境變數 `GEMINI_API_KEY`（Google AI Studio 免費金鑰即可；搜尋接地需付費額度，沒有時自動降級為只做獨立判讀）。
 `pipeline/claude_review.py` 是 Claude API 版的備用方案，日常流程不使用。
 
-## 模型（v1.5）
+## 模型（v1.6）
+- **民調機構評分**（`data/pollster_track.json`）：以 2026 九合一選前六週民調對照實際結果，替 20 家機構評等（A–D）；2028 民調依評分加權、修正系統性偏差。
+- **預測登記簿**（`data/forecast_registry.json`、`scripts/registry.py`）：Claude 模型、Claude 判讀、Gemini 的 2028 預測每週留存，開票後與民調機構同一標準計分。
 - **立委選舉**（`scripts/legislative.py`、`data/legislative.json`）：與總統共用同一套全國擺盪的聯合模擬；區域 73 席以 2024 各選區「整合口徑」綠營二黨得票＋擺盪＋縣市／選區誤差（以 2024 重現校準）、不分區 34 席（5% 門檻、最大餘數法）、原住民 6 席；輸出國會過半機率與總統×國會組合。
 - **候選人登錄檔**（`data/candidates.json`）：對決情境由各黨人選狀態自動產生；某黨正式提名後其他人自動歸零，藍白合狀態決定「藍白合／三腳督」比重。每日任務依政黨公告或兩家以上媒體更新。
 - **全國**：結構基本盤、對決民調、執政滿意度、2026 地方選舉四訊號加權 → 蒙地卡羅 20,000 次

@@ -1,7 +1,7 @@
 {
-  "generated": "2026-11-29T17:46:21",
+  "generated": "2026-11-29T17:59:31",
   "as_of": "2026-11-29",
-  "model_version": "v1.5",
+  "model_version": "v1.6",
   "signals": {
     "fund": 47.94,
     "poll": 52.47,
@@ -16,6 +16,15 @@
     "core_dpp_two_party": 49.87,
     "local_mayor": 50.62,
     "local_council": 51.4,
+    "poll_detail": [
+      {
+        "pollster": "負數票協會／風傳媒",
+        "raw": 52.47,
+        "adjusted": 52.47,
+        "quality_weight": 1.0,
+        "grade": "未評分"
+      }
+    ],
     "cohort_drift": 0.04
   },
   "overall_dpp_win_prob": 58.1,

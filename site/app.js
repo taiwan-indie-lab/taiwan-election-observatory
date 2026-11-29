@@ -282,13 +282,23 @@ function renderStructure() {
     <p class="hint">「—」表示該縣市沒有綠 vs 在野的直接對決（例如花蓮、金門、連江為藍 vs 無黨），改由其他指標推估。議會席次為非官方彙整、僅含前三大黨。</p>`;
 }
 
-// ---------- 民調機構準確度（house effect） ----------
-const PT = D.pollster_track;
-if (PT) $("#track").innerHTML = PT.pollsters.map(p => `<h3>${esc(p.name)}：${esc(p.item)}</h3>
-  <p>猜中勝負 <b>${p.summary.winner_hit}</b>　·　平均誤差 <b>${fmt(p.summary.mae, 2)}</b> 個百分點　·　平均偏差 <b>${p.summary.mean_bias_dpp > 0 ? "高估民進黨" : "高估國民黨"} ${fmt(Math.abs(p.summary.mean_bias_dpp), 2)}</b> 點</p>
-  <div class="table-scroll"><table><tr><th>城市</th><th>預測綠營得票</th><th>實際綠營得票（二黨）</th><th>誤差</th><th>勝負</th></tr>
-  ${p.races.map(r => `<tr><td>${r.city}</td><td>${fmt(r.pred_dpp_2p, 2)}%</td><td>${fmt(r.actual_dpp_2p, 2)}%</td><td style="color:${r.error_dpp > 0 ? "var(--dpp)" : "var(--kmt)"}">${r.error_dpp > 0 ? "+" : ""}${fmt(r.error_dpp, 2)}</td><td>${r.winner_correct ? "✓" : `✗（預測${esc(r.pred_winner)}）`}</td></tr>`).join("")}</table></div>
-  <p class="hint">用途：模型把縣市層級誤差由 2.0 調為 2.5 個百分點；之後各民調機構的選前預測都會建檔，作為加權依據。</p>`).join("");
+// ---------- 民調機構評分與預測者計分板 ----------
+const PT = D.pollster_track, RG = D.forecast_registry;
+if (PT && PT.ratings) {
+  const GC = { A: "#2e7d5b", B: "#5b7fd6", C: "#c98a12", D: "#b4572b" };
+  const maxB = Math.max(...PT.ratings.map(r => Math.abs(r.bias_dpp)));
+  const last = RG?.snapshots?.at(-1);
+  $("#track").innerHTML = `<h3>預測者計分板：民調機構 × AI</h3>
+  <p>以 <b>2026 九合一選前最後六週</b>的縣市長民調對照實際開票，替每家機構評分（共 ${PT.polls.length + 6} 筆、${PT.ratings.length} 家；全體平均誤差 <b>${fmt(PT.overall_mae, 1)}</b> 個百分點）。2028 年各家發布的民調，模型會<b>依評分加權並修正系統性偏差</b>。</p>
+  <div class="table-scroll"><table><tr><th>評等</th><th>機構</th><th>筆數</th><th>縣市</th><th>平均誤差</th><th>系統性偏差（綠營二黨得票）</th><th>猜中勝負</th><th>2028 加權</th></tr>
+  ${PT.ratings.map(r => `<tr><td><span class="pill" style="background:${GC[r.grade]}">${r.grade}</span></td><td>${esc(r.pollster)}</td><td>${r.n}</td><td style="white-space:normal;font-size:12px">${r.counties.map(c => c.replace("市", "")).join("、")}</td>
+    <td>${fmt(r.mae, 1)}</td><td><span class="biasbar"><i style="${r.bias_dpp >= 0 ? "left:50%" : `right:50%`};width:${Math.abs(r.bias_dpp) / maxB * 50}%;background:${r.bias_dpp >= 0 ? PC.DPP : PC.KMT}"></i></span> ${r.bias_dpp >= 0 ? "高估綠" : "高估藍"} ${fmt(Math.abs(r.bias_dpp), 1)}</td>
+    <td>${r.winner_hit}</td><td>×${fmt(r.weight, 2)}</td></tr>`).join("")}
+  ${last ? Object.entries(last.forecasters).map(([k, f]) => `<tr class="ai-row"><td><span class="pill" style="background:#8a8a8f">待評</span></td><td><b>${esc(k)}</b>${f.model ? ` <small>${esc(f.model)}</small>` : ""}</td><td colspan="2">2028 預測已登記</td><td colspan="4">賴清德勝率 ${fmt(f.p_dpp, 1)}%${f.dpp_two_party ? `；綠營二黨得票 ${fmt(f.dpp_two_party, 1)}%` : ""}${f.dpp_seats ? `；民進黨立委 ${f.dpp_seats} 席（過半機率 ${fmt(f.p_dpp_majority, 0)}%）` : ""}</td></tr>`).join("") : ""}
+  </table></div>
+  <p class="hint"><b>評分方法：</b>誤差＝民調的綠營二黨得票（民進黨 ÷（民進黨＋國民黨），不含未表態）減實際結果；樣本少的機構以貝氏收縮向全體平均靠攏（避免一筆民調定生死）；評等 A＜3、B＜4.5、C＜6、D≥6 點。<b>AI 也要被評分：</b>Claude 是在開票後才開始分析，對 2026 沒有選前預測，因此不自評 2026；Claude 模型、Claude 判讀與 Gemini 的 2028 預測自 ${RG?.snapshots?.[0]?.date || "—"} 起每週留存（共 ${RG?.snapshots?.length || 0} 筆，存於 GitHub 有時間戳記），開票後與民調機構同一套標準計分（勝負的 Brier 分數、得票誤差、席次誤差）。
+  限制：維基百科民調頁只讀到六都與基隆；10 月的民調含真實選情變動，不全是機構誤差。世新大學目前尚未發布 2028 調查，發布後會自動納入並依其評分加權。</p>`;
+}
 
 // ---------- polls ----------
 const names =["蔣萬安", "盧秀燕", "韓國瑜", "鄭麗文"];
