@@ -160,5 +160,46 @@ window.Charts = (() => {
     bindTips(host, ".bar", (i, el) => `<b>${el.dataset.k} 席</b><br>機率 ${f1(hist[el.dataset.k])}%`);
   }
 
-  return { donut, dumbbell, scatter, bars, matrix, hemicycle, histogram };
+  // 橫向排行長條：rows = [{label, v, color, sub, tip}]，v 越小越好時傳 better="low"
+  function rankBars(host, { rows, unit = "", ref, refLabel, note }) {
+    const W = 640, rowH = 22, L = 150, R = 70, T = 8, H = T + rows.length * rowH + 22;
+    const max = Math.max(...rows.map(r => r.v)) * 1.08;
+    const X = v => L + v / max * (W - L - R);
+    const ticks = []; for (let t = 0; t <= max; t += max > 10 ? 5 : 2) ticks.push(t);
+    host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="排行長條圖">
+      ${ticks.map(t => `<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H - 20}" class="grid"/><text x="${X(t)}" y="${H - 6}" class="tick">${t}${unit}</text>`).join("")}
+      ${ref != null ? `<line x1="${X(ref)}" x2="${X(ref)}" y1="${T}" y2="${H - 20}" class="mid"/><text x="${X(ref) + 4}" y="${T + 10}" class="tick" style="text-anchor:start">${esc(refLabel || "")}</text>` : ""}
+      ${rows.map((r, i) => { const y = T + i * rowH, bw = Math.max(2, X(r.v) - L);
+        return `<g class="row"><rect x="0" y="${y}" width="${W}" height="${rowH}" class="hit"/>
+          <text x="${L - 8}" y="${y + rowH / 2 + 4}" class="rl">${esc(r.label)}</text>
+          <path d="M${L},${y + 4}H${L + bw - 4}Q${L + bw},${y + 4} ${L + bw},${y + 8}V${y + rowH - 8}Q${L + bw},${y + rowH - 4} ${L + bw - 4},${y + rowH - 4}H${L}Z" fill="${r.color}"/>
+          <text x="${L + bw + 6}" y="${y + rowH / 2 + 4}" class="dv" style="text-anchor:start">${f1(r.v)}${unit}${r.sub ? ` <tspan class="na">${esc(r.sub)}</tspan>` : ""}</text></g>`; }).join("")}
+    </svg>${note ? `<p class="hint">${note}</p>` : ""}`;
+    bindTips(host, ".row", i => rows[i].tip || `<b>${esc(rows[i].label)}</b><br>${f1(rows[i].v)}${unit}`);
+  }
+
+  // 偏差 × 準確度地圖：x = 偏差（負＝高估藍、正＝高估綠），y = 平均誤差（越下越準），點大小 = 筆數
+  function biasMap(host, { pts, colorL, colorR, note }) {
+    const W = 640, H = 360, L = 46, R = 16, T = 16, B = 44;
+    const xm = Math.max(14, ...pts.map(p => Math.abs(p.x))) * 1.05, ym = Math.max(...pts.map(p => p.y)) * 1.12;
+    const X = v => L + (v + xm) / (2 * xm) * (W - L - R), Y = v => T + v / ym * (H - T - B);
+    const xt = []; for (let t = -Math.floor(xm / 5) * 5; t <= xm; t += 5) xt.push(t);
+    const yt = []; for (let t = 0; t <= ym; t += ym > 10 ? 4 : 2) yt.push(t);
+    host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="民調機構偏差與準確度">
+      <rect x="${L}" y="${T}" width="${X(0) - L}" height="${H - T - B}" fill="${colorL}" opacity=".07"/>
+      <rect x="${X(0)}" y="${T}" width="${W - R - X(0)}" height="${H - T - B}" fill="${colorR}" opacity=".07"/>
+      ${yt.map(t => `<line x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}" class="grid"/><text x="${L - 6}" y="${Y(t) + 4}" class="tick end">${t}</text>`).join("")}
+      ${xt.map(t => `<text x="${X(t)}" y="${H - B + 16}" class="tick">${t > 0 ? "+" : ""}${t}</text>`).join("")}
+      <line x1="${X(0)}" x2="${X(0)}" y1="${T}" y2="${H - B}" class="mid"/>
+      <text x="${L + 6}" y="${T + 14}" class="axt" style="text-anchor:start">← 高估國民黨</text>
+      <text x="${W - R - 6}" y="${T + 14}" class="axt" style="text-anchor:end">高估民進黨 →</text>
+      <text x="${(L + W - R) / 2}" y="${H - 8}" class="axt">系統性偏差（綠營二黨得票，百分點）</text>
+      <text x="13" y="${(T + H - B) / 2}" class="axt" transform="rotate(-90 13 ${(T + H - B) / 2})">平均誤差（越下方越準）</text>
+      ${pts.map(p => `<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${(4 + Math.sqrt(p.n) * 2.6).toFixed(1)}" fill="${p.color}" class="pt bub"/>`).join("")}
+      ${pts.filter(p => p.label && (p.n >= 2 || p.y > 9 || p.y < 1.5)).map(p => `<text x="${(X(p.x) + 6 + Math.sqrt(p.n) * 2.6).toFixed(1)}" y="${(Y(p.y) + 4).toFixed(1)}" class="pl">${esc(p.label)}</text>`).join("")}
+    </svg>${note ? `<p class="hint">${note}</p>` : ""}`;
+    bindTips(host, ".bub", i => pts[i].tip || esc(pts[i].label));
+  }
+
+  return { donut, dumbbell, scatter, bars, matrix, hemicycle, histogram, rankBars, biasMap };
 })();

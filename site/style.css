@@ -216,3 +216,6 @@ th{color:var(--muted);font-weight:600;font-size:12px}
 .biasbar::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--muted)}
 .biasbar i{position:absolute;top:0;bottom:0}
 tr.ai-row td{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+
+.two.pt-charts{grid-template-columns:1fr;margin:8px 0 12px;gap:22px}.pt-charts h4{margin:0 0 6px;font-size:14px}
+.pt-table{margin:6px 0 10px}.pt-table summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0}
