@@ -3,7 +3,10 @@ const D = window.DATA;
 const C = D.counties.counties, F = D.forecast, P = D.polls, AI = D.ai_views;
 const byId = Object.fromEntries(C.map(c => [c.id, c]));
 const $ = s => document.querySelector(s);
-const DARK = matchMedia("(prefers-color-scheme: dark)").matches;
+const DARK = document.documentElement.dataset.theme === "dark";
+{ const b = document.getElementById("theme-btn");
+  if (b) { b.textContent = DARK ? "☀ 淺色模式" : "☾ 深色模式"; b.title = "切換網頁主題（會記住你的選擇）";
+    b.onclick = () => { localStorage.setItem("theme", DARK ? "light" : "dark"); location.reload(); }; } }
 // 政黨色：經 dataviz 驗證器檢查（淺色／深色各自通過色盲與一般視覺分辨門檻）
 const PC = DARK ? { DPP: "#6a9a1a", KMT: "#4a74e6", TPP: "#16a5a5", IND: "#8a8a8f" } : { DPP: "#2e8b2e", KMT: "#2547a8", TPP: "#1ba3c6", IND: "#8a8a8f" };
 const NEUTRAL = DARK ? "#3a3a3e" : "#e9e7e1";

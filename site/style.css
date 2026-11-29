@@ -4,7 +4,7 @@
   --accent:#b4572b;--radius:12px;
   font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
 }
-@media (prefers-color-scheme:dark){:root{--bg:#141416;--card:#1e1e22;--ink:#ececef;--muted:#9a9aa2;--line:#2e2e34;--dpp-l:#2a3a16;--kmt-l:#1e2a4d;--dpp:#6a9a1a;--kmt:#4a74e6;--tpp:#16a5a5}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#141416;--card:#1e1e22;--ink:#ececef;--muted:#9a9aa2;--line:#2e2e34;--dpp-l:#2a3a16;--kmt-l:#1e2a4d;--dpp:#6a9a1a;--kmt:#4a74e6;--tpp:#16a5a5}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px}
 a{color:inherit}
@@ -208,3 +208,6 @@ th{color:var(--muted);font-weight:600;font-size:12px}
 .maplinks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
 .maplinks button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:4px 12px;cursor:pointer}
 .maplinks button:hover{border-color:var(--accent);color:var(--accent)}
+
+.theme-btn{margin-left:8px;font:inherit;font-size:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:4px 12px;cursor:pointer;white-space:nowrap}
+.theme-btn:hover{border-color:var(--accent)}
