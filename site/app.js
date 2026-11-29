@@ -116,6 +116,23 @@ const LAYERS = {
   cind: { name: () => "議員無黨籍得票", group: "議員",
     val: c => c.council_vote2026?.share?.IND ?? null, color: v => seq(Math.min(1, v / 70)), lab: v => `${fmt(v, 0)}%`, legend: ["政黨化高", "地方派系／無黨籍強"], seq: true,
     tip: c => `無黨籍及未經政黨推薦得票 ${c.council_vote2026?.share?.IND ?? 0}%：越高代表地方派系越強、政黨標籤越弱` },
+  vkmt: { name: () => "國民黨村里組織密度", group: "村里長",
+    val: c => { const v = c.village2026; return v ? (v.KMT || 0) / v.total * 100 : null; },
+    color: v => mix(NEUTRAL, PC.KMT, Math.min(1, Math.sqrt(v / 45))), lab: v => `${fmt(v, v < 10 ? 1 : 0)}%`, legend: ["少", "國民黨掛牌村里長比例高"], gradFn: t => mix(NEUTRAL, PC.KMT, t),
+    tip: c => { const v = c.village2026 || {}; return `村里長共 ${v.total} 位：國民黨 ${v.KMT ?? "未列"}、民進黨 ${v.DPP ?? "未列"}、無黨籍 ${v.IND ?? "未列"}<br>國民黨掛牌比例＝國民黨村里長 ÷ 全部村里`; } },
+  vbg: { name: () => "掛牌村里長 綠 vs 藍", group: "村里長",
+    val: c => { const v = c.village2026 || {}; const d = v.DPP || 0, k = v.KMT || 0; return d + k >= 6 ? d / (d + k) * 100 : null; },
+    color: v => diverge(Math.max(0, Math.min(1, v / 100))), lab: (v, c) => { const x = c.village2026 || {}; return v == null ? `藍${x.KMT || 0}・綠${x.DPP || 0}` : `綠${fmt(v, 0)}%`; },
+    legend: ["國民黨掛牌較多", "民進黨掛牌較多"], grad: [0, 1],
+    tip: c => { const v = c.village2026 || {}; return `掛牌村里長：國民黨 ${v.KMT ?? 0}、民進黨 ${v.DPP ?? 0}${(v.KMT || 0) + (v.DPP || 0) < 6 ? "<br>掛牌人數太少，不計比例" : ""}`; } },
+  vind: { name: () => "村里長無黨籍比例", group: "村里長",
+    val: c => { const v = c.village2026; return v ? (v.IND || 0) / v.total * 100 : null; },
+    color: v => seq(Math.max(0, Math.min(1, (v - 50) / 50))), lab: v => `${fmt(v, 0)}%`, legend: ["政黨掛牌多", "幾乎全是無黨籍"], seq: true,
+    tip: c => { const v = c.village2026 || {}; return `無黨籍村里長 ${v.IND ?? 0} / ${v.total}` ; } },
+  twn: { name: () => "鄉鎮市長最大黨", group: "村里長",
+    val: c => { const t = c.township2026; if (!t) return null; const e = ["KMT", "DPP", "IND"].map(k => [k, t[k] || 0]).sort((a, b) => b[1] - a[1])[0]; return { party: e[0], n: e[1], share: e[1] / t.total, t }; },
+    color: v => mix(NEUTRAL, PC[v.party], Math.min(1, 0.35 + v.share * 1.1)), lab: v => v == null ? "無鄉鎮" : `${PN[v.party].slice(0, 1)}${v.n}/${v.t.total}`,
+    tip: c => { const t = c.township2026; return t ? `鄉鎮市長共 ${t.total} 席：國民黨 ${t.KMT}、民進黨 ${t.DPP}、無黨籍 ${t.IND}` : "此縣市沒有鄉鎮市長選舉（直轄市與省轄市的區長為官派）"; } },
   resid: { name: () => "超額表現", val: c => F.demography?.county[c.id]?.residual, color: v => diverge(.5 + Math.max(-.5, Math.min(.5, v / 12))), lab: v => `${v > 0 ? "綠+" : "藍+"}${fmt(Math.abs(v), 1)}`, legend: ["藍營超出結構", "綠營超出結構"], grad: [0, 1] },
 };
 window.showLayer = k => { layer = k; renderTabs(); renderMap(); document.querySelector("#map").scrollIntoView({ behavior: "smooth" }); };
@@ -153,7 +170,7 @@ function renderMap() {
     el.onmouseleave = () => { tip.hidden = true; };
   });
   if (L.legend) {
-    const g = L.seq ? `linear-gradient(90deg,${seq(0)},${seq(1)})` : `linear-gradient(90deg,${diverge(0)},${diverge(.5)},${diverge(1)})`;
+    const g = L.gradFn ? `linear-gradient(90deg,${L.gradFn(0)},${L.gradFn(1)})` : L.seq ? `linear-gradient(90deg,${seq(0)},${seq(1)})` : `linear-gradient(90deg,${diverge(0)},${diverge(.5)},${diverge(1)})`;
     $("#legend").innerHTML = `<span>${L.legend[0]}</span><span class="grad" style="background:${g}"></span><span>${L.legend[1]}</span>`;
   } else {
     $("#legend").innerHTML = Object.entries(PN).map(([k, n]) => `<span><span class="pill" style="background:${PC[k]}">&nbsp;</span>${n}</span>`).join("") + "<span>（顏色深淺 = 得票領先幅度）</span>";
@@ -174,6 +191,7 @@ function renderDetail() {
         ${m.flip ? `<span class="flip">　翻轉</span>` : ""}${m.pending ? `<div class="pend">⚠ 差距在驗票門檻內，結果可能變動</div>` : ""}</dd>
       <dt>投票率</dt><dd>${fmt(m.turnout, 2)}%</dd>
       <dt>議會席次</dt><dd>${["KMT", "DPP", "TPP", "IND"].filter(k => c.council2026?.[k]).map(k => `${PN[k].slice(0, 1)} ${c.council2026[k]}`).join("、")}（共 ${c.council2026?.total ?? "—"} 席）<br><span class="hint" style="margin:0">2022：${["KMT", "DPP", "TPP", "IND"].filter(k => c.council2022?.[k]).map(k => `${PN[k].slice(0, 1)} ${c.council2022[k]}`).join("、")}</span></dd>
+      <dt>村里長</dt><dd>${c.village2026 ? `共 ${c.village2026.total}：國 ${c.village2026.KMT ?? "未列"}、民 ${c.village2026.DPP ?? "未列"}、無 ${c.village2026.IND ?? "未列"}` : "—"}${c.township2026 ? `<br><span class="hint" style="margin:0">鄉鎮市長 ${c.township2026.total}：國 ${c.township2026.KMT}、民 ${c.township2026.DPP}、無 ${c.township2026.IND}</span>` : ""}</dd>
       <dt>議員得票</dt><dd>${c.council_vote2026 ? stack(Object.fromEntries(["DPP", "KMT", "TPP", "IND"].map(k => [k, c.council_vote2026.share[k] || 0]))) : "—"}</dd>
       <dt>2028 預測</dt><dd>${esc(mu().label)}：賴清德在此縣市勝出機率 <b>${fmt(prob, 0)}%</b></dd>
     </dl>
