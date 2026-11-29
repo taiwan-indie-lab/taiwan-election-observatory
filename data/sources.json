@@ -1,0 +1,101 @@
+{
+  "_note": "category：official 官方 / poll 民調 / media 國內媒體 / thinktank 智庫學術 / foreign 國外媒體。stance 為該來源對 2028 的主要判讀摘要（Claude 撰寫，非原文引用）。",
+  "items": [
+    {
+      "category": "official",
+      "name": "中央選舉委員會 2026 地方選舉開票",
+      "url": "https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html",
+      "stance": "官方結果，12/4 公告當選名單"
+    },
+    {
+      "category": "media",
+      "name": "商業周刊：22縣市長得票數、投票率",
+      "url": "https://www.businessweekly.com.tw/focus/blog/3023669",
+      "stance": "本站縣市長得票主要來源"
+    },
+    {
+      "category": "media",
+      "name": "瘋先生：政黨席次與得票率",
+      "url": "https://mrmad.com.tw/2026-taiwan-local-election-results",
+      "stance": "全國縣市長政黨得票 綠48.04% / 藍46.86%"
+    },
+    {
+      "category": "media",
+      "name": "風傳媒：縣市議員席次圖解",
+      "url": "https://www.storm.mg/article/11186132",
+      "stance": "議員 藍344、綠309、白34"
+    },
+    {
+      "category": "media",
+      "name": "ETtoday：藍丟6縣市 盧秀燕戰2028先受傷",
+      "url": "https://ettoday.net/news/20261129/3280365.htm",
+      "stance": "台中失守削弱盧秀燕，鄭麗文未請辭"
+    },
+    {
+      "category": "media",
+      "name": "ETtoday：外媒稱盧秀燕為藍營最強",
+      "url": "https://www.ettoday.net/news/20261027/3261325.htm",
+      "stance": "選前外媒分析；引台灣民心調查賴滿意度52.2%"
+    },
+    {
+      "category": "poll",
+      "name": "震傳媒／山水民調（2026/8）",
+      "url": "https://www.storm.mg/article/11157853",
+      "stance": "藍營人選：蔣20.4、韓18.9、盧16.6、鄭4.3"
+    },
+    {
+      "category": "poll",
+      "name": "台灣勵志協會（2026/7）",
+      "url": "https://newtalk.tw/news/view/2026-07-27/1049574",
+      "stance": "蔣30、盧22.7、韓19"
+    },
+    {
+      "category": "poll",
+      "name": "負數票協會（2026/6）",
+      "url": "https://news.tvbs.com.tw/politics/3233044",
+      "stance": "三腳督 賴37.7、盧31、柯7.5；淨支持率盧超車"
+    },
+    {
+      "category": "thinktank",
+      "name": "CSIS：Taiwan’s 2026 Nine-in-One Elections: Things to Watch",
+      "url": "https://www.csis.org/analysis/taiwans-2026-nine-one-elections-things-watch",
+      "stance": "地方選舉不是 2028 可靠預測指標，主要反映政黨動能與候選人實力"
+    },
+    {
+      "category": "thinktank",
+      "name": "NBR：A Look Ahead to Taiwan’s 2026 Local Elections",
+      "url": "https://www.nbr.org/publication/a-look-ahead-to-taiwans-2026-local-elections/",
+      "stance": "提醒勿過度外推至 2028；敗選黨主席常請辭"
+    },
+    {
+      "category": "thinktank",
+      "name": "Jamestown：Local Elections to set Stage for Taiwan’s Next President",
+      "url": "https://jamestown.org/local-elections-to-set-stage-for-taiwans-next-president/",
+      "stance": "台中為指標：綠勝將削弱盧秀燕 2028 機會"
+    },
+    {
+      "category": "foreign",
+      "name": "The Wire China：How Taiwan’s November Local Elections Could Change the World",
+      "url": "https://www.thewirechina.com/2026/10/25/how-taiwans-november-local-elections-could-change-the-world/",
+      "stance": "選舉結果牽動兩岸與美中台關係"
+    },
+    {
+      "category": "foreign",
+      "name": "TaiwanPlus：DPP Expands Local Footprint",
+      "url": "https://www.taiwanplus.com/news/taiwan-news/politics/261129002/kmt-taipei-mayor-chiang-wan-an-wins-second-term-as-dpp-expands-local-footprint",
+      "stance": "藍守台北、綠擴張地方版圖"
+    },
+    {
+      "category": "foreign",
+      "name": "Focus Taiwan 開票直播",
+      "url": "https://focustaiwan.tw/politics/202611285002",
+      "stance": "翻轉縣市清單、雲林花蓮計票過程"
+    },
+    {
+      "category": "foreign",
+      "name": "Nacionale：What do Taiwan's local election results mean?",
+      "url": "https://www.nacionale.com/en/articles/what-do-taiwan-local-election-results-mean-lai-kmt-china-2028",
+      "stance": "對賴 2028 是混合訊號"
+    }
+  ]
+}

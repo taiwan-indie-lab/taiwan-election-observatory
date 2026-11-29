@@ -1,0 +1,71 @@
+{
+ "_note": "民調／預測機構準確度紀錄（house effect）。誤差以綠營二黨得票率計：正值=高估民進黨。",
+ "pollsters": [
+  {
+   "name": "台灣議題研究中心（TPOC）",
+   "item": "2026 六都主要候選人得票率預測（選前，發布日期待補）",
+   "source": "使用者提供圖片，2026-11-29",
+   "races": [
+    {
+     "city": "台北市",
+     "pred_dpp_2p": 48.99,
+     "actual_dpp_2p": 45.96,
+     "error_dpp": 3.03,
+     "winner_correct": true,
+     "pred_winner": "蔣萬安",
+     "actual_winner": "蔣萬安"
+    },
+    {
+     "city": "新北市",
+     "pred_dpp_2p": 50.73,
+     "actual_dpp_2p": 48.51,
+     "error_dpp": 2.22,
+     "winner_correct": false,
+     "pred_winner": "蘇巧慧",
+     "actual_winner": "李四川"
+    },
+    {
+     "city": "桃園市",
+     "pred_dpp_2p": 43.27,
+     "actual_dpp_2p": 44.32,
+     "error_dpp": -1.05,
+     "winner_correct": true,
+     "pred_winner": "張善政",
+     "actual_winner": "張善政"
+    },
+    {
+     "city": "台中市",
+     "pred_dpp_2p": 47.09,
+     "actual_dpp_2p": 51.16,
+     "error_dpp": -4.07,
+     "winner_correct": false,
+     "pred_winner": "江啟臣",
+     "actual_winner": "何欣純"
+    },
+    {
+     "city": "台南市",
+     "pred_dpp_2p": 59.61,
+     "actual_dpp_2p": 54.01,
+     "error_dpp": 5.6,
+     "winner_correct": true,
+     "pred_winner": "陳亭妃",
+     "actual_winner": "陳亭妃"
+    },
+    {
+     "city": "高雄市",
+     "pred_dpp_2p": 55.49,
+     "actual_dpp_2p": 53.6,
+     "error_dpp": 1.89,
+     "winner_correct": true,
+     "pred_winner": "賴瑞隆",
+     "actual_winner": "賴瑞隆"
+    }
+   ],
+   "summary": {
+    "winner_hit": "4/6",
+    "mae": 2.98,
+    "mean_bias_dpp": 1.27
+   }
+  }
+ ]
+}

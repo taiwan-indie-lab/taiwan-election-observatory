@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台灣選舉觀測站｜2028 總統大選預測</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">台灣選舉觀測站 <span class="tag">2028 預測 v1.1</span></div>
+    <nav>
+      <a href="#forecast">2028 預測</a><a href="#map">縣市版圖</a><a href="#local">九合一結果</a><a href="#polls">民調</a><a href="#cross">交叉比對</a><a href="#ai">AI 觀點</a><a href="#method">方法與更新</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">資料截至 <span id="asof"></span>　·　網站建置 <span id="built"></span></p>
+      <h1>2028 總統大選：<span id="hero-line"></span></h1>
+      <p class="lede" id="hero-sub"></p>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section id="forecast">
+    <h2>2028 對決情境</h2>
+    <p class="hint">點選情境，下方縣市地圖會切換成該情境的各縣市勝率。百分比為 20,000 次模擬中賴清德勝選的比例；橫條為綠營二黨得票率 80% 區間。</p>
+    <div class="matchups" id="matchups"></div>
+
+    <div class="panel whatif">
+      <h3>自己調參數（What-if）</h3>
+      <div class="sliders">
+        <label>白營選民轉投在野比例 <output id="o-trans"></output><input type="range" id="s-trans" min="40" max="85" step="1"></label>
+        <label>賴清德施政滿意度 <output id="o-appr"></output><input type="range" id="s-appr" min="35" max="65" step="0.5"></label>
+        <label>在野候選人加分 <output id="o-cand"></output><input type="range" id="s-cand" min="-4" max="4" step="0.1"></label>
+        <label>地方選舉訊號權重 <output id="o-local"></output><input type="range" id="s-local" min="0" max="0.5" step="0.05"></label>
+      </div>
+      <div class="whatif-out" id="whatif-out"></div>
+      <p class="hint">What-if 以常態近似即時計算（藍白合情境），與正式模擬結果可能差 1–2 個百分點。</p>
+    </div>
+  </section>
+
+  <section id="map">
+    <h2>縣市政治版圖</h2>
+    <div class="layer-tabs" id="layer-tabs"></div>
+    <div class="map-grid">
+      <div class="tilemap" id="tilemap"></div>
+      <aside class="detail panel" id="detail"><p class="hint">點選縣市查看人口、歷次選舉與 2028 勝率。</p></aside>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="region-table panel" id="region-table"></div>
+    <div class="panel" id="structure"></div>
+  </section>
+
+  <section id="local">
+    <h2>2026 九合一結果</h2>
+    <div class="two">
+      <div class="panel"><h3>縣市長席次</h3><div id="seat-bar"></div><div id="flip-list"></div></div>
+      <div class="panel"><h3>縣市議員席次（919 席）</h3><div id="council-bar"></div><p class="hint" id="grassroots"></p></div>
+    </div>
+    <div class="panel"><h3>22 縣市長開票</h3><div class="table-scroll"><table id="mayor-table"></table></div></div>
+  </section>
+
+  <section id="polls">
+    <h2>民調追蹤</h2>
+    <div class="two">
+      <div class="panel"><h3>藍營 2028 人選民調</h3><div id="kmt-chart"></div></div>
+      <div class="panel"><h3>總統施政評價與對決</h3><div id="appr-list"></div></div>
+    </div>
+    <div class="panel" id="track"></div>
+  </section>
+
+  <section id="cross">
+    <h2>交叉比對：四個訊號</h2>
+    <p class="hint">每個訊號都換算成「賴清德在綠 vs 藍白合中的二黨得票率」，50% 為勝負線。</p>
+    <div id="signals" class="panel"></div>
+    <h3>國內外分析觀點</h3>
+    <div id="source-cards" class="cards"></div>
+  </section>
+
+  <section id="ai">
+    <h2>AI 觀點：Claude × Gemini</h2>
+    <div class="two">
+      <div class="panel ai" id="ai-claude"></div>
+      <div class="panel ai" id="ai-gemini"></div>
+    </div>
+    <div class="panel" id="ai-consensus"></div>
+  </section>
+
+  <section id="method">
+    <h2>方法與更新頻率</h2>
+    <div class="panel" id="schedule"></div>
+    <div class="panel method-text">
+      <h3>模型說明</h3>
+      <ol>
+        <li><b>結構基本盤</b>：2024 總統三黨得票，假設藍白合時白營選民依設定比例流向。</li>
+        <li><b>對決民調</b>：頭對頭民調依 4 個月半衰期降權；民調越舊、越少，權重自動越低。</li>
+        <li><b>執政評價</b>：總統滿意度每高於 50% 一個百分點，現任者得票約 +0.35。</li>
+        <li><b>地方選舉</b>：2026 縣市長全國累計得票，因預測力弱只給約兩成權重。</li>
+        <li><b>縣市層級</b>：以各縣市相對全國的政治傾向（PVI）加上隨機誤差，模擬 20,000 次。</li>
+      </ol>
+      <p class="hint">限制：2024 縣市得票為近似值、民調多為非機率樣本、候選人未定。本站為研究用途的機率估計，不是對結果的保證。</p>
+    </div>
+    <div class="panel"><h3>資料來源</h3><ul id="sources" class="src-list"></ul></div>
+  </section>
+</main>
+<footer class="wrap foot">資料：中選會、各民調機構、媒體與智庫公開報導 · 分析：Claude（Anthropic）· 交叉驗證：Gemini（Google，待啟用）</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

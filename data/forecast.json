@@ -1,0 +1,655 @@
+{
+  "generated": "2026-11-29T16:21:38",
+  "as_of": "2026-11-29",
+  "model_version": "v1.1",
+  "signals": {
+    "fund": 47.9,
+    "poll": 52.47,
+    "appr": 50.77,
+    "local": 50.62,
+    "weights": {
+      "fund": 0.396,
+      "poll": 0.095,
+      "appr": 0.283,
+      "local": 0.226
+    },
+    "core_dpp_two_party": 49.76
+  },
+  "overall_dpp_win_prob": 56.7,
+  "matchups": [
+    {
+      "dpp_win_prob": 36.0,
+      "dpp_two_party_median": 48.77,
+      "dpp_two_party_p10": 44.33,
+      "dpp_two_party_p90": 53.24,
+      "county_dpp_prob": {
+        "TPE": 21.2,
+        "NTPC": 28.0,
+        "KEE": 11.2,
+        "TYN": 17.1,
+        "YIL": 70.9,
+        "HSC": 11.2,
+        "HSZ": 3.2,
+        "MIA": 1.6,
+        "TXG": 31.0,
+        "CHA": 44.2,
+        "NAN": 10.0,
+        "YUN": 76.3,
+        "CYI": 64.0,
+        "CYQ": 93.3,
+        "TNN": 92.5,
+        "KHH": 85.7,
+        "PIF": 83.6,
+        "HUA": 0.0,
+        "TTT": 0.6,
+        "PEN": 28.4,
+        "KIN": 0.0,
+        "LIE": 0.0
+      },
+      "id": "lai_chiang_unified",
+      "label": "賴清德 vs 蔣萬安（藍白合）",
+      "dpp": "賴清德",
+      "opp": "蔣萬安",
+      "type": "藍白合",
+      "note": "藍營初選民調領先、中間選民好感高；但剛連任台北市長，提前參選需面對『落跑』質疑"
+    },
+    {
+      "dpp_win_prob": 43.8,
+      "dpp_two_party_median": 49.43,
+      "dpp_two_party_p10": 44.9,
+      "dpp_two_party_p90": 53.94,
+      "county_dpp_prob": {
+        "TPE": 26.2,
+        "NTPC": 33.6,
+        "KEE": 14.9,
+        "TYN": 22.1,
+        "YIL": 75.6,
+        "HSC": 14.7,
+        "HSZ": 4.8,
+        "MIA": 2.5,
+        "TXG": 36.6,
+        "CHA": 50.0,
+        "NAN": 13.4,
+        "YUN": 80.0,
+        "CYI": 69.2,
+        "CYQ": 95.0,
+        "TNN": 94.0,
+        "KHH": 88.6,
+        "PIF": 86.9,
+        "HUA": 0.0,
+        "TTT": 0.7,
+        "PEN": 33.9,
+        "KIN": 0.0,
+        "LIE": 0.0
+      },
+      "id": "lai_lu_unified",
+      "label": "賴清德 vs 盧秀燕（藍白合）",
+      "dpp": "賴清德",
+      "opp": "盧秀燕",
+      "type": "藍白合",
+      "note": "施政滿意度高，但台中接班失利削弱其『中台灣票倉』論述"
+    },
+    {
+      "dpp_win_prob": 56.9,
+      "dpp_two_party_median": 50.58,
+      "dpp_two_party_p10": 46.12,
+      "dpp_two_party_p90": 55.07,
+      "county_dpp_prob": {
+        "TPE": 34.7,
+        "NTPC": 43.1,
+        "KEE": 21.9,
+        "TYN": 30.9,
+        "YIL": 83.1,
+        "HSC": 21.7,
+        "HSZ": 8.3,
+        "MIA": 4.5,
+        "TXG": 46.9,
+        "CHA": 61.1,
+        "NAN": 19.6,
+        "YUN": 86.7,
+        "CYI": 77.9,
+        "CYQ": 97.2,
+        "TNN": 96.9,
+        "KHH": 92.9,
+        "PIF": 91.8,
+        "HUA": 0.1,
+        "TTT": 1.7,
+        "PEN": 44.4,
+        "KIN": 0.0,
+        "LIE": 0.0
+      },
+      "id": "lai_han_unified",
+      "label": "賴清德 vs 韓國瑜（藍白合）",
+      "dpp": "賴清德",
+      "opp": "韓國瑜",
+      "type": "藍白合",
+      "note": "深藍動員強，但2020敗選記憶與兩極化形象限制中間票"
+    },
+    {
+      "dpp_win_prob": 74.2,
+      "dpp_two_party_median": 52.29,
+      "dpp_two_party_p10": 47.82,
+      "dpp_two_party_p90": 56.81,
+      "county_dpp_prob": {
+        "TPE": 50.4,
+        "NTPC": 59.3,
+        "KEE": 35.1,
+        "TYN": 45.2,
+        "YIL": 91.5,
+        "HSC": 34.9,
+        "HSZ": 16.2,
+        "MIA": 9.8,
+        "TXG": 62.4,
+        "CHA": 74.9,
+        "NAN": 32.2,
+        "YUN": 93.8,
+        "CYI": 88.3,
+        "CYQ": 98.9,
+        "TNN": 98.7,
+        "KHH": 97.1,
+        "PIF": 96.4,
+        "HUA": 0.3,
+        "TTT": 3.9,
+        "PEN": 59.9,
+        "KIN": 0.0,
+        "LIE": 0.0
+      },
+      "id": "lai_cheng_unified",
+      "label": "賴清德 vs 鄭麗文（藍白合）",
+      "dpp": "賴清德",
+      "opp": "鄭麗文",
+      "type": "藍白合",
+      "note": "黨主席但民調僅4–5%，九合一失利後黨內壓力大"
+    },
+    {
+      "dpp_win_prob": 80.8,
+      "dpp_two_party_median": 53.61,
+      "dpp_two_party_p10": 48.28,
+      "dpp_two_party_p90": 58.97,
+      "county_dpp_prob": {
+        "TPE": 57.6,
+        "NTPC": 65.5,
+        "KEE": 41.8,
+        "TYN": 52.0,
+        "YIL": 93.7,
+        "HSC": 41.8,
+        "HSZ": 20.7,
+        "MIA": 13.2,
+        "TXG": 69.0,
+        "CHA": 80.0,
+        "NAN": 38.9,
+        "YUN": 95.2,
+        "CYI": 91.2,
+        "CYQ": 99.4,
+        "TNN": 99.1,
+        "KHH": 97.9,
+        "PIF": 97.5,
+        "HUA": 0.5,
+        "TTT": 5.9,
+        "PEN": 67.1,
+        "KIN": 0.0,
+        "LIE": 0.0
+      },
+      "id": "lai_lu_huang_3way",
+      "label": "賴清德 vs 盧秀燕 vs 黃國昌",
+      "dpp": "賴清德",
+      "opp": "盧秀燕",
+      "type": "三腳督",
+      "note": "藍白合破局，民眾黨自推人選"
+    },
+    {
+      "dpp_win_prob": 74.3,
+      "dpp_two_party_median": 52.77,
+      "dpp_two_party_p10": 47.36,
+      "dpp_two_party_p90": 58.25,
+      "county_dpp_prob": {
+        "TPE": 50.9,
+        "NTPC": 59.1,
+        "KEE": 35.2,
+        "TYN": 45.6,
+        "YIL": 91.0,
+        "HSC": 36.0,
+        "HSZ": 16.4,
+        "MIA": 10.5,
+        "TXG": 62.6,
+        "CHA": 74.9,
+        "NAN": 32.9,
+        "YUN": 93.2,
+        "CYI": 88.1,
+        "CYQ": 98.9,
+        "TNN": 98.5,
+        "KHH": 97.0,
+        "PIF": 96.1,
+        "HUA": 0.4,
+        "TTT": 4.2,
+        "PEN": 60.0,
+        "KIN": 0.0,
+        "LIE": 0.0
+      },
+      "id": "lai_chiang_huang_3way",
+      "label": "賴清德 vs 蔣萬安 vs 黃國昌",
+      "dpp": "賴清德",
+      "opp": "蔣萬安",
+      "type": "三腳督",
+      "note": "藍白合破局"
+    }
+  ],
+  "county_pvi": {
+    "TPE": -2.22,
+    "NTPC": -1.31,
+    "KEE": -3.97,
+    "TYN": -2.81,
+    "YIL": 3.57,
+    "HSC": -3.97,
+    "HSZ": -6.59,
+    "MIA": -7.84,
+    "TXG": -0.93,
+    "CHA": 0.61,
+    "NAN": -4.26,
+    "YUN": 4.23,
+    "CYI": 2.79,
+    "CYQ": 7.69,
+    "TNN": 7.35,
+    "KHH": 5.77,
+    "PIF": 5.44,
+    "HUA": -14.06,
+    "TTT": -9.86,
+    "PEN": -1.21,
+    "KIN": -30.57,
+    "LIE": -28.94
+  },
+  "county_detail": {
+    "TPE": {
+      "components": {
+        "pvi24": -2.68,
+        "mayor26": -2.33,
+        "council26": -0.64
+      },
+      "lean": -2.22,
+      "electorate_10k": 148.5,
+      "margin2026": 8.03,
+      "median_dpp_by_matchup": {
+        "lai_chiang_unified": 46.5,
+        "lai_lu_unified": 47.2,
+        "lai_han_unified": 48.3,
+        "lai_cheng_unified": 50.0
+      },
+      "battleground": 77.8
+    },
+    "NTPC": {
+      "components": {
+        "pvi24": -2.12,
+        "mayor26": -1.05,
+        "council26": 1.07
+      },
+      "lean": -1.31,
+      "electorate_10k": 215.6,
+      "margin2026": 2.96,
+      "median_dpp_by_matchup": {
+        "lai_chiang_unified": 47.5,
+        "lai_lu_unified": 48.2,
+        "lai_han_unified": 49.3,
+        "lai_cheng_unified": 51.0
+      },
+      "battleground": 144.9
+    },
+    "KEE": {
+      "components": {
+        "pvi24": -6.11,
+        "mayor26": -1.23,
+        "council26": -0.42
+      },
+      "lean": -3.97,
+      "electorate_10k": 18.9,
+      "margin2026": 3.65,
+      "median_dpp_by_matchup": {
+        "lai_chiang_unified": 44.8,
+        "lai_lu_unified": 45.5,
+        "lai_han_unified": 46.6,
+        "lai_cheng_unified": 48.3
+      },
+      "battleground": 5.6
+    },
+    "TYN": {
+      "components": {
+        "pvi24": -3.27,
+        "mayor26": -3.15,
+        "council26": -0.84
+      },
+      "lean": -2.81,
+      "electorate_10k": 116.9,
+      "margin2026": 11.36,
+      "median_dpp_by_matchup": {
+        "lai_chiang_unified": 45.9,
+        "lai_lu_unified": 46.6,
+        "lai_han_unified": 47.7,
+        "lai_cheng_unified": 49.4
+      },
+      "battleground": 51.7
+    },
+    "YIL": {
+      "components": {
+        "pvi24": 4.48,
+        "mayor26": 2.09,
+        "council26": 1.98
+      },
+      "lean": 3.57,
+      "electorate_10k": 24.5,
+      "margin2026": 9.41,
+      "median_dpp_by_matchup": {
+        "lai_chiang_unified": 52.3,
+        "lai_lu_unified": 53.0,
+        "lai_han_unified": 54.1,
+        "lai_cheng_unified": 55.8
+      },
+      "battleground": 12.0
+    },
+    "HSC": {
+      "components": {
+        "pvi24": -4.36,
+        "mayor26": -4.88,
+        "council26": -1.31
+      },
+      "lean": -3.97,
+      "electorate_10k": 23.9,
+      "margin2026": 17.74,
+      "median_dpp_by_matchup": {
+        "lai_chiang_unified": 44.8,
+        "lai_lu_unified": 45.5,
+        "lai_han_unified": 46.6,
+        "lai_cheng_unified": 48.3
+      },
+      "battleground": 7.0
+    },
+    "HSZ": {
+      "components": {
+        "pvi24": -11.41,
+        "mayor26": 4.03,
+        "council26": -5.42
+      },
+      "lean": -6.59,
+      "electorate_10k": 31.7,
+      "margin2026": 16.97,
+      "median_dpp_by_matchup": {
+        "lai_chiang_unified": 42.2,
+        "lai_lu_unified": 42.9,
+        "lai_han_unified": 44.0,
+        "lai_cheng_unified": 45.7
+      },
+      "battleground": 3.0
+    },
+    "MIA": {
+      "components": {
+        "pvi24": -10.29,
+        "mayor26": -6.42,
+        "council26": -0.84
+      },
+      "lean": -7.84,
+      "electorate_10k": 28.6,
+      "margin2026": 24.42,
+      "median_dpp_by_matchup": {
+        "lai_chiang_unified": 40.9,
+        "lai_lu_unified": 41.6,
+        "lai_han_unified": 42.7,
+        "lai_cheng_unified": 44.4
+      },
+      "battleground": 1.4
+    },
+    "TXG": {
+      "components": {
+        "pvi24": -2.05,
+        "mayor26": 0.27,
+        "council26": 1.09
+      },
+      "lean": -0.93,
+      "electorate_10k": 155.0,
+      "margin2026": 2.29,
+      "median_dpp_by_matchup": {
+        "lai_chiang_unified": 47.8,
+        "lai_lu_unified": 48.5,
+        "lai_han_unified": 49.6,
+        "lai_cheng_unified": 51.3
+      },
+      "battleground": 113.4
+    },
+    "CHA": {
+      "components": {
+        "pvi24": 1.08,
+        "mayor26": 1.25,
+        "council26": -2.74
+      },
+      "lean": 0.61,
+      "electorate_10k": 66.7,
+      "margin2026": 5.45,
+      "median_dpp_by_matchup": {
+        "lai_chiang_unified": 49.4,
+        "lai_lu_unified": 50.1,
+        "lai_han_unified": 51.2,
+        "lai_cheng_unified": 52.9
+      },
+      "battleground": 66.7
+    },
+    "NAN": {
+      "components": {
+        "pvi24": -3.79,
+        "mayor26": -6.56,
+        "council26": -2.74
+      },
+      "lean": -4.26,
+      "electorate_10k": 27.0,
+      "margin2026": 25.0,
+      "median_dpp_by_matchup": {
+        "lai_chiang_unified": 44.5,
+        "lai_lu_unified": 45.2,
+        "lai_han_unified": 46.3,
+        "lai_cheng_unified": 48.0
+      },
+      "battleground": 7.2
+    },
+    "YUN": {
+      "components": {
+        "pvi24": 6.11,
+        "mayor26": -0.3,
+        "council26": 3.83
+      },
+      "lean": 4.23,
+      "electorate_10k": 36.9,
+      "margin2026": 0.05,
+      "median_dpp_by_matchup": {
+        "lai_chiang_unified": 53.0,
+        "lai_lu_unified": 53.7,
+        "lai_han_unified": 54.8,
+        "lai_cheng_unified": 56.5
+      },
+      "battleground": 14.7
+    },
+    "CYI": {
+      "components": {
+        "pvi24": 3.8,
+        "mayor26": 2.58,
+        "council26": -1.31
+      },
+      "lean": 2.79,
+      "electorate_10k": 13.3,
+      "margin2026": 11.03,
+      "median_dpp_by_matchup": {
+        "lai_chiang_unified": 51.6,
+        "lai_lu_unified": 52.3,
+        "lai_han_unified": 53.4,
+        "lai_cheng_unified": 55.1
+      },
+      "battleground": 8.2
+    },
+    "CYQ": {
+      "components": {
+        "pvi24": 9.53,
+        "mayor26": 2.62,
+        "council26": 8.33
+      },
+      "lean": 7.69,
+      "electorate_10k": 26.5,
+      "margin2026": 11.74,
+      "median_dpp_by_matchup": {
+        "lai_chiang_unified": 56.5,
+        "lai_lu_unified": 57.2,
+        "lai_han_unified": 58.3,
+        "lai_cheng_unified": 60.0
+      },
+      "battleground": 2.7
+    },
+    "TNN": {
+      "components": {
+        "pvi24": 10.22,
+        "mayor26": 1.69,
+        "council26": 4.85
+      },
+      "lean": 7.35,
+      "electorate_10k": 98.0,
+      "margin2026": 7.79,
+      "median_dpp_by_matchup": {
+        "lai_chiang_unified": 56.1,
+        "lai_lu_unified": 56.8,
+        "lai_han_unified": 57.9,
+        "lai_cheng_unified": 59.6
+      },
+      "battleground": 11.8
+    },
+    "KHH": {
+      "components": {
+        "pvi24": 8.24,
+        "mayor26": 1.49,
+        "council26": 2.61
+      },
+      "lean": 5.77,
+      "electorate_10k": 145.2,
+      "margin2026": 7.11,
+      "median_dpp_by_matchup": {
+        "lai_chiang_unified": 54.5,
+        "lai_lu_unified": 55.2,
+        "lai_han_unified": 56.3,
+        "lai_cheng_unified": 58.0
+      },
+      "battleground": 33.1
+    },
+    "PIF": {
+      "components": {
+        "pvi24": 6.81,
+        "mayor26": 5.42,
+        "council26": -0.46
+      },
+      "lean": 5.44,
+      "electorate_10k": 44.2,
+      "margin2026": 22.92,
+      "median_dpp_by_matchup": {
+        "lai_chiang_unified": 54.2,
+        "lai_lu_unified": 54.9,
+        "lai_han_unified": 56.0,
+        "lai_cheng_unified": 57.7
+      },
+      "battleground": 11.6
+    },
+    "HUA": {
+      "components": {
+        "pvi24": -16.36,
+        "council26": -5.17
+      },
+      "lean": -14.06,
+      "electorate_10k": 17.1,
+      "margin2026": 0.21,
+      "median_dpp_by_matchup": {
+        "lai_chiang_unified": 34.7,
+        "lai_lu_unified": 35.4,
+        "lai_han_unified": 36.5,
+        "lai_cheng_unified": 38.2
+      },
+      "battleground": 0.0
+    },
+    "TTT": {
+      "components": {
+        "pvi24": -11.34,
+        "mayor26": -6.7,
+        "council26": -9.67
+      },
+      "lean": -9.86,
+      "electorate_10k": 11.3,
+      "margin2026": 24.96,
+      "median_dpp_by_matchup": {
+        "lai_chiang_unified": 38.9,
+        "lai_lu_unified": 39.6,
+        "lai_han_unified": 40.7,
+        "lai_cheng_unified": 42.4
+      },
+      "battleground": 0.2
+    },
+    "PEN": {
+      "components": {
+        "pvi24": -1.91,
+        "mayor26": -4.01,
+        "council26": 5.83
+      },
+      "lean": -1.21,
+      "electorate_10k": 5.1,
+      "margin2026": 10.9,
+      "median_dpp_by_matchup": {
+        "lai_chiang_unified": 47.5,
+        "lai_lu_unified": 48.2,
+        "lai_han_unified": 49.3,
+        "lai_cheng_unified": 51.0
+      },
+      "battleground": 3.5
+    },
+    "KIN": {
+      "components": {
+        "pvi24": -30.64
+      },
+      "lean": -30.57,
+      "electorate_10k": 4.6,
+      "margin2026": 34.23,
+      "median_dpp_by_matchup": {
+        "lai_chiang_unified": 18.2,
+        "lai_lu_unified": 18.9,
+        "lai_han_unified": 20.0,
+        "lai_cheng_unified": 21.7
+      },
+      "battleground": 0.0
+    },
+    "LIE": {
+      "components": {
+        "pvi24": -32.71,
+        "council26": -14.17
+      },
+      "lean": -28.94,
+      "electorate_10k": 0.8,
+      "margin2026": 16.66,
+      "median_dpp_by_matchup": {
+        "lai_chiang_unified": 19.8,
+        "lai_lu_unified": 20.5,
+        "lai_han_unified": 21.6,
+        "lai_cheng_unified": 23.3
+      },
+      "battleground": 0.0
+    }
+  },
+  "county_blend": {
+    "_note": "縣市傾向 = 2024總統PVI、2026縣市長二黨得票差、2026議會綠藍席次比 的加權；後兩者先乘收縮係數（候選人效應、地方派系雜訊）",
+    "weights": {
+      "pvi24": 0.6,
+      "mayor26": 0.25,
+      "council26": 0.15
+    },
+    "mayor_shrink": 0.5,
+    "council_shrink": 0.3
+  },
+  "assumptions": {
+    "tpp_transfer": {
+      "to_dpp": 0.22,
+      "to_opp": 0.62,
+      "abstain": 0.16,
+      "_source": "依 TEDS 2024 民眾黨選民第二偏好與 2026 嘉義市藍白合實戰估計，屬假設值"
+    },
+    "national_sd": 3.5,
+    "county_sd": 2.5,
+    "approval_slope": 0.35,
+    "simulations": 20000
+  }
+}

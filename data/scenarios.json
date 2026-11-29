@@ -1,0 +1,98 @@
+{
+ "_note": "模型可調參數。opp_effect：在野候選人相對『一般藍營候選人』的加分（百分點，正值有利在野）。likelihood：此對決成真的主觀機率（加總=1）。調整後重跑 scripts/model.py。",
+ "as_of": "2026-11-29",
+ "seed": 2028,
+ "simulations": 20000,
+ "national_sd": 3.5,
+ "county_sd": 2.5,
+ "tpp_sd": 3.0,
+ "poll_half_life_months": 4,
+ "approval_slope": 0.35,
+ "signal_weights": {
+  "fund": 0.35,
+  "poll": 0.2,
+  "appr": 0.25,
+  "local": 0.2
+ },
+ "tpp_transfer": {
+  "to_dpp": 0.22,
+  "to_opp": 0.62,
+  "abstain": 0.16,
+  "_source": "依 TEDS 2024 民眾黨選民第二偏好與 2026 嘉義市藍白合實戰估計，屬假設值"
+ },
+ "matchups": [
+  {
+   "id": "lai_chiang_unified",
+   "type": "藍白合",
+   "label": "賴清德 vs 蔣萬安（藍白合）",
+   "dpp": "賴清德",
+   "opp": "蔣萬安",
+   "opp_effect": 1.0,
+   "likelihood": 0.25,
+   "note": "藍營初選民調領先、中間選民好感高；但剛連任台北市長，提前參選需面對『落跑』質疑"
+  },
+  {
+   "id": "lai_lu_unified",
+   "type": "藍白合",
+   "label": "賴清德 vs 盧秀燕（藍白合）",
+   "dpp": "賴清德",
+   "opp": "盧秀燕",
+   "opp_effect": 0.3,
+   "likelihood": 0.25,
+   "note": "施政滿意度高，但台中接班失利削弱其『中台灣票倉』論述"
+  },
+  {
+   "id": "lai_han_unified",
+   "type": "藍白合",
+   "label": "賴清德 vs 韓國瑜（藍白合）",
+   "dpp": "賴清德",
+   "opp": "韓國瑜",
+   "opp_effect": -0.8,
+   "likelihood": 0.1,
+   "note": "深藍動員強，但2020敗選記憶與兩極化形象限制中間票"
+  },
+  {
+   "id": "lai_cheng_unified",
+   "type": "藍白合",
+   "label": "賴清德 vs 鄭麗文（藍白合）",
+   "dpp": "賴清德",
+   "opp": "鄭麗文",
+   "opp_effect": -2.5,
+   "likelihood": 0.05,
+   "note": "黨主席但民調僅4–5%，九合一失利後黨內壓力大"
+  },
+  {
+   "id": "lai_lu_huang_3way",
+   "type": "三腳督",
+   "label": "賴清德 vs 盧秀燕 vs 黃國昌",
+   "dpp": "賴清德",
+   "opp": "盧秀燕",
+   "opp_effect": 0.3,
+   "tpp_share": 15,
+   "likelihood": 0.2,
+   "note": "藍白合破局，民眾黨自推人選"
+  },
+  {
+   "id": "lai_chiang_huang_3way",
+   "type": "三腳督",
+   "label": "賴清德 vs 蔣萬安 vs 黃國昌",
+   "dpp": "賴清德",
+   "opp": "蔣萬安",
+   "opp_effect": 1.0,
+   "tpp_share": 15,
+   "likelihood": 0.15,
+   "note": "藍白合破局"
+  }
+ ],
+ "county_blend": {
+  "_note": "縣市傾向 = 2024總統PVI、2026縣市長二黨得票差、2026議會綠藍席次比 的加權；後兩者先乘收縮係數（候選人效應、地方派系雜訊）",
+  "weights": {
+   "pvi24": 0.6,
+   "mayor26": 0.25,
+   "council26": 0.15
+  },
+  "mayor_shrink": 0.5,
+  "council_shrink": 0.3
+ },
+ "_calibration": "county_sd 由 2.0 調為 2.5：TPOC 六都預測平均誤差 2.98 點（data/pollster_track.json）"
+}

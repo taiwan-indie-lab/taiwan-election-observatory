@@ -1,0 +1,864 @@
+{
+ "_note": "population_10k：2025年戶籍人口近似值（萬人），正式數字以內政部戶政司月報為準。pres2024：2024總統各縣市得票率近似值（模型會以全國官方結果校正），待以中選會資料覆核。mayor2026：2026-11-28 開票結果（非官方，中選會預定12/4公告；雲林、花蓮可能驗票）。grid：磚塊地圖座標 [row, col, rowspan, colspan]。",
+ "counties": [
+  {
+   "id": "TPE",
+   "name": "台北市",
+   "region": "北部",
+   "grid": [
+    0,
+    3,
+    1,
+    1
+   ],
+   "population_10k": 248,
+   "urban": "都會",
+   "pres2024": {
+    "DPP": 38.6,
+    "KMT": 37.6,
+    "TPP": 23.8
+   },
+   "holder2022": "KMT",
+   "mayor2026": {
+    "winner": "蔣萬安",
+    "party": "KMT",
+    "share": 53.72,
+    "opp": "沈伯洋",
+    "opp_party": "DPP",
+    "opp_share": 45.69,
+    "turnout": 72.14,
+    "flip": false
+   },
+   "council2026": {
+    "total": 61,
+    "KMT": 28,
+    "DPP": 23,
+    "TPP": 6,
+    "IND": null
+   }
+  },
+  {
+   "id": "NTPC",
+   "name": "新北市",
+   "region": "北部",
+   "grid": [
+    1,
+    3,
+    2,
+    1
+   ],
+   "population_10k": 404,
+   "urban": "都會",
+   "pres2024": {
+    "DPP": 39.0,
+    "KMT": 36.7,
+    "TPP": 24.3
+   },
+   "holder2022": "KMT",
+   "mayor2026": {
+    "winner": "李四川",
+    "party": "KMT",
+    "share": 51.21,
+    "opp": "蘇巧慧",
+    "opp_party": "DPP",
+    "opp_share": 48.25,
+    "turnout": 64.31,
+    "flip": false
+   },
+   "council2026": {
+    "total": 68,
+    "KMT": 30,
+    "DPP": 31,
+    "TPP": null,
+    "IND": 4
+   }
+  },
+  {
+   "id": "KEE",
+   "name": "基隆市",
+   "region": "北部",
+   "grid": [
+    0,
+    4,
+    1,
+    1
+   ],
+   "population_10k": 36,
+   "urban": "城市",
+   "pres2024": {
+    "DPP": 34.5,
+    "KMT": 39.0,
+    "TPP": 26.5
+   },
+   "holder2022": "KMT",
+   "mayor2026": {
+    "winner": "謝國樑",
+    "party": "KMT",
+    "share": 51.26,
+    "opp": "童子瑋",
+    "opp_party": "DPP",
+    "opp_share": 47.61,
+    "turnout": 63.38,
+    "flip": false
+   },
+   "council2026": {
+    "total": 32,
+    "KMT": 13,
+    "DPP": 11,
+    "TPP": null,
+    "IND": 5
+   }
+  },
+  {
+   "id": "TYN",
+   "name": "桃園市",
+   "region": "北部",
+   "grid": [
+    1,
+    2,
+    1,
+    1
+   ],
+   "population_10k": 233,
+   "urban": "都會",
+   "pres2024": {
+    "DPP": 36.4,
+    "KMT": 34.1,
+    "TPP": 29.5
+   },
+   "holder2022": "KMT",
+   "mayor2026": {
+    "winner": "張善政",
+    "party": "KMT",
+    "share": 55.68,
+    "opp": "黃世杰",
+    "opp_party": "DPP",
+    "opp_share": 44.32,
+    "turnout": 60.43,
+    "flip": false
+   },
+   "council2026": {
+    "total": 65,
+    "KMT": 30,
+    "DPP": 24,
+    "TPP": null,
+    "IND": 9
+   }
+  },
+  {
+   "id": "YIL",
+   "name": "宜蘭縣",
+   "region": "東部",
+   "grid": [
+    1,
+    4,
+    1,
+    1
+   ],
+   "population_10k": 45,
+   "urban": "鄉村",
+   "pres2024": {
+    "DPP": 45.3,
+    "KMT": 30.0,
+    "TPP": 24.7
+   },
+   "holder2022": "KMT",
+   "mayor2026": {
+    "winner": "林國漳",
+    "party": "DPP",
+    "share": 53.74,
+    "opp": "吳宗憲",
+    "opp_party": "KMT",
+    "opp_share": 44.33,
+    "turnout": 65.67,
+    "flip": true
+   },
+   "council2026": {
+    "total": 34,
+    "KMT": 12,
+    "DPP": 14,
+    "TPP": null,
+    "IND": 7
+   }
+  },
+  {
+   "id": "HSC",
+   "name": "新竹市",
+   "region": "北部",
+   "grid": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "population_10k": 46,
+   "urban": "科技城",
+   "pres2024": {
+    "DPP": 34.5,
+    "KMT": 33.0,
+    "TPP": 32.5
+   },
+   "holder2022": "TPP",
+   "mayor2026": {
+    "winner": "高虹安",
+    "party": "IND",
+    "share": 57.44,
+    "opp": "莊競程",
+    "opp_party": "DPP",
+    "opp_share": 39.7,
+    "turnout": 62.51,
+    "flip": false,
+    "note": "2022以民眾黨當選，後脫黨"
+   },
+   "council2026": {
+    "total": 35,
+    "KMT": 12,
+    "DPP": 9,
+    "TPP": null,
+    "IND": 6
+   }
+  },
+  {
+   "id": "HSZ",
+   "name": "新竹縣",
+   "region": "北部",
+   "grid": [
+    2,
+    2,
+    1,
+    1
+   ],
+   "population_10k": 59,
+   "urban": "科技/客家",
+   "pres2024": {
+    "DPP": 28.0,
+    "KMT": 40.6,
+    "TPP": 31.4
+   },
+   "holder2022": "KMT",
+   "mayor2026": {
+    "winner": "鄭朝方",
+    "party": "DPP",
+    "share": 57.35,
+    "opp": "徐欣瑩",
+    "opp_party": "KMT",
+    "opp_share": 40.38,
+    "turnout": 64.69,
+    "flip": true,
+    "note": "民進黨近30年首度執政"
+   },
+   "council2026": {
+    "total": 37,
+    "KMT": 17,
+    "DPP": 7,
+    "TPP": null,
+    "IND": 5
+   }
+  },
+  {
+   "id": "MIA",
+   "name": "苗栗縣",
+   "region": "中部",
+   "grid": [
+    3,
+    2,
+    1,
+    1
+   ],
+   "population_10k": 53,
+   "urban": "客家/鄉村",
+   "pres2024": {
+    "DPP": 30.6,
+    "KMT": 43.5,
+    "TPP": 25.9
+   },
+   "holder2022": "IND",
+   "mayor2026": {
+    "winner": "鍾東錦",
+    "party": "KMT",
+    "share": 62.21,
+    "opp": "陳品安",
+    "opp_party": "DPP",
+    "opp_share": 37.79,
+    "turnout": 65.02,
+    "flip": false,
+    "note": "2022以無黨籍當選，後入國民黨"
+   },
+   "council2026": {
+    "total": 38,
+    "KMT": 10,
+    "DPP": 8,
+    "TPP": null,
+    "IND": 19
+   }
+  },
+  {
+   "id": "TXG",
+   "name": "台中市",
+   "region": "中部",
+   "grid": [
+    4,
+    2,
+    1,
+    1
+   ],
+   "population_10k": 287,
+   "urban": "都會",
+   "pres2024": {
+    "DPP": 38.5,
+    "KMT": 35.2,
+    "TPP": 26.3
+   },
+   "holder2022": "KMT",
+   "mayor2026": {
+    "winner": "何欣純",
+    "party": "DPP",
+    "share": 50.68,
+    "opp": "江啟臣",
+    "opp_party": "KMT",
+    "opp_share": 48.39,
+    "turnout": 65.05,
+    "flip": true,
+    "note": "六都唯一翻轉；盧秀燕接班失利"
+   },
+   "council2026": {
+    "total": 65,
+    "KMT": 28,
+    "DPP": 29,
+    "TPP": null,
+    "IND": 5
+   }
+  },
+  {
+   "id": "CHA",
+   "name": "彰化縣",
+   "region": "中部",
+   "grid": [
+    5,
+    2,
+    1,
+    1
+   ],
+   "population_10k": 122,
+   "urban": "農業/製造",
+   "pres2024": {
+    "DPP": 41.3,
+    "KMT": 31.6,
+    "TPP": 27.1
+   },
+   "holder2022": "KMT",
+   "mayor2026": {
+    "winner": "陳素月",
+    "party": "DPP",
+    "share": 46.24,
+    "opp": "魏平政",
+    "opp_party": "KMT",
+    "opp_share": 40.79,
+    "turnout": 65.89,
+    "flip": true,
+    "note": "無黨籍邱建富11.62%分票"
+   },
+   "council2026": {
+    "total": 55,
+    "KMT": 26,
+    "DPP": 16,
+    "TPP": null,
+    "IND": 10
+   }
+  },
+  {
+   "id": "NAN",
+   "name": "南投縣",
+   "region": "中部",
+   "grid": [
+    4,
+    3,
+    2,
+    1
+   ],
+   "population_10k": 47,
+   "urban": "山區/鄉村",
+   "pres2024": {
+    "DPP": 37.4,
+    "KMT": 38.4,
+    "TPP": 24.2
+   },
+   "holder2022": "KMT",
+   "mayor2026": {
+    "winner": "許淑華",
+    "party": "KMT",
+    "share": 62.5,
+    "opp": "温世政",
+    "opp_party": "DPP",
+    "opp_share": 37.5,
+    "turnout": 69.14,
+    "flip": false
+   },
+   "council2026": {
+    "total": 37,
+    "KMT": 13,
+    "DPP": 8,
+    "TPP": null,
+    "IND": 16
+   }
+  },
+  {
+   "id": "YUN",
+   "name": "雲林縣",
+   "region": "南部",
+   "grid": [
+    6,
+    2,
+    1,
+    1
+   ],
+   "population_10k": 66,
+   "urban": "農業",
+   "pres2024": {
+    "DPP": 46.3,
+    "KMT": 27.0,
+    "TPP": 26.7
+   },
+   "holder2022": "KMT",
+   "mayor2026": {
+    "winner": "劉建國",
+    "party": "DPP",
+    "share": 49.21,
+    "opp": "張嘉郡",
+    "opp_party": "KMT",
+    "opp_share": 49.16,
+    "turnout": 67.31,
+    "flip": true,
+    "pending": true,
+    "note": "僅差173票，可能驗票"
+   },
+   "council2026": {
+    "total": 45,
+    "KMT": 8,
+    "DPP": 12,
+    "TPP": null,
+    "IND": 23
+   }
+  },
+  {
+   "id": "CYI",
+   "name": "嘉義市",
+   "region": "南部",
+   "grid": [
+    7,
+    1,
+    1,
+    1
+   ],
+   "population_10k": 26,
+   "urban": "城市",
+   "pres2024": {
+    "DPP": 44.7,
+    "KMT": 30.8,
+    "TPP": 24.5
+   },
+   "holder2022": "KMT",
+   "mayor2026": {
+    "winner": "王美惠",
+    "party": "DPP",
+    "share": 53.28,
+    "opp": "張啓楷",
+    "opp_party": "TPP",
+    "opp_share": 42.25,
+    "turnout": 61.41,
+    "flip": true,
+    "note": "藍白合由民眾黨出戰"
+   },
+   "council2026": {
+    "total": 23,
+    "KMT": 8,
+    "DPP": 6,
+    "TPP": null,
+    "IND": 9
+   }
+  },
+  {
+   "id": "CYQ",
+   "name": "嘉義縣",
+   "region": "南部",
+   "grid": [
+    7,
+    2,
+    1,
+    2
+   ],
+   "population_10k": 48,
+   "urban": "農業",
+   "pres2024": {
+    "DPP": 50.6,
+    "KMT": 26.0,
+    "TPP": 23.4
+   },
+   "holder2022": "DPP",
+   "mayor2026": {
+    "winner": "蔡易餘",
+    "party": "DPP",
+    "share": 55.87,
+    "opp": "吳品叡",
+    "opp_party": "IND",
+    "opp_share": 44.13,
+    "turnout": 66.58,
+    "flip": false
+   },
+   "council2026": {
+    "total": 37,
+    "KMT": 7,
+    "DPP": 21,
+    "TPP": null,
+    "IND": 9
+   }
+  },
+  {
+   "id": "TNN",
+   "name": "台南市",
+   "region": "南部",
+   "grid": [
+    8,
+    2,
+    1,
+    1
+   ],
+   "population_10k": 184,
+   "urban": "都會",
+   "pres2024": {
+    "DPP": 50.95,
+    "KMT": 24.6,
+    "TPP": 24.45
+   },
+   "holder2022": "DPP",
+   "mayor2026": {
+    "winner": "陳亭妃",
+    "party": "DPP",
+    "share": 52.49,
+    "opp": "謝龍介",
+    "opp_party": "KMT",
+    "opp_share": 44.7,
+    "turnout": 64.2,
+    "flip": false,
+    "note": "首位女性市長"
+   },
+   "council2026": {
+    "total": 57,
+    "KMT": 15,
+    "DPP": 26,
+    "TPP": null,
+    "IND": 14
+   }
+  },
+  {
+   "id": "KHH",
+   "name": "高雄市",
+   "region": "南部",
+   "grid": [
+    8,
+    3,
+    2,
+    1
+   ],
+   "population_10k": 272,
+   "urban": "都會",
+   "pres2024": {
+    "DPP": 49.4,
+    "KMT": 27.4,
+    "TPP": 23.2
+   },
+   "holder2022": "DPP",
+   "mayor2026": {
+    "winner": "賴瑞隆",
+    "party": "DPP",
+    "share": 52.9,
+    "opp": "柯志恩",
+    "opp_party": "KMT",
+    "opp_share": 45.79,
+    "turnout": 64.33,
+    "flip": false
+   },
+   "council2026": {
+    "total": 65,
+    "KMT": 26,
+    "DPP": 33,
+    "TPP": null,
+    "IND": 6
+   }
+  },
+  {
+   "id": "PIF",
+   "name": "屏東縣",
+   "region": "南部",
+   "grid": [
+    10,
+    3,
+    1,
+    1
+   ],
+   "population_10k": 79,
+   "urban": "農業",
+   "pres2024": {
+    "DPP": 48.3,
+    "KMT": 29.5,
+    "TPP": 22.2
+   },
+   "holder2022": "DPP",
+   "mayor2026": {
+    "winner": "周春米",
+    "party": "DPP",
+    "share": 61.46,
+    "opp": "蘇清泉",
+    "opp_party": "KMT",
+    "opp_share": 38.54,
+    "turnout": 67.44,
+    "flip": false
+   },
+   "council2026": {
+    "total": 55,
+    "KMT": 19,
+    "DPP": 16,
+    "TPP": null,
+    "IND": 20
+   }
+  },
+  {
+   "id": "HUA",
+   "name": "花蓮縣",
+   "region": "東部",
+   "grid": [
+    2,
+    4,
+    5,
+    1
+   ],
+   "population_10k": 32,
+   "urban": "原民/鄉村",
+   "pres2024": {
+    "DPP": 25.8,
+    "KMT": 52.4,
+    "TPP": 21.8
+   },
+   "holder2022": "KMT",
+   "mayor2026": {
+    "winner": "游淑貞",
+    "party": "KMT",
+    "share": 37.66,
+    "opp": "張峻",
+    "opp_party": "IND",
+    "opp_share": 37.45,
+    "turnout": 64.26,
+    "flip": false,
+    "pending": true,
+    "note": "僅差357票，對手申請驗票；藍營分裂"
+   },
+   "council2026": {
+    "total": 33,
+    "KMT": 14,
+    "DPP": 6,
+    "TPP": null,
+    "IND": 12
+   }
+  },
+  {
+   "id": "TTT",
+   "name": "台東縣",
+   "region": "東部",
+   "grid": [
+    7,
+    4,
+    4,
+    1
+   ],
+   "population_10k": 21,
+   "urban": "原民/鄉村",
+   "pres2024": {
+    "DPP": 30.9,
+    "KMT": 48.0,
+    "TPP": 21.1
+   },
+   "holder2022": "KMT",
+   "mayor2026": {
+    "winner": "吳秀華",
+    "party": "KMT",
+    "share": 61.35,
+    "opp": "陳瑩",
+    "opp_party": "DPP",
+    "opp_share": 36.39,
+    "turnout": 65.05,
+    "flip": false
+   },
+   "council2026": {
+    "total": 30,
+    "KMT": 17,
+    "DPP": 3,
+    "TPP": null,
+    "IND": 10
+   }
+  },
+  {
+   "id": "PEN",
+   "name": "澎湖縣",
+   "region": "離島",
+   "grid": [
+    8,
+    0,
+    1,
+    1
+   ],
+   "population_10k": 10.8,
+   "urban": "離島",
+   "pres2024": {
+    "DPP": 39.4,
+    "KMT": 37.0,
+    "TPP": 23.6
+   },
+   "holder2022": "DPP",
+   "mayor2026": {
+    "winner": "陳振中",
+    "party": "KMT",
+    "share": 42.24,
+    "opp": "吳淑瑾",
+    "opp_party": "DPP",
+    "opp_share": 31.34,
+    "turnout": 57.08,
+    "flip": true
+   },
+   "council2026": {
+    "total": 19,
+    "KMT": 2,
+    "DPP": 4,
+    "TPP": null,
+    "IND": 13
+   }
+  },
+  {
+   "id": "KIN",
+   "name": "金門縣",
+   "region": "離島",
+   "grid": [
+    4,
+    0,
+    1,
+    1
+   ],
+   "population_10k": 14.5,
+   "urban": "離島",
+   "pres2024": {
+    "DPP": 10.8,
+    "KMT": 63.3,
+    "TPP": 25.9
+   },
+   "holder2022": "IND",
+   "mayor2026": {
+    "winner": "陳玉珍",
+    "party": "KMT",
+    "share": 63.5,
+    "opp": "李文良",
+    "opp_party": "IND",
+    "opp_share": 29.27,
+    "turnout": 38.6,
+    "flip": true,
+    "note": "2022為無黨籍陳福海"
+   },
+   "council2026": {
+    "total": 19,
+    "KMT": 4,
+    "DPP": null,
+    "TPP": 1,
+    "IND": 13
+   }
+  },
+  {
+   "id": "LIE",
+   "name": "連江縣",
+   "region": "離島",
+   "grid": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "population_10k": 1.4,
+   "urban": "離島",
+   "pres2024": {
+    "DPP": 9.0,
+    "KMT": 66.0,
+    "TPP": 25.0
+   },
+   "holder2022": "KMT",
+   "mayor2026": {
+    "winner": "王忠銘",
+    "party": "KMT",
+    "share": 58.33,
+    "opp": "曹爾元",
+    "opp_party": "IND",
+    "opp_share": 41.67,
+    "turnout": 67.87,
+    "flip": false
+   },
+   "council2026": {
+    "total": 9,
+    "KMT": 5,
+    "DPP": null,
+    "TPP": null,
+    "IND": 4
+   }
+  }
+ ],
+ "councils2026": {
+  "total_seats": 919,
+  "by_party": {
+   "KMT": 344,
+   "DPP": 308,
+   "TPP": 34,
+   "IND/其他": 233
+  },
+  "change_vs_2022": {
+   "KMT": -23,
+   "DPP": 31,
+   "TPP": 20
+  },
+  "six_cities": {
+   "台北市": {
+    "KMT": 28,
+    "DPP": 23,
+    "TPP": 6
+   },
+   "新北市": {
+    "DPP": 31,
+    "KMT": 30
+   },
+   "桃園市": {
+    "KMT": 30,
+    "DPP": 24
+   },
+   "台中市": {
+    "DPP": 29,
+    "KMT": 28
+   }
+  },
+  "municipal_381": {
+   "DPP": 166,
+   "KMT": 157,
+   "TPP": 15
+  },
+  "county_538": {
+   "KMT": 187,
+   "DPP": 143,
+   "TPP": 19,
+   "IND": 180
+  },
+  "source": "https://www.storm.mg/article/11186132",
+  "per_county_source": "https://0u0n.org/councilor（11/29 02:14，僅列各縣市前三大黨；null=未列出，不代表 0）"
+ },
+ "grassroots_note": "鄉鎮市長（204席）與村里長（約7,700席）多為無黨籍或地方派系，政黨標籤弱；建議由中選會開票檔逐筆匯入（vote.cec.gov.tw），以『派系／政黨親近度』而非黨籍分析。本版尚未匯入。",
+ "mayor_aggregate_2026": {
+  "DPP": 48.04,
+  "KMT": 46.86,
+  "IND": 4.38,
+  "TPP": 0.44,
+  "OTHER": 0.28,
+  "total_votes": 12556956
+ }
+}

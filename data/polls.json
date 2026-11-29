@@ -1,0 +1,105 @@
+{
+  "_note": "民調原始紀錄。每筆需標註來源、執行單位、調查期間、樣本數、題型。數字為公開報導所載，未經原始報告覆核者標 verified=false。",
+  "approval": [
+    {
+      "pollster": "台灣民心調查（戴立安）",
+      "field_end": "2026-10",
+      "metric": "賴清德執政滿意度",
+      "value": 52.2,
+      "extra": {
+        "信任度": 53.0
+      },
+      "verified": false,
+      "url": "https://www.ettoday.net/news/20261027/3261325.htm"
+    },
+    {
+      "pollster": "美麗島電子報 國政民調",
+      "field_end": "2026-05",
+      "metric": "賴清德執政滿意度",
+      "value": 45.7,
+      "extra": {
+        "不滿意": 44.9
+      },
+      "verified": false,
+      "url": "https://udn.com/news/story/6656/9509920"
+    }
+  ],
+  "head_to_head": [
+    {
+      "pollster": "負數票協會／風傳媒",
+      "field_end": "2026-06",
+      "n": null,
+      "type": "三腳督",
+      "results": {
+        "賴清德": 37.7,
+        "盧秀燕": 31.0,
+        "柯文哲": 7.5
+      },
+      "verified": false,
+      "url": "https://news.tvbs.com.tw/politics/3233044"
+    }
+  ],
+  "kmt_primary": [
+    {
+      "pollster": "震傳媒／山水民調",
+      "field_end": "2026-08-17",
+      "n": 1070,
+      "question": "誰最適合代表國民黨參選總統",
+      "results": {
+        "蔣萬安": 20.4,
+        "韓國瑜": 18.9,
+        "盧秀燕": 16.6,
+        "鄭麗文": 4.3
+      },
+      "verified": false,
+      "url": "https://www.storm.mg/article/11157853"
+    },
+    {
+      "pollster": "台灣勵志協會",
+      "field_end": "2026-07",
+      "n": null,
+      "question": "誰最適合代表國民黨參選2028",
+      "results": {
+        "蔣萬安": 30.0,
+        "盧秀燕": 22.7,
+        "韓國瑜": 19.0,
+        "鄭麗文": 4.9
+      },
+      "verified": false,
+      "url": "https://newtalk.tw/news/view/2026-07-27/1049574"
+    },
+    {
+      "pollster": "ETtoday民調雲（僅泛藍選民）",
+      "field_end": "2026-08",
+      "n": null,
+      "question": "泛藍支持者最屬意人選",
+      "results": {
+        "蔣萬安": 43.4,
+        "盧秀燕": 22.4
+      },
+      "verified": false,
+      "url": "https://www.storm.mg/article/11164923"
+    }
+  ],
+  "elections_baseline": {
+    "2024_president": {
+      "DPP": 40.05,
+      "KMT": 33.49,
+      "TPP": 26.46,
+      "turnout": 71.86
+    },
+    "2024_party_list": {
+      "DPP": 36.16,
+      "KMT": 34.58,
+      "TPP": 22.07
+    },
+    "2022_mayor_aggregate": {
+      "KMT": 50.0,
+      "DPP": 41.6
+    },
+    "2026_mayor_aggregate": {
+      "DPP": 48.04,
+      "KMT": 46.86
+    }
+  }
+}

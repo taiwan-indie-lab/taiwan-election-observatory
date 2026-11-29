@@ -1,0 +1,214 @@
+"""
+2028 總統大選預測模型（v1）
+--------------------------------
+方法：四個訊號加權 → 全國「民進黨 vs 在野」二黨得票率 → 蒙地卡羅模擬到縣市層級。
+
+訊號（皆換算為「民進黨候選人在 綠 vs 藍(+白) 中的二黨得票率」）：
+  1. 結構基本盤：2024 總統三黨得票 + 民眾黨選民流向假設
+  2. 對決民調：最新頭對頭民調（依時間衰減加權）
+  3. 執政評價：總統滿意度 → 現任者得票（Abramowitz 式線性關係，係數保守）
+  4. 地方選舉訊號：2026 縣市長全國累計得票（台灣經驗顯示預測力弱 → 低權重）
+
+情境：
+  A. 藍白合（單一在野候選人）  B. 三腳督（藍、白各自參選）
+  候選人效應：依民調好感度、地方戰績給定的先驗（可在 data/scenarios.json 調整）
+
+執行：python -I scripts/model.py   → 產出 data/forecast.json
+"""
+import json, math, random, statistics, datetime, pathlib
+import sys
+for _s in (sys.stdout, sys.stderr):
+    _s.reconfigure(encoding="utf-8", errors="replace")
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+D = ROOT / "data"
+
+def load(name):
+    return json.loads((D / name).read_text(encoding="utf-8"))
+
+counties = load("counties.json")["counties"]
+polls = load("polls.json")
+sc = load("scenarios.json")
+
+base = polls["elections_baseline"]
+P24 = base["2024_president"]
+
+# ---------- 縣市權重與 2024 基準校正 ----------
+w = {c["id"]: c["population_10k"] for c in counties}
+W = sum(w.values())
+raw = {k: sum(c["pres2024"][k] * w[c["id"]] for c in counties) / W for k in ("DPP", "KMT", "TPP")}
+# 縣市數字為近似值 → 以全國官方結果校正比例，保持縣市相對差異
+calib = {k: P24[k] / raw[k] for k in raw}
+for c in counties:
+    p = {k: c["pres2024"][k] * calib[k] for k in calib}
+    s = sum(p.values())
+    c["_p24"] = {k: v / s * 100 for k, v in p.items()}
+
+T = sc["tpp_transfer"]  # 民眾黨選民在藍白合時的流向
+
+def two_party_from_three(dpp, kmt, tpp, t=T):
+    d = dpp + tpp * t["to_dpp"]
+    o = kmt + tpp * t["to_opp"]
+    return d / (d + o) * 100
+
+# ---------- 訊號 1：結構基本盤 ----------
+sig_fund = two_party_from_three(P24["DPP"], P24["KMT"], P24["TPP"])
+
+# ---------- 訊號 2：對決民調（時間衰減） ----------
+today = datetime.date.fromisoformat(sc["as_of"])
+def age_months(s):
+    y, m = int(s[:4]), int(s[5:7])
+    return (today.year - y) * 12 + (today.month - m)
+num = den = 0.0
+for p in polls["head_to_head"]:
+    r = p["results"]
+    vals = list(r.values())
+    # 第一名視為民進黨候選人欄位由資料標記
+    d = r.get("賴清德", 0)
+    others = [v for k, v in r.items() if k != "賴清德"]
+    kmt = max(others) if others else 0
+    tpp = sum(others) - kmt
+    est = two_party_from_three(d, kmt, tpp)
+    wt = 0.5 ** (age_months(p["field_end"]) / sc["poll_half_life_months"])
+    num += est * wt; den += wt
+sig_poll = num / den if den else sig_fund
+poll_weight_scale = min(1.0, den)  # 舊民調自動降權
+
+# ---------- 訊號 3：執政滿意度 ----------
+appr = [a for a in polls["approval"]]
+appr.sort(key=lambda a: a["field_end"], reverse=True)
+latest_appr = appr[0]["value"]
+sig_appr = 50 + sc["approval_slope"] * (latest_appr - 50)
+
+# ---------- 訊號 4：2026 地方選舉 ----------
+L = base["2026_mayor_aggregate"]
+sig_local = L["DPP"] / (L["DPP"] + L["KMT"]) * 100
+
+wts = dict(sc["signal_weights"])
+wts["poll"] *= poll_weight_scale
+S = sum(wts.values())
+national_core = (wts["fund"] * sig_fund + wts["poll"] * sig_poll + wts["appr"] * sig_appr + wts["local"] * sig_local) / S
+
+signals = {
+    "fund": round(sig_fund, 2), "poll": round(sig_poll, 2),
+    "appr": round(sig_appr, 2), "local": round(sig_local, 2),
+    "weights": {k: round(v / S, 3) for k, v in wts.items()},
+    "core_dpp_two_party": round(national_core, 2),
+}
+
+# ---------- 縣市基準（藍白合下的二黨得票） ----------
+nat24_tp = sig_fund
+for c in counties:
+    p = c["_p24"]
+    c["_tp24"] = two_party_from_three(p["DPP"], p["KMT"], p["TPP"])
+    c["_pvi24"] = c["_tp24"] - nat24_tp  # 2024 總統：相對全國的偏移（PVI）
+
+# ---------- v1.1 縣市結構指數：得票率 × 勝負差距 × 議會席次 × 投票率 ----------
+CW = sc["county_blend"]
+nat_mayor_tp = L["DPP"] / (L["DPP"] + L["KMT"]) * 100
+cn = load("counties.json")["councils2026"]["by_party"]
+nat_council = cn["DPP"] / (cn["DPP"] + cn["KMT"]) * 100
+OPP = {"KMT", "TPP", "IND"}
+for c in counties:
+    m, cc = c["mayor2026"], c["council2026"]
+    comp = {"pvi24": c["_pvi24"]}
+    # 縣市長：綠營 vs 主要在野（藍／白／藍系無黨）的二黨得票，相對全國；候選人效應大 → 收縮
+    if (m["party"] == "DPP" and m["opp_party"] in OPP) or (m["opp_party"] == "DPP" and m["party"] in OPP):
+        d = m["share"] if m["party"] == "DPP" else m["opp_share"]
+        o = m["opp_share"] if m["party"] == "DPP" else m["share"]
+        comp["mayor26"] = (d / (d + o) * 100 - nat_mayor_tp) * CW["mayor_shrink"]
+    # 議會：綠席次 /（綠+藍席次），相對全國；地方派系與無黨籍多 → 收縮
+    k, dp = cc.get("KMT") or 0, cc.get("DPP") or 0
+    if k + dp >= 5:
+        comp["council26"] = (dp / (k + dp) * 100 - nat_council) * CW["council_shrink"]
+    w = {k2: CW["weights"][k2] for k2 in comp}
+    c["_rel"] = sum(comp[k2] * w[k2] for k2 in comp) / sum(w.values())
+    c["_components"] = {k2: round(v, 2) for k2, v in comp.items()}
+    # 投票率：以 2026 投票率相對全國平均作為動員指數，調整選舉人權重
+    c["_electorate"] = c["population_10k"] * 0.83 * (m["turnout"] / 100)
+# 重新置中：選舉人加權後的縣市偏移總和 = 0（由下而上與全國估計一致）
+E = sum(c["_electorate"] for c in counties)
+shift = sum(c["_rel"] * c["_electorate"] for c in counties) / E
+for c in counties:
+    c["_rel"] -= shift
+
+# ---------- 蒙地卡羅 ----------
+random.seed(sc["seed"])
+N = sc["simulations"]
+SD_NAT = sc["national_sd"]
+SD_CTY = sc["county_sd"]
+
+def simulate(opp_effect, three_way=None):
+    """opp_effect：在野候選人效應（正值 = 有利在野，單位百分點）。
+    three_way：若為三腳督，給定白營候選人全國得票率。"""
+    wins = 0
+    nat = []
+    cty_win = {c["id"]: 0 for c in counties}
+    for _ in range(N):
+        e = random.gauss(0, SD_NAT)
+        if three_way is None:
+            dn = national_core - opp_effect + e
+            nat.append(dn)
+            if dn > 50: wins += 1
+            for c in counties:
+                v = dn + c["_rel"] + random.gauss(0, SD_CTY)
+                if v > 50: cty_win[c["id"]] += 1
+        else:
+            # 三腳督：白營候選人從綠、藍兩邊依「流向比例」各拿走選票，採相對多數決
+            tpp = max(3.0, random.gauss(three_way, sc["tpp_sd"]))
+            fd = T["to_dpp"] / (T["to_dpp"] + T["to_opp"])
+            def split(dn):
+                d = dn - tpp * fd
+                k = (100 - dn) - tpp * (1 - fd)
+                return d, k
+            dn_tp = national_core - opp_effect + e
+            d, k = split(dn_tp)
+            nat.append(d / (d + k) * 100)  # 綠在「綠+藍」中的占比（相對多數比較用）
+            if d > k and d > tpp: wins += 1
+            for c in counties:
+                cd, ck = split(dn_tp + c["_rel"] + random.gauss(0, SD_CTY))
+                if cd > ck: cty_win[c["id"]] += 1
+    nat.sort()
+    return {
+        "dpp_win_prob": round(wins / N * 100, 1),
+        "dpp_two_party_median": round(statistics.median(nat), 2),
+        "dpp_two_party_p10": round(nat[int(N * 0.1)], 2),
+        "dpp_two_party_p90": round(nat[int(N * 0.9)], 2),
+        "county_dpp_prob": {k: round(v / N * 100, 1) for k, v in cty_win.items()},
+    }
+
+results = []
+for m in sc["matchups"]:
+    r = simulate(m["opp_effect"], m.get("tpp_share"))
+    r.update({"id": m["id"], "label": m["label"], "dpp": m["dpp"], "opp": m["opp"], "type": m["type"], "note": m.get("note", "")})
+    results.append(r)
+
+# 綜合：依各情境發生機率加權
+blend = sum(r["dpp_win_prob"] * m["likelihood"] for r, m in zip(results, sc["matchups"])) / sum(m["likelihood"] for m in sc["matchups"])
+
+out = {
+    "generated": datetime.datetime.now().isoformat(timespec="seconds"),
+    "as_of": sc["as_of"],
+    "model_version": "v1.1",
+    "signals": signals,
+    "overall_dpp_win_prob": round(blend, 1),
+    "matchups": results,
+    "county_pvi": {c["id"]: round(c["_rel"], 2) for c in counties},
+    "county_detail": {c["id"]: {
+        "components": c["_components"], "lean": round(c["_rel"], 2),
+        "electorate_10k": round(c["_electorate"], 1),
+        "margin2026": round(c["mayor2026"]["share"] - c["mayor2026"]["opp_share"], 2),
+        "median_dpp_by_matchup": {r["id"]: round((national_core - m["opp_effect"]) + c["_rel"], 1) for r, m in zip(results, sc["matchups"]) if r["type"] == "藍白合"},
+        # 戰場指數：勝負越接近 50%、選舉人越多 → 越關鍵
+        "battleground": round((1 - abs(results[1]["county_dpp_prob"][c["id"]] - 50) / 50) * c["_electorate"], 1),
+    } for c in counties},
+    "county_blend": sc["county_blend"],
+    "assumptions": {
+        "tpp_transfer": T, "national_sd": SD_NAT, "county_sd": SD_CTY,
+        "approval_slope": sc["approval_slope"], "simulations": N,
+    },
+}
+(D / "forecast.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+print(json.dumps({k: out[k] for k in ("signals", "overall_dpp_win_prob")}, ensure_ascii=False, indent=2))
+for r in results:
+    print(f'{r["label"]:<28} 綠勝率 {r["dpp_win_prob"]:5.1f}%  二黨中位 {r["dpp_two_party_median"]}')

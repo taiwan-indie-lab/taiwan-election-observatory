@@ -1,0 +1,48 @@
+# Gemini × Claude 交握協定
+
+兩個 AI 只透過**本資料夾內的檔案**溝通，不需要任何 API 金鑰。
+
+```
+06:30  Gemini CLI（Google 帳號登入，Windows 工作排程器啟動 pipeline/gemini_daily.py）
+         讀：data/outbox/claude_to_gemini.md（Claude 昨天的回饋）
+             data/polls.json、data/counties.json（目前資料庫）
+         寫：data/inbox/gemini_YYYYMMDD.json
+07:30  Claude（Claude 桌面 App 排程任務 taiwan-election-daily）
+         讀：data/inbox/ 最新一份 Gemini 檔、data/journal/ 近期筆記
+         做：逐筆查證 → 更新 data/*.json → python -I scripts/model.py → python -I scripts/build.py
+         寫：data/outbox/claude_to_gemini.md（給 Gemini 的回饋）
+             data/journal/YYYY-MM-DD.md（當日預測紀錄與學到的事）
+             data/inbox/processed/（處理完的 Gemini 檔移到這裡）
+```
+
+## 分工
+| | Gemini | Claude |
+|---|---|---|
+| 角色 | 蒐集者 + 第二意見 | 查證者 + 資料庫管理者 + 主分析 |
+| 可以寫的檔案 | 只有 `data/inbox/`（由 gemini_daily.py 代寫） | `data/`、`site/data.js` |
+| 不可以做 | 修改資料庫、網站 | 未經查證就把數字寫進資料庫 |
+
+## Gemini 輸出格式（data/inbox/gemini_YYYYMMDD.json）
+```json
+{
+  "new_polls": [{"pollster":"","commissioned_by":"","field_start":"YYYY-MM-DD","field_end":"YYYY-MM-DD","n":0,
+                 "method":"","type":"approval|head_to_head|kmt_primary|party_id","question":"","results":{"選項":0.0},"url":""}],
+  "events":    [{"date":"YYYY-MM-DD","title":"","why_it_matters":"","url":""}],
+  "analyses":  [{"source":"","category":"thinktank|foreign|media|academic","title":"","stance":"","url":""}],
+  "gemini_view": {"probability_dpp":0.0,"headline":"","points":[{"title":"","body":""}],"key_uncertainties":[""]},
+  "reply_to_claude": "對 Claude 回饋的回應（同意／反駁與理由）",
+  "_meta": {"collected":"","since":"","mode":"gemini-cli"}
+}
+```
+
+## Claude 查證規則
+1. 每筆民調都要找到原始報導；機構、調查期間、樣本數、數字有一項對不上就剔除，並在回饋中說明。
+2. 只有通過查證的民調才寫進 `data/polls.json`（標 `verified: true`）。
+3. Gemini 的判讀如果有事實或邏輯錯誤，寫進 `data/ai_views.json` 的 `consensus.disagreements`，並在回饋中指出。
+4. 兩邊勝率差距 ≥10 個百分點時標示「分歧」。
+5. 投票日前 10 天（民調封關期）停止更新民調區塊。
+
+## 學習（不是重新訓練模型）
+- `data/journal/`：每天記錄預測數字、變動原因、查證中發現的錯誤類型。
+- Claude 每次執行前先讀最近 7 天的 journal，避免重複犯錯，也追蹤 Gemini 常見的錯誤。
+- 2028 年開票後，用 journal 回頭檢驗預測準確度（校準分析）。

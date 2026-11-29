@@ -1,0 +1,46 @@
+# 台灣選舉觀測站 — 2028 總統大選預測
+
+**網站：https://taiwan-indie-lab.github.io/taiwan-election-observatory/**（每次 push 到 main 後自動部署）
+
+## 檔案結構
+```
+data/            資料（唯一事實來源，皆為 JSON）
+  counties.json    22 縣市：人口、2024 總統、2026 縣市長、議員席次
+  polls.json       民調資料庫（滿意度、對決、藍營人選）
+  scenarios.json   模型參數與對決情境（可直接改）
+  forecast.json    模型輸出（自動產生）
+  ai_views.json    Claude / Gemini 觀點與共識（自動產生）
+  sources.json     來源清單；schedule.json 更新頻率
+  inbox/           Gemini 每日蒐集的原始資料（待 Claude 查證）
+scripts/model.py   預測模型（四訊號加權 + 蒙地卡羅 20,000 次）
+scripts/build.py   把 data/ 打包成 site/data.js
+pipeline/          Gemini × Claude 自動更新流程
+site/              靜態網站（可直接丟到 GitHub Pages / Netlify / Cloudflare Pages）
+```
+
+## 使用
+```powershell
+python -I pipeline/run_pipeline.py --offline   # 不呼叫 AI：重算模型 + 打包
+python -m http.server 8765 --directory site     # 本機預覽 http://localhost:8765
+```
+
+## Gemini × Claude 交握（不需 Claude API 金鑰）
+詳見 [HANDSHAKE.md](HANDSHAKE.md)。
+
+| 時間 | 誰 | 做什麼 |
+|---|---|---|
+| 每天 06:30 | **Gemini**（Windows 工作排程器 → `pipeline/gemini_daily.cmd` → `gemini_collect.py`） | 蒐集新民調／事件（有搜尋額度時），並給出獨立判讀，回應 Claude 的回饋 → `data/inbox/` |
+| 每天 07:30 | **Claude**（Claude 桌面 App 排程任務） | 查證 Gemini 資料並自行搜尋 → 更新 `data/` → 重算模型 → 重建網站 → 寫回饋 `data/outbox/` 與日誌 `data/journal/` → git push |
+
+Gemini 端需要環境變數 `GEMINI_API_KEY`（Google AI Studio 免費金鑰即可；搜尋接地需付費額度，沒有時自動降級為只做獨立判讀）。
+`pipeline/claude_review.py` 是 Claude API 版的備用方案，日常流程不使用。
+
+## 模型（v1.1）
+- **全國**：結構基本盤、對決民調、執政滿意度、2026 地方選舉四訊號加權 → 蒙地卡羅 20,000 次
+- **縣市**：2024 總統 PVI ×60% + 2026 縣市長二黨得票差 ×25% + 2026 議會綠藍席次比 ×15%，選舉人數依投票率調整，並計算「戰場指數」
+- **校準**：民調／預測機構的選前預測 vs 實際結果建檔於 `data/pollster_track.json`（例如 TPOC 2026 六都：猜中 4/6，平均誤差 2.98 點）
+
+## 待補資料
+- 2024 縣市層級得票為近似值 → 以中選會開票檔覆核
+- 鄉鎮市長、村里長逐筆結果 → 從中選會匯入
+- 雲林、花蓮驗票結果；中選會 12/4 正式公告
