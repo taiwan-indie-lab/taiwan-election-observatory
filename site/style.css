@@ -203,3 +203,8 @@ th{color:var(--muted);font-weight:600;font-size:12px}
 .tl li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--muted)}
 .tl li.done::before{background:var(--accent);border-color:var(--accent)}
 .tl li b{display:inline-block;min-width:88px;font-variant-numeric:tabular-nums}
+
+.tab-sep{font-size:12px;color:var(--muted);align-self:center;margin-left:8px;padding-left:10px;border-left:1px solid var(--line)}
+.maplinks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.maplinks button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:4px 12px;cursor:pointer}
+.maplinks button:hover{border-color:var(--accent);color:var(--accent)}

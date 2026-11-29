@@ -101,10 +101,26 @@ const LAYERS = {
   age65: { name: () => "高齡（65+）", val: c => DG?.county[c.id]?.age65, color: v => seq(Math.max(0, (v - 14) / 11)), lab: v => `${fmt(v, 1)}%`, legend: ["較年輕", "較高齡"], seq: true },
   hakka: { name: () => "客家", val: c => DG?.county[c.id]?.hakka, color: v => seq(Math.sqrt(v / 75)), lab: v => `${fmt(v, 0)}%`, legend: ["少", "多"], seq: true },
   indig: { name: () => "原住民", val: c => DG?.county[c.id]?.indigenous, color: v => seq(Math.sqrt(v / 40)), lab: v => `${fmt(v, 1)}%`, legend: ["少", "多"], seq: true },
+  cvote: { name: () => "議員得票（綠 vs 藍）", group: "議員",
+    val: c => { const v = c.council_vote2026?.share || {}; const d = v.DPP || 0, k = v.KMT || 0; return d + k >= 25 && d && k ? d / (d + k) * 100 : null; },
+    color: v => diverge(Math.max(0, Math.min(1, (v - 20) / 60))), lab: v => v == null ? "藍綠<25%" : `綠${fmt(v, 0)}%`, legend: ["國民黨得票較多", "民進黨得票較多"], grad: [0, 1],
+    tip: c => { const v = c.council_vote2026?.share || {}; return `議員政黨得票：民進黨 ${v.DPP ?? 0}%、國民黨 ${v.KMT ?? 0}%、民眾黨 ${v.TPP ?? 0}%、無黨籍 ${v.IND ?? 0}%`; } },
+  cseat: { name: () => "議會最大黨", group: "議員",
+    val: c => { const s = c.council2026 || {}; const e = ["KMT", "DPP", "TPP", "IND"].map(k => [k, s[k] || 0]).sort((a, b) => b[1] - a[1])[0]; return { party: e[0], n: e[1], share: e[1] / s.total, s }; },
+    color: v => mix(NEUTRAL, PC[v.party], Math.min(1, 0.35 + v.share * 1.3)), lab: v => `${PN[v.party].slice(0, 1)}${v.n}/${v.s.total}`,
+    tip: c => { const s = c.council2026 || {}; return `議員席次（共 ${s.total}）：國民黨 ${s.KMT ?? "未列"}、民進黨 ${s.DPP ?? "未列"}、民眾黨 ${s.TPP ?? "未列"}、無黨籍 ${s.IND ?? "未列"}`; } },
+  cchg: { name: () => "議員席次變化 2022→26", group: "議員",
+    val: c => { const a = c.council2022, b = c.council2026; if (!a || !b) return null; return ((b.DPP || 0) - (b.KMT || 0)) - ((a.DPP || 0) - (a.KMT || 0)); },
+    color: v => diverge(.5 + Math.max(-.5, Math.min(.5, v / 12))), lab: v => v == null ? "—" : v === 0 ? "持平" : `${v > 0 ? "綠" : "藍"}+${Math.abs(v)}`, legend: ["國民黨淨增", "民進黨淨增"], grad: [0, 1],
+    tip: c => { const a = c.council2022 || {}, b = c.council2026 || {}; return `民進黨 ${a.DPP ?? 0}→${b.DPP ?? 0}、國民黨 ${a.KMT ?? 0}→${b.KMT ?? 0}、民眾黨 ${a.TPP ?? 0}→${b.TPP ?? "未列"}<br>（綠席−藍席）的變化`; } },
+  cind: { name: () => "議員無黨籍得票", group: "議員",
+    val: c => c.council_vote2026?.share?.IND ?? null, color: v => seq(Math.min(1, v / 70)), lab: v => `${fmt(v, 0)}%`, legend: ["政黨化高", "地方派系／無黨籍強"], seq: true,
+    tip: c => `無黨籍及未經政黨推薦得票 ${c.council_vote2026?.share?.IND ?? 0}%：越高代表地方派系越強、政黨標籤越弱` },
   resid: { name: () => "超額表現", val: c => F.demography?.county[c.id]?.residual, color: v => diverge(.5 + Math.max(-.5, Math.min(.5, v / 12))), lab: v => `${v > 0 ? "綠+" : "藍+"}${fmt(Math.abs(v), 1)}`, legend: ["藍營超出結構", "綠營超出結構"], grad: [0, 1] },
 };
+window.showLayer = k => { layer = k; renderTabs(); renderMap(); document.querySelector("#map").scrollIntoView({ behavior: "smooth" }); };
 function renderTabs() {
-  $("#layer-tabs").innerHTML = Object.entries(LAYERS).map(([k, L]) => `<button class="${k === layer ? "on" : ""}" data-k="${k}">${esc(L.name())}</button>`).join("");
+  $("#layer-tabs").innerHTML = Object.entries(LAYERS).map(([k, L], i, arr) => `${L.group && (i === 0 || arr[i - 1][1].group !== L.group) ? `<span class="tab-sep">${L.group}</span>` : ""}<button class="${k === layer ? "on" : ""}" data-k="${k}">${esc(L.name())}</button>`).join("");
   document.querySelectorAll("#layer-tabs button").forEach(b => b.onclick = () => { layer = b.dataset.k; renderTabs(); renderMap(); });
 }
 function renderMap() {
@@ -132,7 +148,7 @@ function renderMap() {
     el.onmousemove = e => {
       const r = $("#tilemap").getBoundingClientRect();
       tip.hidden = false; tip.style.left = (e.clientX - r.left + 14) + "px"; tip.style.top = (e.clientY - r.top + 10) + "px";
-      tip.innerHTML = `<b>${c.name}</b><br>${esc(L.name())}：${esc(L.lab(v, c))}<br><span class="muted">2026 縣市長：${esc(c.mayor2026.winner)}（${PN[c.mayor2026.party]}）</span>`;
+      tip.innerHTML = `<b>${c.name}</b><br>${esc(L.name())}：${esc(L.lab(v, c))}${L.tip ? `<br>${L.tip(c)}` : ""}<br><span class="muted">2026 縣市長：${esc(c.mayor2026.winner)}（${PN[c.mayor2026.party]}）</span>`;
     };
     el.onmouseleave = () => { tip.hidden = true; };
   });
@@ -157,7 +173,8 @@ function renderDetail() {
       <dt>2026 縣市長</dt><dd><span class="pill" style="background:${PC[m.party]}">${PN[m.party]}</span>${esc(m.winner)} ${fmt(m.share, 2)}% vs ${esc(m.opp)}（${PN[m.opp_party]}）${fmt(m.opp_share, 2)}%
         ${m.flip ? `<span class="flip">　翻轉</span>` : ""}${m.pending ? `<div class="pend">⚠ 差距在驗票門檻內，結果可能變動</div>` : ""}</dd>
       <dt>投票率</dt><dd>${fmt(m.turnout, 2)}%</dd>
-      <dt>議會席次</dt><dd>${["KMT", "DPP", "TPP", "IND"].filter(k => c.council2026?.[k]).map(k => `${PN[k].slice(0, 1)} ${c.council2026[k]}`).join("、")}（共 ${c.council2026?.total ?? "—"} 席）</dd>
+      <dt>議會席次</dt><dd>${["KMT", "DPP", "TPP", "IND"].filter(k => c.council2026?.[k]).map(k => `${PN[k].slice(0, 1)} ${c.council2026[k]}`).join("、")}（共 ${c.council2026?.total ?? "—"} 席）<br><span class="hint" style="margin:0">2022：${["KMT", "DPP", "TPP", "IND"].filter(k => c.council2022?.[k]).map(k => `${PN[k].slice(0, 1)} ${c.council2022[k]}`).join("、")}</span></dd>
+      <dt>議員得票</dt><dd>${c.council_vote2026 ? stack(Object.fromEntries(["DPP", "KMT", "TPP", "IND"].map(k => [k, c.council_vote2026.share[k] || 0]))) : "—"}</dd>
       <dt>2028 預測</dt><dd>${esc(mu().label)}：賴清德在此縣市勝出機率 <b>${fmt(prob, 0)}%</b></dd>
     </dl>
     <div class="hint" style="margin:0 0 4px">2024 總統得票（中選會）</div>${stack(c.pres2024)}
