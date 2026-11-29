@@ -14,165 +14,192 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="選舉觀測站">
-<link rel="stylesheet" href="style.css?v=20261129233758">
+<link rel="stylesheet" href="style.css?v=20261129234939">
 </head>
 <body>
 <header class="top">
-  <div class="wrap">
-    <div class="brand">台灣選舉觀測站 <span class="tag">2028 預測 v1.6</span> <button class="theme-btn" id="theme-btn" type="button"></button> <button class="theme-btn install-btn" id="install-btn" type="button" hidden>⬇ <span class="long">下載 </span>App</button></div>
-    <nav>
-      <a href="#forecast">2028 預測</a><a href="#candidates">候選人</a><a href="#legis">立委</a><a href="#map">縣市版圖</a><a href="#voters">選民結構</a><a href="#local">九合一結果</a><a href="#polls">民調</a><a href="#academic">學術分析</a><a href="#cross">交叉比對</a><a href="#ai">AI 觀點</a><a href="#method">方法與更新</a>
-    </nav>
+  <div class="top-in">
+    <div class="brand">台灣選舉觀測站 <span class="tag">2028 預測 v1.7</span></div>
+    <div class="top-right">
+      <span class="updated" id="updated-top" title="網站最後一次重新計算與發布的時間"></span>
+      <button class="theme-btn" id="theme-btn" type="button"></button>
+      <button class="theme-btn install-btn" id="install-btn" type="button" hidden>⬇ <span class="long">下載 </span>App</button>
+    </div>
   </div>
+  <nav class="chapnav" id="chapnav-top" aria-label="章節"></nav>
 </header>
 
-<main class="wrap">
-  <section class="hero">
-    <div>
-      <p class="eyebrow">資料截至 <span id="asof"></span>　·　網站建置 <span id="built"></span></p>
-      <h1>2028 總統大選：<span id="hero-line"></span></h1>
-      <p class="lede" id="hero-sub"></p>
+<div class="layout">
+  <aside class="toc" aria-label="目錄">
+    <div class="toc-in">
+      <div class="toc-upd" id="updated-side"></div>
+      <nav id="chapnav-side"></nav>
     </div>
-    <div id="hero-donut"></div>
-  </section>
-  <div class="kpis kpis4" id="kpis"></div>
+  </aside>
 
-  <section id="forecast">
-    <h2>2028 對決情境</h2>
-    <p class="hint">點選情境，下方縣市地圖會切換成該情境的各縣市勝率。百分比為 20,000 次模擬中賴清德勝選的比例；橫條為綠營二黨得票率 80% 區間。</p>
-    <div class="matchups" id="matchups"></div>
-
-    <div class="panel"><h3>關鍵戰場圖：哪些縣市決定 2028？</h3><div id="bubble"></div></div>
-    <div class="panel whatif">
-      <h3>自己調參數（What-if）</h3>
-      <div class="sliders">
-        <label>白營選民轉投在野比例 <output id="o-trans"></output><input type="range" id="s-trans" min="40" max="85" step="1"></label>
-        <label>賴清德施政滿意度 <output id="o-appr"></output><input type="range" id="s-appr" min="35" max="65" step="0.5"></label>
-        <label>在野候選人加分 <output id="o-cand"></output><input type="range" id="s-cand" min="-4" max="4" step="0.1"></label>
-        <label>地方選舉訊號權重 <output id="o-local"></output><input type="range" id="s-local" min="0" max="0.5" step="0.05"></label>
+  <main>
+    <!-- 00 總覽 -->
+    <section class="chapter" id="overview" data-ch="總覽">
+      <div class="blocks">
+        <div class="hero span2">
+          <div>
+            <p class="eyebrow">資料截至 <span id="asof"></span>　·　最後更新 <span id="built"></span></p>
+            <h1>2028 總統大選：<span id="hero-line"></span></h1>
+            <p class="lede" id="hero-sub"></p>
+          </div>
+          <div id="hero-donut"></div>
+        </div>
+        <div class="kpis kpis4 span2" id="kpis"></div>
+        <div class="panel"><h3>這一版改了什麼</h3><div id="changelog"></div></div>
+        <div class="panel"><h3>怎麼讀這個網站</h3>
+          <ol class="howto">
+            <li><b>01 總統</b>：八種對決情境的勝率，以及五個訊號怎麼算出結論。</li>
+            <li><b>02 立委</b>：國會席次、73 個選區地圖與勝率。</li>
+            <li><b>03 地方版圖</b>：縣市地圖 → 點縣市看鄉鎮市區（人口結構、各區得票與人名）。</li>
+            <li><b>04 九合一</b>：2026 地方選舉全層級結果。</li>
+            <li><b>05 選民結構</b>：年齡、世代、族群與地域。</li>
+            <li><b>06 證據</b>：民調機構評分、政大與世新的學術資料。</li>
+            <li><b>07–08</b>：AI 觀點、方法與資料來源。</li>
+          </ol>
+        </div>
       </div>
-      <div class="whatif-out" id="whatif-out"></div>
-      <p class="hint">What-if 以常態近似即時計算（藍白合情境），與正式模擬結果可能差 1–2 個百分點。</p>
-    </div>
-  </section>
+    </section>
 
-  <section id="legis">
-    <h2>2028 立委選舉：國會過半誰掌握？</h2>
-    <p class="hint">立委與總統同日投票，113 席（區域 73、不分區 34、原住民 6），57 席過半。與總統大選共用同一套模擬，因此能算出「總統＋國會」的組合機率。</p>
-    <div class="kpis kpis4" id="legis-kpis"></div>
-    <div class="two">
-      <div class="panel"><h3>預測國會席次（中位數）</h3><div id="hemi"></div></div>
-      <div class="panel"><h3>總統 × 國會：四種執政組合</h3><div id="combo"></div></div>
-    </div>
-    <div class="panel"><h3>民進黨席次分布（20,000 次模擬）</h3><div id="legis-hist"></div></div>
-    <div class="panel"><h3>73 個區域立委選區：綠營勝選機率</h3><div id="legis-districts"></div></div>
-  </section>
+    <!-- 01 總統 -->
+    <section class="chapter" id="forecast" data-ch="總統">
+      <header class="ch-head"><span class="ch-no">01</span><div><h2>2028 總統大選</h2><p class="hint">八種對決情境依候選人登錄檔自動產生；點選情境，地圖與戰場圖會跟著切換。百分比為 20,000 次模擬中賴清德勝選的比例。</p></div></header>
+      <div class="blocks">
+        <div class="matchups span2" id="matchups"></div>
+        <div class="panel" id="cross"><h3>五個訊號怎麼得出結論</h3><div id="signals"></div></div>
+        <div class="panel whatif">
+          <h3>自己調參數（What-if）</h3>
+          <div class="sliders">
+            <label>白營選民轉投在野比例 <output id="o-trans"></output><input type="range" id="s-trans" min="40" max="85" step="1"></label>
+            <label>賴清德施政滿意度 <output id="o-appr"></output><input type="range" id="s-appr" min="35" max="65" step="0.5"></label>
+            <label>在野候選人加分 <output id="o-cand"></output><input type="range" id="s-cand" min="-4" max="4" step="0.1"></label>
+            <label>地方選舉訊號權重 <output id="o-local"></output><input type="range" id="s-local" min="0" max="0.5" step="0.05"></label>
+          </div>
+          <div class="whatif-out" id="whatif-out"></div>
+          <p class="hint">What-if 以常態近似即時計算（藍白合情境），與正式模擬可能差 1–2 個百分點。</p>
+        </div>
+        <div class="panel span2"><h3>關鍵戰場圖：哪些縣市決定 2028？</h3><div id="bubble"></div></div>
+        <div class="span2" id="candidates"><h3 class="blk-title">候選人動態</h3><div class="cand-board" id="cand-board"></div></div>
+        <div class="panel"><h3>2028 選舉時程</h3><div id="cand-timeline"></div></div>
+        <div class="panel"><h3>國內外分析觀點</h3><div id="source-cards" class="cards cards-1"></div></div>
+      </div>
+    </section>
 
-  <section id="candidates">
-    <h2>候選人動態與選舉時程</h2>
-    <p class="hint">各黨人選狀態會隨提名進度自動更新，上方的對決情境也跟著重新產生。</p>
-    <div class="cand-board" id="cand-board"></div>
-    <div class="panel"><h3>2028 選舉時程</h3><div id="cand-timeline"></div></div>
-  </section>
+    <!-- 02 立委 -->
+    <section class="chapter" id="legis" data-ch="立委">
+      <header class="ch-head"><span class="ch-no">02</span><div><h2>2028 立委選舉：國會過半誰掌握？</h2><p class="hint">113 席（區域 73、不分區 34、原住民 6），57 席過半。與總統大選共用同一套模擬，因此能算出「總統＋國會」的組合機率。</p></div></header>
+      <div class="blocks">
+        <div class="kpis kpis4 span2" id="legis-kpis"></div>
+        <div class="panel"><h3>預測國會席次（中位數）</h3><div id="hemi"></div></div>
+        <div class="panel"><h3>總統 × 國會：四種執政組合</h3><div id="combo"></div></div>
+        <div class="panel span2" id="legis-map"><p class="hint">載入立委選區地圖中…</p></div>
+        <div class="panel"><h3>民進黨席次分布（20,000 次模擬）</h3><div id="legis-hist"></div></div>
+        <div class="panel"><h3>73 個區域選區：綠營勝選機率</h3><div id="legis-districts"></div></div>
+      </div>
+    </section>
 
-  <section id="map">
-    <h2>縣市政治版圖</h2>
-    <div class="layer-tabs" id="layer-tabs"></div>
-    <div class="map-grid">
-      <div class="tilemap" id="tilemap"></div>
-      <aside class="detail panel" id="detail"><p class="hint">點選縣市查看人口、歷次選舉與 2028 勝率。</p></aside>
-    </div>
-    <div class="legend" id="legend"></div>
-    <div class="panel" id="district"><p class="hint">載入鄉鎮市區地圖中…</p></div>
-    <div class="region-table panel" id="region-table"></div>
-    <div class="panel" id="structure"></div>
-  </section>
+    <!-- 03 地方版圖 -->
+    <section class="chapter" id="map" data-ch="地方版圖">
+      <header class="ch-head"><span class="ch-no">03</span><div><h2>地方政治版圖：縣市 → 鄉鎮市區</h2><p class="hint">左邊選圖層、點縣市；下方會展開該縣市每個鄉鎮市區的人口結構與各級選舉得票（含候選人姓名）。</p></div></header>
+      <div class="blocks">
+        <div class="panel span2">
+          <div class="layer-tabs" id="layer-tabs"></div>
+          <div class="map-grid">
+            <div class="tilemap" id="tilemap"></div>
+            <aside class="detail" id="detail"><p class="hint">點選縣市查看人口、歷次選舉與 2028 勝率。</p></aside>
+          </div>
+          <div class="legend" id="legend"></div>
+        </div>
+        <div class="panel span2" id="district"><p class="hint">載入鄉鎮市區地圖中…</p></div>
+        <div class="panel span2" id="district-table"></div>
+        <div class="panel region-table" id="region-table"></div>
+        <div class="panel" id="structure"></div>
+      </div>
+    </section>
 
-  <section id="voters">
-    <h2>選民結構</h2>
-    <p class="hint">年齡、族群、地域如何形塑投票，以及 2028 年選民組成的變化。</p>
-    <div class="kpis kpis4" id="voter-kpis"></div>
-    <div class="two">
-      <div class="panel"><h3>各年齡層投票傾向（2024 推估，已校正到全國結果）</h3><div id="age-chart"></div></div>
-      <div class="panel"><h3>世代替換：2024 → 2028</h3><div id="cohort"></div></div>
-    </div>
-    <div class="panel"><h3>政黨認同變化（政大選研中心）</h3><div id="pid"></div></div>
-    <div class="panel"><h3>縣市結構迴歸：人口結構能解釋多少政治傾向？</h3><div id="regress"></div></div>
-  </section>
+    <!-- 04 九合一 -->
+    <section class="chapter" id="local" data-ch="九合一">
+      <header class="ch-head"><span class="ch-no">04</span><div><h2>2026 九合一結果</h2><p class="hint">從縣市長到村里長的全層級結果，是 2028 前最新的一次「真實投票」。</p></div></header>
+      <div class="blocks">
+        <div class="panel span2"><h3>全層級政黨版圖：總統、縣市長、議員、鄉鎮市長、代表、村里長</h3><div id="levels"></div></div>
+        <div class="panel"><h3>議員政黨得票：2022 → 2026（全國）</h3><div id="council-trend"></div>
+          <div class="maplinks"><span class="hint" style="margin:0;align-self:center">在地圖上看：</span><button onclick="showLayer('cvote')">議員得票</button><button onclick="showLayer('cseat')">議會最大黨</button><button onclick="showLayer('cchg')">席次變化</button><button onclick="showLayer('cind')">無黨籍得票</button></div></div>
+        <div class="panel"><h3>議員得票 vs 席次：誰的票比較「有效率」？</h3><div id="council-eff"></div></div>
+        <div class="panel span2"><h3>從縣市長到村里長：各層級政黨版圖</h3><div class="donuts" id="donuts"></div><p class="hint" id="grassroots"></p>
+          <div class="maplinks"><span class="hint" style="margin:0;align-self:center">在地圖上看：</span><button onclick="showLayer('vkmt')">國民黨村里組織密度</button><button onclick="showLayer('vbg')">掛牌村里長 綠 vs 藍</button><button onclick="showLayer('vind')">村里長無黨籍比例</button><button onclick="showLayer('twn')">鄉鎮市長最大黨</button></div></div>
+        <div class="panel"><h3>翻轉縣市</h3><div id="seat-bar"></div><div id="flip-list"></div></div>
+        <div class="panel"><h3>縣市議員席次變化（919 席）</h3><div id="council-bar"></div></div>
+        <div class="panel"><h3>2024 總統 → 2026 縣市長：綠營消長</h3><div id="swing"></div></div>
+        <div class="panel"><h3>22 縣市長開票</h3><div class="table-scroll"><table id="mayor-table"></table></div></div>
+      </div>
+    </section>
 
-  <section id="local">
-    <h2>2026 九合一結果</h2>
-    <div class="panel"><h3>全層級政黨版圖：總統、縣市長、議員、鄉鎮市長、代表、村里長</h3><div id="levels"></div></div>
-    <div class="panel"><h3>議員政黨得票：2022 → 2026（全國）</h3><div id="council-trend"></div>
-      <div class="maplinks"><span class="hint" style="margin:0;align-self:center">在地圖上看：</span><button onclick="showLayer('cvote')">議員得票（綠 vs 藍）</button><button onclick="showLayer('cseat')">議會最大黨</button><button onclick="showLayer('cchg')">席次變化 2022→26</button><button onclick="showLayer('cind')">無黨籍得票</button></div></div>
-    <div class="panel"><h3>議員得票 vs 席次：誰的票比較「有效率」？</h3><div id="council-eff"></div></div>
-    <div class="panel"><h3>從縣市長到村里長：各層級政黨版圖</h3><div class="donuts" id="donuts"></div><p class="hint" id="grassroots"></p>
-      <div class="maplinks"><span class="hint" style="margin:0;align-self:center">在地圖上看：</span><button onclick="showLayer('vkmt')">國民黨村里組織密度</button><button onclick="showLayer('vbg')">掛牌村里長 綠 vs 藍</button><button onclick="showLayer('vind')">村里長無黨籍比例</button><button onclick="showLayer('twn')">鄉鎮市長最大黨</button></div></div>
-    <div class="two">
-      <div class="panel"><h3>翻轉縣市</h3><div id="seat-bar"></div><div id="flip-list"></div></div>
-      <div class="panel"><h3>縣市議員席次變化（919 席）</h3><div id="council-bar"></div></div>
-    </div>
-    <div class="panel"><h3>2024 總統 → 2026 縣市長：綠營在各縣市的消長</h3><div id="swing"></div></div>
-    <div class="panel"><h3>22 縣市長開票</h3><div class="table-scroll"><table id="mayor-table"></table></div></div>
-  </section>
+    <!-- 05 選民結構 -->
+    <section class="chapter" id="voters" data-ch="選民結構">
+      <header class="ch-head"><span class="ch-no">05</span><div><h2>選民結構</h2><p class="hint">年齡、族群、地域如何形塑投票，以及 2028 年選民組成的變化。</p></div></header>
+      <div class="blocks">
+        <div class="kpis kpis4 span2" id="voter-kpis"></div>
+        <div class="panel"><h3>各年齡層投票傾向（2024 推估）</h3><div id="age-chart"></div></div>
+        <div class="panel"><h3>世代替換：2024 → 2028</h3><div id="cohort"></div></div>
+        <div class="panel"><h3>政黨認同變化（政大選研中心）</h3><div id="pid"></div></div>
+        <div class="panel"><h3>縣市結構迴歸：人口結構能解釋多少政治傾向？</h3><div id="regress"></div></div>
+      </div>
+    </section>
 
-  <section id="polls">
-    <h2>民調追蹤</h2>
-    <div class="two">
-      <div class="panel"><h3>藍營 2028 人選民調</h3><div id="kmt-chart"></div></div>
-      <div class="panel"><h3>總統施政評價與對決</h3><div id="appr-list"></div></div>
-    </div>
-    <div class="panel" id="track"></div>
-  </section>
+    <!-- 06 證據 -->
+    <section class="chapter" id="polls" data-ch="證據">
+      <header class="ch-head"><span class="ch-no">06</span><div><h2>證據：民調與學術</h2><p class="hint">民調看「現在投誰」，並先用 2026 開票檢驗機構準確度；學術長期追蹤看「選民是誰」（政大選研中心 1992 年起、世新大學民調中心）。</p></div></header>
+      <div class="blocks">
+        <div class="panel"><h3>藍營 2028 人選民調</h3><div id="kmt-chart"></div></div>
+        <div class="panel"><h3>總統施政評價與對決</h3><div id="appr-list"></div></div>
+        <div class="panel span2" id="track"></div>
+        <div class="span2" id="academic"><h3 class="blk-title">學術分析：政大選研中心 × 世新大學</h3><div class="kpis kpis4" id="acad-kpis"></div></div>
+        <div class="panel"><h3>政黨認同趨勢（2016 → 2026.06）</h3><div id="acad-pid"></div></div>
+        <div class="panel"><h3>政黨認同能預測總統大選嗎？歷屆回測</h3><div id="acad-bt"></div></div>
+        <div class="panel"><h3>台灣人／中國人認同</h3><div id="acad-id"></div></div>
+        <div class="panel"><h3>統獨立場（合併為三類）</h3><div id="acad-tondu"></div></div>
+        <div class="panel span2"><h3>世新大學民調：2026 實際開票檢驗</h3><div id="acad-shu"></div></div>
+      </div>
+    </section>
 
-  <section id="academic">
-    <h2>學術分析：政大選研中心 × 世新大學</h2>
-    <p class="hint">民調看的是「現在投誰」，學術長期追蹤看的是「選民是誰」。政大選研中心從 1992 年起每年追蹤政黨認同、台灣人認同與統獨立場；世新大學民調中心則用 2026 縣市長選舉的實際開票檢驗準確度。</p>
-    <div class="kpis kpis4" id="acad-kpis"></div>
-    <div class="panel"><h3>政黨認同趨勢（2016 → 2026.06）</h3><div id="acad-pid"></div></div>
-    <div class="two">
-      <div class="panel"><h3>台灣人／中國人認同</h3><div id="acad-id"></div></div>
-      <div class="panel"><h3>統獨立場（合併為三類）</h3><div id="acad-tondu"></div></div>
-    </div>
-    <div class="panel"><h3>政黨認同能預測總統大選嗎？歷屆回測</h3><div id="acad-bt"></div></div>
-    <div class="panel"><h3>世新大學民調：2026 實際開票檢驗</h3><div id="acad-shu"></div></div>
-  </section>
+    <!-- 07 AI -->
+    <section class="chapter" id="ai" data-ch="AI 觀點">
+      <header class="ch-head"><span class="ch-no">07</span><div><h2>AI 觀點：Claude × Gemini</h2><p class="hint">兩個 AI 各自判讀同一批資料，再列出共識與分歧。</p></div></header>
+      <div class="blocks">
+        <div class="panel ai" id="ai-claude"></div>
+        <div class="panel ai" id="ai-gemini"></div>
+        <div class="panel span2" id="ai-consensus"></div>
+      </div>
+    </section>
 
-  <section id="cross">
-    <h2>交叉比對：五個訊號</h2>
-    <p class="hint">每個訊號都換算成「賴清德在綠 vs 藍白合中的二黨得票率」，50% 為勝負線。</p>
-    <div id="signals" class="panel"></div>
-    <h3>國內外分析觀點</h3>
-    <div id="source-cards" class="cards"></div>
-  </section>
+    <!-- 08 方法 -->
+    <section class="chapter" id="method" data-ch="方法與更新">
+      <header class="ch-head"><span class="ch-no">08</span><div><h2>方法、更新頻率與資料來源</h2></div></header>
+      <div class="blocks">
+        <div class="panel" id="schedule"></div>
+        <div class="panel method-text">
+          <h3>模型說明</h3>
+          <ol>
+            <li><b>結構基本盤</b>：2024 總統三黨得票，假設藍白合時白營選民依設定比例流向。</li>
+            <li><b>對決民調</b>：依機構準確度評分加權、修正偏差，並以 4 個月半衰期降權。</li>
+            <li><b>執政評價</b>：總統滿意度每高於 50% 一個百分點，現任者得票約 +0.35。</li>
+            <li><b>地方選舉</b>：2026 縣市長與議員全國得票，因預測力弱只給約兩成權重。</li>
+            <li><b>學術</b>：政大選研中心政黨認同，以歷屆總統大選回測校正，權重 10%。</li>
+            <li><b>縣市與選區</b>：各縣市政治傾向（PVI）加隨機誤差；立委選區與總統共用同一股全國擺盪，模擬 20,000 次。</li>
+          </ol>
+          <p class="hint">限制：民調多為非機率樣本、候選人未定、2028 選區可能重劃。本站為研究用途的機率估計，不是對結果的保證。</p>
+        </div>
+        <div class="panel span2"><h3>資料來源</h3><ul id="sources" class="src-list"></ul></div>
+      </div>
+    </section>
+    <footer class="foot">資料：中選會、內政部、政大選研中心、各民調機構、媒體與智庫公開報導 · 分析：Claude（Anthropic）· 交叉驗證：Gemini（Google）</footer>
+  </main>
+</div>
 
-  <section id="ai">
-    <h2>AI 觀點：Claude × Gemini</h2>
-    <div class="two">
-      <div class="panel ai" id="ai-claude"></div>
-      <div class="panel ai" id="ai-gemini"></div>
-    </div>
-    <div class="panel" id="ai-consensus"></div>
-  </section>
-
-  <section id="method">
-    <h2>方法與更新頻率</h2>
-    <div class="panel" id="schedule"></div>
-    <div class="panel method-text">
-      <h3>模型說明</h3>
-      <ol>
-        <li><b>結構基本盤</b>：2024 總統三黨得票，假設藍白合時白營選民依設定比例流向。</li>
-        <li><b>對決民調</b>：頭對頭民調依 4 個月半衰期降權；民調越舊、越少，權重自動越低。</li>
-        <li><b>執政評價</b>：總統滿意度每高於 50% 一個百分點，現任者得票約 +0.35。</li>
-        <li><b>地方選舉</b>：2026 縣市長全國累計得票，因預測力弱只給約兩成權重。</li>
-        <li><b>縣市層級</b>：以各縣市相對全國的政治傾向（PVI）加上隨機誤差，模擬 20,000 次。</li>
-      </ol>
-      <p class="hint">限制：2024 縣市得票為近似值、民調多為非機率樣本、候選人未定。本站為研究用途的機率估計，不是對結果的保證。</p>
-    </div>
-    <div class="panel"><h3>資料來源</h3><ul id="sources" class="src-list"></ul></div>
-  </section>
-</main>
-<footer class="wrap foot">資料：中選會、各民調機構、媒體與智庫公開報導 · 分析：Claude（Anthropic）· 交叉驗證：Gemini（Google，待啟用）</footer>
 <dialog id="install-help" class="install-help">
   <h3>把「選舉觀測站」裝到手機或電腦</h3>
   <p><b>iPhone / iPad（Safari）</b>：點下方工具列的「分享」<span aria-hidden="true">⎋</span> → 選「加入主畫面」→「新增」。</p>
@@ -181,10 +208,10 @@
   <p class="hint">裝好後會像一般 App 一樣有圖示、全螢幕開啟，沒有網路時也能看最後一次載入的內容；資料每天自動更新。免費、不需要帳號，也不會收集個人資料。</p>
   <form method="dialog"><button class="theme-btn">知道了</button></form>
 </dialog>
-<script src="pwa.js?v=20261129233758"></script>
-<script src="geo/taiwan.js?v=20261129233758"></script>
-<script src="charts.js?v=20261129233758"></script>
-<script src="data.js?v=20261129233758"></script>
-<script src="app.js?v=20261129233758"></script>
+<script src="pwa.js?v=20261129234939"></script>
+<script src="geo/taiwan.js?v=20261129234939"></script>
+<script src="charts.js?v=20261129234939"></script>
+<script src="data.js?v=20261129234939"></script>
+<script src="app.js?v=20261129234939"></script>
 </body>
 </html>

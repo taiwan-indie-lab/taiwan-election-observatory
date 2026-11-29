@@ -1,0 +1,2046 @@
+{
+"_note": "各立委選區包含的鄉鎮市區（whole=false 表示只含部分村里）；中選會第11屆選舉區範圍。",
+"districts": {
+"KHH-4": [
+{
+"town": "林園區",
+"villages": 24,
+"whole": true
+},
+{
+"town": "大寮區",
+"villages": 25,
+"whole": true
+},
+{
+"town": "仁武區",
+"villages": 16,
+"whole": true
+},
+{
+"town": "鳥松區",
+"villages": 7,
+"whole": true
+}
+],
+"KHH-8": [
+{
+"town": "旗津區",
+"villages": 13,
+"whole": true
+},
+{
+"town": "前鎮區",
+"villages": 58,
+"whole": true
+},
+{
+"town": "小港區",
+"villages": 38,
+"whole": true
+}
+],
+"LIE-1": [
+{
+"town": "南竿鄉",
+"villages": 9,
+"whole": true
+},
+{
+"town": "北竿鄉",
+"villages": 6,
+"whole": true
+},
+{
+"town": "莒光鄉",
+"villages": 5,
+"whole": true
+},
+{
+"town": "東引鄉",
+"villages": 2,
+"whole": true
+}
+],
+"PIF-2": [
+{
+"town": "潮州鎮",
+"villages": 21,
+"whole": true
+},
+{
+"town": "竹田鄉",
+"villages": 15,
+"whole": true
+},
+{
+"town": "恆春鎮",
+"villages": 17,
+"whole": true
+},
+{
+"town": "萬丹鄉",
+"villages": 30,
+"whole": true
+},
+{
+"town": "萬巒鄉",
+"villages": 14,
+"whole": true
+},
+{
+"town": "枋寮鄉",
+"villages": 15,
+"whole": true
+},
+{
+"town": "新園鄉",
+"villages": 15,
+"whole": true
+},
+{
+"town": "崁頂鄉",
+"villages": 8,
+"whole": true
+},
+{
+"town": "林邊鄉",
+"villages": 10,
+"whole": true
+},
+{
+"town": "南州鄉",
+"villages": 10,
+"whole": true
+},
+{
+"town": "佳冬鄉",
+"villages": 12,
+"whole": true
+},
+{
+"town": "車城鄉",
+"villages": 11,
+"whole": true
+},
+{
+"town": "泰武鄉",
+"villages": 6,
+"whole": true
+},
+{
+"town": "枋山鄉",
+"villages": 4,
+"whole": true
+},
+{
+"town": "獅子鄉",
+"villages": 8,
+"whole": true
+},
+{
+"town": "來義鄉",
+"villages": 7,
+"whole": true
+},
+{
+"town": "琉球鄉",
+"villages": 8,
+"whole": true
+},
+{
+"town": "牡丹鄉",
+"villages": 6,
+"whole": true
+},
+{
+"town": "滿州鄉",
+"villages": 8,
+"whole": true
+},
+{
+"town": "春日鄉",
+"villages": 6,
+"whole": true
+},
+{
+"town": "新埤鄉",
+"villages": 7,
+"whole": true
+},
+{
+"town": "東港鎮",
+"villages": 22,
+"whole": true
+}
+],
+"HUA-1": [
+{
+"town": "瑞穗鄉",
+"villages": 11,
+"whole": true
+},
+{
+"town": "花蓮市",
+"villages": 44,
+"whole": true
+},
+{
+"town": "鳳林鎮",
+"villages": 12,
+"whole": true
+},
+{
+"town": "吉安鄉",
+"villages": 18,
+"whole": true
+},
+{
+"town": "壽豐鄉",
+"villages": 15,
+"whole": true
+},
+{
+"town": "光復鄉",
+"villages": 14,
+"whole": true
+},
+{
+"town": "豐濱鄉",
+"villages": 5,
+"whole": true
+},
+{
+"town": "玉里鎮",
+"villages": 15,
+"whole": true
+},
+{
+"town": "新城鄉",
+"villages": 8,
+"whole": true
+},
+{
+"town": "富里鄉",
+"villages": 13,
+"whole": true
+},
+{
+"town": "秀林鄉",
+"villages": 9,
+"whole": true
+},
+{
+"town": "萬榮鄉",
+"villages": 6,
+"whole": true
+},
+{
+"town": "卓溪鄉",
+"villages": 6,
+"whole": true
+}
+],
+"HSC-1": [
+{
+"town": "東區",
+"villages": 53,
+"whole": true
+},
+{
+"town": "北區",
+"villages": 45,
+"whole": true
+},
+{
+"town": "香山區",
+"villages": 24,
+"whole": true
+}
+],
+"TTT-1": [
+{
+"town": "金峰鄉",
+"villages": 5,
+"whole": true
+},
+{
+"town": "成功鎮",
+"villages": 8,
+"whole": true
+},
+{
+"town": "關山鎮",
+"villages": 7,
+"whole": true
+},
+{
+"town": "卑南鄉",
+"villages": 13,
+"whole": true
+},
+{
+"town": "池上鄉",
+"villages": 10,
+"whole": true
+},
+{
+"town": "達仁鄉",
+"villages": 6,
+"whole": true
+},
+{
+"town": "東河鄉",
+"villages": 7,
+"whole": true
+},
+{
+"town": "鹿野鄉",
+"villages": 7,
+"whole": true
+},
+{
+"town": "長濱鄉",
+"villages": 6,
+"whole": true
+},
+{
+"town": "太麻里鄉",
+"villages": 9,
+"whole": true
+},
+{
+"town": "大武鄉",
+"villages": 5,
+"whole": true
+},
+{
+"town": "延平鄉",
+"villages": 5,
+"whole": true
+},
+{
+"town": "海端鄉",
+"villages": 6,
+"whole": true
+},
+{
+"town": "綠島鄉",
+"villages": 3,
+"whole": true
+},
+{
+"town": "蘭嶼鄉",
+"villages": 4,
+"whole": true
+},
+{
+"town": "臺東市",
+"villages": 46,
+"whole": true
+}
+],
+"TXG-1": [
+{
+"town": "大甲區",
+"villages": 29,
+"whole": true
+},
+{
+"town": "清水區",
+"villages": 32,
+"whole": true
+},
+{
+"town": "外埔區",
+"villages": 11,
+"whole": true
+},
+{
+"town": "大安區",
+"villages": 12,
+"whole": true
+},
+{
+"town": "梧棲區",
+"villages": 14,
+"whole": true
+}
+],
+"CYQ-2": [
+{
+"town": "新港鄉",
+"villages": 23,
+"whole": true
+},
+{
+"town": "中埔鄉",
+"villages": 22,
+"whole": true
+},
+{
+"town": "番路鄉",
+"villages": 11,
+"whole": true
+},
+{
+"town": "阿里山鄉",
+"villages": 12,
+"whole": true
+},
+{
+"town": "竹崎鄉",
+"villages": 24,
+"whole": true
+},
+{
+"town": "民雄鄉",
+"villages": 28,
+"whole": true
+},
+{
+"town": "梅山鄉",
+"villages": 18,
+"whole": true
+},
+{
+"town": "大林鎮",
+"villages": 21,
+"whole": true
+},
+{
+"town": "溪口鄉",
+"villages": 14,
+"whole": true
+},
+{
+"town": "大埔鄉",
+"villages": 5,
+"whole": true
+}
+],
+"TYN-6": [
+{
+"town": "大溪區",
+"villages": 28,
+"whole": true
+},
+{
+"town": "八德區",
+"villages": 48,
+"whole": true
+},
+{
+"town": "中壢區",
+"villages": 12,
+"whole": false
+},
+{
+"town": "復興區",
+"villages": 10,
+"whole": true
+}
+],
+"NAN-2": [
+{
+"town": "竹山鎮",
+"villages": 28,
+"whole": true
+},
+{
+"town": "水里鄉",
+"villages": 19,
+"whole": true
+},
+{
+"town": "信義鄉",
+"villages": 14,
+"whole": true
+},
+{
+"town": "南投市",
+"villages": 34,
+"whole": true
+},
+{
+"town": "名間鄉",
+"villages": 23,
+"whole": true
+},
+{
+"town": "集集鎮",
+"villages": 11,
+"whole": true
+},
+{
+"town": "鹿谷鄉",
+"villages": 13,
+"whole": true
+}
+],
+"PIF-1": [
+{
+"town": "內埔鄉",
+"villages": 23,
+"whole": true
+},
+{
+"town": "長治鄉",
+"villages": 16,
+"whole": true
+},
+{
+"town": "里港鄉",
+"villages": 14,
+"whole": true
+},
+{
+"town": "鹽埔鄉",
+"villages": 12,
+"whole": true
+},
+{
+"town": "高樹鄉",
+"villages": 19,
+"whole": true
+},
+{
+"town": "霧臺鄉",
+"villages": 6,
+"whole": true
+},
+{
+"town": "三地門鄉",
+"villages": 10,
+"whole": true
+},
+{
+"town": "瑪家鄉",
+"villages": 5,
+"whole": true
+},
+{
+"town": "麟洛鄉",
+"villages": 7,
+"whole": true
+},
+{
+"town": "九如鄉",
+"villages": 11,
+"whole": true
+},
+{
+"town": "屏東市",
+"villages": 59,
+"whole": true
+}
+],
+"YUN-1": [
+{
+"town": "臺西鄉",
+"villages": 15,
+"whole": true
+},
+{
+"town": "水林鄉",
+"villages": 24,
+"whole": true
+},
+{
+"town": "虎尾鎮",
+"villages": 29,
+"whole": true
+},
+{
+"town": "土庫鎮",
+"villages": 17,
+"whole": true
+},
+{
+"town": "北港鎮",
+"villages": 25,
+"whole": true
+},
+{
+"town": "麥寮鄉",
+"villages": 13,
+"whole": true
+},
+{
+"town": "東勢鄉",
+"villages": 12,
+"whole": true
+},
+{
+"town": "褒忠鄉",
+"villages": 9,
+"whole": true
+},
+{
+"town": "元長鄉",
+"villages": 21,
+"whole": true
+},
+{
+"town": "四湖鄉",
+"villages": 21,
+"whole": true
+},
+{
+"town": "口湖鄉",
+"villages": 21,
+"whole": true
+}
+],
+"HSZ-1": [
+{
+"town": "尖石鄉",
+"villages": 7,
+"whole": true
+},
+{
+"town": "芎林鄉",
+"villages": 12,
+"whole": true
+},
+{
+"town": "新豐鄉",
+"villages": 17,
+"whole": true
+},
+{
+"town": "竹北市",
+"villages": 12,
+"whole": false
+},
+{
+"town": "新埔鎮",
+"villages": 19,
+"whole": true
+},
+{
+"town": "關西鎮",
+"villages": 21,
+"whole": true
+},
+{
+"town": "湖口鄉",
+"villages": 20,
+"whole": true
+}
+],
+"HSZ-2": [
+{
+"town": "五峰鄉",
+"villages": 4,
+"whole": true
+},
+{
+"town": "北埔鄉",
+"villages": 9,
+"whole": true
+},
+{
+"town": "峨眉鄉",
+"villages": 6,
+"whole": true
+},
+{
+"town": "寶山鄉",
+"villages": 10,
+"whole": true
+},
+{
+"town": "竹東鎮",
+"villages": 25,
+"whole": true
+},
+{
+"town": "竹北市",
+"villages": 19,
+"whole": false
+},
+{
+"town": "橫山鄉",
+"villages": 11,
+"whole": true
+}
+],
+"CYI-1": [
+{
+"town": "東區",
+"villages": 39,
+"whole": true
+},
+{
+"town": "西區",
+"villages": 45,
+"whole": true
+}
+],
+"CYQ-1": [
+{
+"town": "布袋鎮",
+"villages": 23,
+"whole": true
+},
+{
+"town": "義竹鄉",
+"villages": 22,
+"whole": true
+},
+{
+"town": "鹿草鄉",
+"villages": 15,
+"whole": true
+},
+{
+"town": "水上鄉",
+"villages": 26,
+"whole": true
+},
+{
+"town": "朴子市",
+"villages": 27,
+"whole": true
+},
+{
+"town": "東石鄉",
+"villages": 23,
+"whole": true
+},
+{
+"town": "太保市",
+"villages": 18,
+"whole": true
+},
+{
+"town": "六腳鄉",
+"villages": 25,
+"whole": true
+}
+],
+"TNN-6": [
+{
+"town": "歸仁區",
+"villages": 21,
+"whole": true
+},
+{
+"town": "仁德區",
+"villages": 16,
+"whole": true
+},
+{
+"town": "關廟區",
+"villages": 15,
+"whole": true
+},
+{
+"town": "龍崎區",
+"villages": 8,
+"whole": true
+},
+{
+"town": "東區",
+"villages": 29,
+"whole": false
+}
+],
+"TNN-3": [
+{
+"town": "安南區",
+"villages": 51,
+"whole": true
+},
+{
+"town": "北區",
+"villages": 33,
+"whole": true
+}
+],
+"TNN-2": [
+{
+"town": "七股區",
+"villages": 18,
+"whole": true
+},
+{
+"town": "左鎮區",
+"villages": 10,
+"whole": true
+},
+{
+"town": "安定區",
+"villages": 13,
+"whole": true
+},
+{
+"town": "玉井區",
+"villages": 10,
+"whole": true
+},
+{
+"town": "麻豆區",
+"villages": 20,
+"whole": true
+},
+{
+"town": "佳里區",
+"villages": 16,
+"whole": true
+},
+{
+"town": "官田區",
+"villages": 10,
+"whole": true
+},
+{
+"town": "大內區",
+"villages": 10,
+"whole": true
+},
+{
+"town": "西港區",
+"villages": 12,
+"whole": true
+},
+{
+"town": "善化區",
+"villages": 20,
+"whole": true
+},
+{
+"town": "山上區",
+"villages": 7,
+"whole": true
+},
+{
+"town": "楠西區",
+"villages": 7,
+"whole": true
+},
+{
+"town": "南化區",
+"villages": 9,
+"whole": true
+}
+],
+"TNN-1": [
+{
+"town": "下營區",
+"villages": 12,
+"whole": true
+},
+{
+"town": "新營區",
+"villages": 23,
+"whole": true
+},
+{
+"town": "柳營區",
+"villages": 13,
+"whole": true
+},
+{
+"town": "六甲區",
+"villages": 11,
+"whole": true
+},
+{
+"town": "鹽水區",
+"villages": 13,
+"whole": true
+},
+{
+"town": "白河區",
+"villages": 21,
+"whole": true
+},
+{
+"town": "後壁區",
+"villages": 14,
+"whole": true
+},
+{
+"town": "東山區",
+"villages": 16,
+"whole": true
+},
+{
+"town": "將軍區",
+"villages": 12,
+"whole": true
+},
+{
+"town": "北門區",
+"villages": 10,
+"whole": true
+},
+{
+"town": "學甲區",
+"villages": 13,
+"whole": true
+}
+],
+"KEE-1": [
+{
+"town": "七堵區",
+"villages": 20,
+"whole": true
+},
+{
+"town": "暖暖區",
+"villages": 13,
+"whole": true
+},
+{
+"town": "仁愛區",
+"villages": 27,
+"whole": true
+},
+{
+"town": "安樂區",
+"villages": 24,
+"whole": true
+},
+{
+"town": "信義區",
+"villages": 20,
+"whole": true
+},
+{
+"town": "中山區",
+"villages": 22,
+"whole": true
+},
+{
+"town": "中正區",
+"villages": 26,
+"whole": true
+}
+],
+"TNN-4": [
+{
+"town": "新化區",
+"villages": 16,
+"whole": true
+},
+{
+"town": "新市區",
+"villages": 11,
+"whole": true
+},
+{
+"town": "永康區",
+"villages": 43,
+"whole": true
+}
+],
+"TNN-5": [
+{
+"town": "中西區",
+"villages": 20,
+"whole": true
+},
+{
+"town": "南區",
+"villages": 37,
+"whole": true
+},
+{
+"town": "東區",
+"villages": 16,
+"whole": false
+},
+{
+"town": "安平區",
+"villages": 13,
+"whole": true
+}
+],
+"TYN-1": [
+{
+"town": "龜山區",
+"villages": 32,
+"whole": true
+},
+{
+"town": "桃園區",
+"villages": 13,
+"whole": false
+},
+{
+"town": "蘆竹區",
+"villages": 39,
+"whole": true
+}
+],
+"YUN-2": [
+{
+"town": "斗南鎮",
+"villages": 24,
+"whole": true
+},
+{
+"town": "斗六市",
+"villages": 40,
+"whole": true
+},
+{
+"town": "西螺鎮",
+"villages": 27,
+"whole": true
+},
+{
+"town": "古坑鄉",
+"villages": 20,
+"whole": true
+},
+{
+"town": "大埤鄉",
+"villages": 15,
+"whole": true
+},
+{
+"town": "莿桐鄉",
+"villages": 14,
+"whole": true
+},
+{
+"town": "林內鄉",
+"villages": 10,
+"whole": true
+},
+{
+"town": "二崙鄉",
+"villages": 18,
+"whole": true
+},
+{
+"town": "崙背鄉",
+"villages": 14,
+"whole": true
+}
+],
+"PEN-1": [
+{
+"town": "白沙鄉",
+"villages": 15,
+"whole": true
+},
+{
+"town": "馬公市",
+"villages": 33,
+"whole": true
+},
+{
+"town": "湖西鄉",
+"villages": 22,
+"whole": true
+},
+{
+"town": "西嶼鄉",
+"villages": 11,
+"whole": true
+},
+{
+"town": "望安鄉",
+"villages": 9,
+"whole": true
+},
+{
+"town": "七美鄉",
+"villages": 6,
+"whole": true
+}
+],
+"TYN-4": [
+{
+"town": "桃園區",
+"villages": 66,
+"whole": false
+}
+],
+"TYN-3": [
+{
+"town": "中壢區",
+"villages": 73,
+"whole": false
+}
+],
+"KHH-6": [
+{
+"town": "鹽埕區",
+"villages": 21,
+"whole": true
+},
+{
+"town": "鼓山區",
+"villages": 37,
+"whole": true
+},
+{
+"town": "新興區",
+"villages": 31,
+"whole": true
+},
+{
+"town": "前金區",
+"villages": 20,
+"whole": true
+},
+{
+"town": "苓雅區",
+"villages": 61,
+"whole": false
+}
+],
+"KHH-3": [
+{
+"town": "左營區",
+"villages": 37,
+"whole": true
+},
+{
+"town": "楠梓區",
+"villages": 37,
+"whole": true
+}
+],
+"MIA-2": [
+{
+"town": "大湖鄉",
+"villages": 12,
+"whole": true
+},
+{
+"town": "公館鄉",
+"villages": 19,
+"whole": true
+},
+{
+"town": "頭份市",
+"villages": 33,
+"whole": true
+},
+{
+"town": "卓蘭鎮",
+"villages": 11,
+"whole": true
+},
+{
+"town": "南庄鄉",
+"villages": 9,
+"whole": true
+},
+{
+"town": "頭屋鄉",
+"villages": 8,
+"whole": true
+},
+{
+"town": "三灣鄉",
+"villages": 8,
+"whole": true
+},
+{
+"town": "獅潭鄉",
+"villages": 7,
+"whole": true
+},
+{
+"town": "泰安鄉",
+"villages": 8,
+"whole": true
+},
+{
+"town": "苗栗市",
+"villages": 28,
+"whole": true
+}
+],
+"TYN-2": [
+{
+"town": "大園區",
+"villages": 18,
+"whole": true
+},
+{
+"town": "觀音區",
+"villages": 24,
+"whole": true
+},
+{
+"town": "楊梅區",
+"villages": 41,
+"whole": true
+},
+{
+"town": "新屋區",
+"villages": 23,
+"whole": true
+}
+],
+"TYN-5": [
+{
+"town": "平鎮區",
+"villages": 46,
+"whole": true
+},
+{
+"town": "龍潭區",
+"villages": 31,
+"whole": true
+}
+],
+"MIA-1": [
+{
+"town": "通霄鎮",
+"villages": 24,
+"whole": true
+},
+{
+"town": "竹南鎮",
+"villages": 25,
+"whole": true
+},
+{
+"town": "後龍鎮",
+"villages": 23,
+"whole": true
+},
+{
+"town": "銅鑼鄉",
+"villages": 10,
+"whole": true
+},
+{
+"town": "三義鄉",
+"villages": 7,
+"whole": true
+},
+{
+"town": "西湖鄉",
+"villages": 9,
+"whole": true
+},
+{
+"town": "造橋鄉",
+"villages": 9,
+"whole": true
+},
+{
+"town": "苑裡鎮",
+"villages": 25,
+"whole": true
+}
+],
+"TXG-5": [
+{
+"town": "北區",
+"villages": 36,
+"whole": true
+},
+{
+"town": "北屯區",
+"villages": 42,
+"whole": true
+}
+],
+"TXG-4": [
+{
+"town": "西屯區",
+"villages": 39,
+"whole": true
+},
+{
+"town": "南屯區",
+"villages": 25,
+"whole": true
+}
+],
+"TXG-3": [
+{
+"town": "后里區",
+"villages": 18,
+"whole": true
+},
+{
+"town": "神岡區",
+"villages": 16,
+"whole": true
+},
+{
+"town": "潭子區",
+"villages": 16,
+"whole": true
+},
+{
+"town": "大雅區",
+"villages": 15,
+"whole": true
+}
+],
+"TXG-6": [
+{
+"town": "中區",
+"villages": 8,
+"whole": true
+},
+{
+"town": "東區",
+"villages": 17,
+"whole": true
+},
+{
+"town": "南區",
+"villages": 22,
+"whole": true
+},
+{
+"town": "西區",
+"villages": 25,
+"whole": true
+}
+],
+"TXG-8": [
+{
+"town": "新社區",
+"villages": 13,
+"whole": true
+},
+{
+"town": "石岡區",
+"villages": 10,
+"whole": true
+},
+{
+"town": "和平區",
+"villages": 8,
+"whole": true
+},
+{
+"town": "豐原區",
+"villages": 36,
+"whole": true
+},
+{
+"town": "東勢區",
+"villages": 25,
+"whole": true
+}
+],
+"TXG-2": [
+{
+"town": "烏日區",
+"villages": 16,
+"whole": true
+},
+{
+"town": "大肚區",
+"villages": 17,
+"whole": true
+},
+{
+"town": "龍井區",
+"villages": 16,
+"whole": true
+},
+{
+"town": "霧峰區",
+"villages": 20,
+"whole": true
+},
+{
+"town": "沙鹿區",
+"villages": 21,
+"whole": true
+}
+],
+"TXG-7": [
+{
+"town": "太平區",
+"villages": 39,
+"whole": true
+},
+{
+"town": "大里區",
+"villages": 27,
+"whole": true
+}
+],
+"YIL-1": [
+{
+"town": "宜蘭市",
+"villages": 38,
+"whole": true
+},
+{
+"town": "羅東鎮",
+"villages": 23,
+"whole": true
+},
+{
+"town": "蘇澳鎮",
+"villages": 26,
+"whole": true
+},
+{
+"town": "頭城鎮",
+"villages": 24,
+"whole": true
+},
+{
+"town": "礁溪鄉",
+"villages": 18,
+"whole": true
+},
+{
+"town": "壯圍鄉",
+"villages": 14,
+"whole": true
+},
+{
+"town": "員山鄉",
+"villages": 16,
+"whole": true
+},
+{
+"town": "冬山鄉",
+"villages": 24,
+"whole": true
+},
+{
+"town": "五結鄉",
+"villages": 15,
+"whole": true
+},
+{
+"town": "三星鄉",
+"villages": 18,
+"whole": true
+},
+{
+"town": "大同鄉",
+"villages": 10,
+"whole": true
+},
+{
+"town": "南澳鄉",
+"villages": 7,
+"whole": true
+}
+],
+"CHA-4": [
+{
+"town": "田中鎮",
+"villages": 22,
+"whole": true
+},
+{
+"town": "社頭鄉",
+"villages": 24,
+"whole": true
+},
+{
+"town": "二水鄉",
+"villages": 17,
+"whole": true
+},
+{
+"town": "大村鄉",
+"villages": 16,
+"whole": true
+},
+{
+"town": "永靖鄉",
+"villages": 24,
+"whole": true
+},
+{
+"town": "田尾鄉",
+"villages": 20,
+"whole": true
+},
+{
+"town": "員林市",
+"villages": 41,
+"whole": true
+}
+],
+"CHA-1": [
+{
+"town": "福興鄉",
+"villages": 22,
+"whole": true
+},
+{
+"town": "鹿港鎮",
+"villages": 27,
+"whole": true
+},
+{
+"town": "秀水鄉",
+"villages": 14,
+"whole": true
+},
+{
+"town": "線西鄉",
+"villages": 8,
+"whole": true
+},
+{
+"town": "伸港鄉",
+"villages": 14,
+"whole": true
+},
+{
+"town": "和美鎮",
+"villages": 31,
+"whole": true
+}
+],
+"KIN-1": [
+{
+"town": "金湖鎮",
+"villages": 8,
+"whole": true
+},
+{
+"town": "金沙鎮",
+"villages": 8,
+"whole": true
+},
+{
+"town": "金寧鄉",
+"villages": 6,
+"whole": true
+},
+{
+"town": "烈嶼鄉",
+"villages": 5,
+"whole": true
+},
+{
+"town": "金城鎮",
+"villages": 8,
+"whole": true
+}
+],
+"CHA-3": [
+{
+"town": "北斗鎮",
+"villages": 15,
+"whole": true
+},
+{
+"town": "二林鎮",
+"villages": 27,
+"whole": true
+},
+{
+"town": "埔鹽鄉",
+"villages": 22,
+"whole": true
+},
+{
+"town": "埔心鄉",
+"villages": 20,
+"whole": true
+},
+{
+"town": "溪湖鎮",
+"villages": 25,
+"whole": true
+},
+{
+"town": "埤頭鄉",
+"villages": 17,
+"whole": true
+},
+{
+"town": "芳苑鄉",
+"villages": 26,
+"whole": true
+},
+{
+"town": "大城鄉",
+"villages": 15,
+"whole": true
+},
+{
+"town": "竹塘鄉",
+"villages": 14,
+"whole": true
+},
+{
+"town": "溪州鄉",
+"villages": 19,
+"whole": true
+}
+],
+"CHA-2": [
+{
+"town": "彰化市",
+"villages": 73,
+"whole": true
+},
+{
+"town": "花壇鄉",
+"villages": 18,
+"whole": true
+},
+{
+"town": "芬園鄉",
+"villages": 15,
+"whole": true
+}
+],
+"KHH-1": [
+{
+"town": "大樹區",
+"villages": 18,
+"whole": true
+},
+{
+"town": "大社區",
+"villages": 9,
+"whole": true
+},
+{
+"town": "燕巢區",
+"villages": 11,
+"whole": true
+},
+{
+"town": "田寮區",
+"villages": 10,
+"whole": true
+},
+{
+"town": "阿蓮區",
+"villages": 12,
+"whole": true
+},
+{
+"town": "旗山區",
+"villages": 21,
+"whole": true
+},
+{
+"town": "美濃區",
+"villages": 19,
+"whole": true
+},
+{
+"town": "甲仙區",
+"villages": 7,
+"whole": true
+},
+{
+"town": "內門區",
+"villages": 18,
+"whole": true
+},
+{
+"town": "桃源區",
+"villages": 8,
+"whole": true
+},
+{
+"town": "杉林區",
+"villages": 8,
+"whole": true
+},
+{
+"town": "六龜區",
+"villages": 12,
+"whole": true
+},
+{
+"town": "茂林區",
+"villages": 3,
+"whole": true
+},
+{
+"town": "那瑪夏區",
+"villages": 3,
+"whole": true
+}
+],
+"KHH-2": [
+{
+"town": "岡山區",
+"villages": 33,
+"whole": true
+},
+{
+"town": "橋頭區",
+"villages": 17,
+"whole": true
+},
+{
+"town": "路竹區",
+"villages": 20,
+"whole": true
+},
+{
+"town": "湖內區",
+"villages": 14,
+"whole": true
+},
+{
+"town": "茄萣區",
+"villages": 15,
+"whole": true
+},
+{
+"town": "彌陀區",
+"villages": 12,
+"whole": true
+},
+{
+"town": "梓官區",
+"villages": 15,
+"whole": true
+},
+{
+"town": "永安區",
+"villages": 6,
+"whole": true
+}
+],
+"KHH-7": [
+{
+"town": "鳳山區",
+"villages": 76,
+"whole": true
+}
+],
+"KHH-5": [
+{
+"town": "苓雅區",
+"villages": 8,
+"whole": false
+},
+{
+"town": "三民區",
+"villages": 86,
+"whole": true
+}
+],
+"NAN-1": [
+{
+"town": "仁愛鄉",
+"villages": 16,
+"whole": true
+},
+{
+"town": "國姓鄉",
+"villages": 13,
+"whole": true
+},
+{
+"town": "埔里鎮",
+"villages": 33,
+"whole": true
+},
+{
+"town": "魚池鄉",
+"villages": 13,
+"whole": true
+},
+{
+"town": "草屯鎮",
+"villages": 27,
+"whole": true
+},
+{
+"town": "中寮鄉",
+"villages": 18,
+"whole": true
+}
+],
+"NTPC-11": [
+{
+"town": "烏來區",
+"villages": 5,
+"whole": true
+},
+{
+"town": "新店區",
+"villages": 68,
+"whole": true
+},
+{
+"town": "坪林區",
+"villages": 7,
+"whole": true
+},
+{
+"town": "石碇區",
+"villages": 12,
+"whole": true
+},
+{
+"town": "深坑區",
+"villages": 8,
+"whole": true
+}
+],
+"NTPC-10": [
+{
+"town": "三峽區",
+"villages": 28,
+"whole": true
+},
+{
+"town": "土城區",
+"villages": 47,
+"whole": true
+}
+],
+"NTPC-5": [
+{
+"town": "鶯歌區",
+"villages": 20,
+"whole": true
+},
+{
+"town": "樹林區",
+"villages": 41,
+"whole": true
+},
+{
+"town": "新莊區",
+"villages": 9,
+"whole": false
+}
+],
+"NTPC-8": [
+{
+"town": "中和區",
+"villages": 76,
+"whole": false
+}
+],
+"NTPC-7": [
+{
+"town": "板橋區",
+"villages": 60,
+"whole": false
+}
+],
+"NTPC-9": [
+{
+"town": "中和區",
+"villages": 17,
+"whole": false
+},
+{
+"town": "永和區",
+"villages": 57,
+"whole": true
+}
+],
+"NTPC-12": [
+{
+"town": "雙溪區",
+"villages": 12,
+"whole": true
+},
+{
+"town": "貢寮區",
+"villages": 11,
+"whole": true
+},
+{
+"town": "平溪區",
+"villages": 12,
+"whole": true
+},
+{
+"town": "汐止區",
+"villages": 50,
+"whole": true
+},
+{
+"town": "瑞芳區",
+"villages": 34,
+"whole": true
+},
+{
+"town": "萬里區",
+"villages": 10,
+"whole": true
+},
+{
+"town": "金山區",
+"villages": 15,
+"whole": true
+}
+],
+"NTPC-6": [
+{
+"town": "板橋區",
+"villages": 64,
+"whole": false
+}
+],
+"NTPC-4": [
+{
+"town": "新莊區",
+"villages": 74,
+"whole": false
+}
+],
+"NTPC-1": [
+{
+"town": "泰山區",
+"villages": 17,
+"whole": true
+},
+{
+"town": "林口區",
+"villages": 17,
+"whole": true
+},
+{
+"town": "八里區",
+"villages": 10,
+"whole": true
+},
+{
+"town": "淡水區",
+"villages": 41,
+"whole": true
+},
+{
+"town": "三芝區",
+"villages": 13,
+"whole": true
+},
+{
+"town": "石門區",
+"villages": 9,
+"whole": true
+}
+],
+"NTPC-3": [
+{
+"town": "三重區",
+"villages": 92,
+"whole": false
+}
+],
+"NTPC-2": [
+{
+"town": "五股區",
+"villages": 20,
+"whole": true
+},
+{
+"town": "三重區",
+"villages": 15,
+"whole": false
+},
+{
+"town": "蘆洲區",
+"villages": 38,
+"whole": true
+}
+],
+"TPE-8": [
+{
+"town": "文山區",
+"villages": 43,
+"whole": true
+},
+{
+"town": "中正區",
+"villages": 10,
+"whole": false
+}
+],
+"TPE-7": [
+{
+"town": "信義區",
+"villages": 41,
+"whole": true
+},
+{
+"town": "松山區",
+"villages": 13,
+"whole": false
+}
+],
+"TPE-6": [
+{
+"town": "大安區",
+"villages": 53,
+"whole": true
+}
+],
+"TPE-5": [
+{
+"town": "萬華區",
+"villages": 36,
+"whole": true
+},
+{
+"town": "中正區",
+"villages": 21,
+"whole": false
+}
+],
+"TPE-4": [
+{
+"town": "南港區",
+"villages": 20,
+"whole": true
+},
+{
+"town": "內湖區",
+"villages": 39,
+"whole": true
+}
+],
+"TPE-3": [
+{
+"town": "中山區",
+"villages": 42,
+"whole": true
+},
+{
+"town": "松山區",
+"villages": 20,
+"whole": false
+}
+],
+"TPE-2": [
+{
+"town": "大同區",
+"villages": 25,
+"whole": true
+},
+{
+"town": "士林區",
+"villages": 38,
+"whole": false
+}
+],
+"TPE-1": [
+{
+"town": "士林區",
+"villages": 13,
+"whole": false
+},
+{
+"town": "北投區",
+"villages": 42,
+"whole": true
+}
+]
+}
+}

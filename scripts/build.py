@@ -12,7 +12,7 @@ D = ROOT / "data"
 _spec = importlib.util.spec_from_file_location("registry", pathlib.Path(__file__).with_name("registry.py"))
 _reg = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_reg); _reg.update(ROOT / "data")
 bundle = {}
-for name in ("counties", "polls", "scenarios", "forecast", "ai_views", "sources", "schedule", "pollster_track", "demographics", "candidates", "forecast_registry", "academic", "districts"):
+for name in ("counties", "polls", "scenarios", "forecast", "ai_views", "sources", "schedule", "pollster_track", "demographics", "candidates", "forecast_registry", "academic", "districts", "changelog", "legis_composition", "legislative"):
     p = D / f"{name}.json"
     bundle[name] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 bundle["built"] = datetime.datetime.now().isoformat(timespec="minutes")

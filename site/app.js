@@ -165,7 +165,7 @@ function renderMap() {
   const tip = $("#maptip");
   document.querySelectorAll(".twmap .cty").forEach(el => {
     const c = byId[el.dataset.id], v = L.val(c);
-    el.onclick = () => { selCounty = c.id; renderMap(); renderDetail(); renderDistrict(); };
+    el.onclick = () => { selCounty = c.id; legSel = null; renderMap(); renderDetail(); renderDistrict(); renderDistrictTable(); };
     el.onkeydown = e => { if (e.key === "Enter") el.onclick(); };
     el.onmousemove = e => {
       const r = $("#tilemap").getBoundingClientRect();
@@ -546,15 +546,19 @@ const DLAYERS = {
   young: { name: "青年（20–39 歲）", val: d => d.young, lo: 20, hi: 40, unit: "%", legend: ["20%", "40%+"], help: "20–39 歲佔 20 歲以上人口的比例，約等於年輕選民的比重。" },
   ind: { name: "原住民", val: d => d.ind, lo: 0, hi: 90, sqrt: true, unit: "%", legend: ["0%", "90%"] },
   pop: { name: "人口", val: d => d.pop, sqrt: true, legend: ["人少", "人多"] },
+  mayor: { name: "2026 縣市長", val: d => d.mayor2026, cand: true },
+  town: { name: "2026 鄉鎮市長", val: d => d.township2026, cand: true },
   pres: { name: "2024 總統領先", val: d => d.pres2024, party: true },
 };
 const dColor = (L, v, mx) => {
+  if (L.cand) { const [a, b] = v; const pc = PC[a[1]] || PC.IND; return mix(DARK ? "#1a1a19" : "#ffffff", pc, Math.min(1, .35 + (a[2] - (b ? b[2] : 0)) / 35)); }
   if (L.party) { const k = Object.entries(v).sort((a, b) => b[1] - a[1]); return mix(DARK ? "#1a1a19" : "#ffffff", PC[k[0][0]], Math.min(1, .35 + (k[0][1] - k[1][1]) / 35)); }
   const lo = L.lo ?? 0, hi = L.hi ?? mx;
   let t = Math.max(0, Math.min(1, (v - lo) / (hi - lo)));
   return seq(L.sqrt ? Math.sqrt(t) : t);
 };
 const dLab = (L, v) => {
+  if (L.cand) return `${v[0][0]} ${fmt(v[0][2], 0)}%`;
   if (L.party) { const k = Object.entries(v).sort((a, b) => b[1] - a[1])[0]; return `${PN[k[0]].slice(0, 1)} ${fmt(k[1], 0)}%`; }
   if (!L.unit) return v >= 1e4 ? `${fmt(v / 1e4, 1)} 萬` : v.toLocaleString();
   return `${fmt(v, 1)}%`;
@@ -579,7 +583,12 @@ function renderDistrict() {
     const [, , vw, vh] = G.viewBox;
     const tot = cells.reduce((a, x) => a + (x.d?.pop || 0), 0);
     let side;
-    if (L.party) {
+    if (L.cand) {
+      const w = {}, pty = {};
+      cells.forEach(x => { if (!x.v) return; const a = x.v[0]; w[a[0]] = (w[a[0]] || 0) + 1; pty[a[0]] = a[1]; });
+      const none = cells.filter(x => !x.v).length;
+      side = `<p>各區得票領先：</p><p>${Object.entries(w).sort((a, b) => b[1] - a[1]).map(([n, k]) => `<span class="pill" style="background:${PC[pty[n]] || PC.IND}">${PN[pty[n]]?.slice(0, 1) || "無"}</span>${esc(n)} ${k} 區`).join("<br>")}</p>${none ? `<p class="hint">${none} 區沒有這項選舉（直轄市一般區的區長為官派），以灰色表示。</p>` : ""}<p class="hint">顏色越深代表領先幅度越大；各區完整得票見下方表格。</p>`;
+    } else if (L.party) {
       const w = {};
       cells.forEach(x => { if (!x.v) return; const k = Object.entries(x.v).sort((a, b) => b[1] - a[1])[0][0]; w[k] = (w[k] || 0) + 1; });
       side = `<p>${names.length} 個鄉鎮市區中，2024 總統得票領先：</p><p>${Object.entries(w).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<span class="pill" style="background:${PC[k]}">${PN[k]}</span> ${n} 區`).join("　")}</p><p class="hint">顏色越深代表領先幅度越大。</p>`;
@@ -605,7 +614,8 @@ function renderDistrict() {
     const tipHtml = i => {
       const x = cells[+i], d = x.d; if (!d) return `<b>${esc(x.n)}</b><br>無資料`;
       const p = d.pres2024 ? Object.entries(d.pres2024).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${PN[k].slice(0, 1)} ${fmt(v, 1)}%`).join("、") : "—";
-      return `<b>${esc(x.n)}</b><br>人口 ${d.pop.toLocaleString()}<br>65 歲以上 ${fmt(d.age65, 1)}%　青年 ${fmt(d.young, 1)}%<br>原住民 ${fmt(d.ind, 1)}%<br>2024 總統：${p}`;
+      const cs = a => a ? a.slice(0, 2).map(([n, pt, v]) => `${esc(n)}（${PN[pt]?.slice(0, 1) || "無"}）${fmt(v, 1)}%`).join("、") : "—";
+      return `<b>${esc(x.n)}</b>${d.legis?.length ? `　立委第 ${d.legis.join("、")} 選區` : ""}<br>人口 ${d.pop.toLocaleString()}・65+ ${fmt(d.age65, 1)}%・青年 ${fmt(d.young, 1)}%・原住民 ${fmt(d.ind, 1)}%<br>2026 縣市長：${cs(d.mayor2026)}${d.township2026 ? `<br>2026 鄉鎮市長：${cs(d.township2026)}` : ""}<br>2024 總統：${p}`;
     };
     const box = host.querySelector(".d-grid"); box.style.position = "relative";
     const t = document.createElement("div"); t.className = "ctip"; t.hidden = true; box.appendChild(t);
@@ -618,6 +628,108 @@ function renderDistrict() {
   });
 }
 
+// ---------- 版面：章節導覽、最後更新、更新紀錄 ----------
+(() => {
+  const secs = [...document.querySelectorAll("section.chapter")];
+  const items = secs.map((s, i) => ({ id: s.id, name: s.dataset.ch, no: String(i).padStart(2, "0") }));
+  $("#chapnav-side").innerHTML = items.map(x => `<a href="#${x.id}" data-id="${x.id}"><span>${x.no}</span>${esc(x.name)}</a>`).join("");
+  $("#chapnav-top").innerHTML = items.map(x => `<a href="#${x.id}" data-id="${x.id}">${esc(x.name)}</a>`).join("");
+  const links = [...document.querySelectorAll("#chapnav-side a, #chapnav-top a")];
+  const setOn = id => links.forEach(a => a.classList.toggle("on", a.dataset.id === id));
+  const io = new IntersectionObserver(es => {
+    const vis = es.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+    if (vis) { setOn(vis.target.id); const a = document.querySelector(`#chapnav-top a[data-id="${vis.target.id}"]`); a && a.scrollIntoView({ block: "nearest", inline: "center" }); }
+  }, { rootMargin: "-80px 0px -60% 0px" });
+  secs.forEach(s => io.observe(s));
+  setOn(items[0].id);
+  // 最後更新（台灣時間）
+  const b = new Date(D.built + "+08:00"), now = new Date();
+  const h = Math.max(0, (now - b) / 36e5);
+  const rel = h < 1 ? "1 小時內" : h < 24 ? `${Math.floor(h)} 小時前` : `${Math.floor(h / 24)} 天前`;
+  const fresh = h < 36;
+  const stamp = D.built.replace("T", " ").slice(0, 16);
+  $("#updated-top").innerHTML = `${fresh ? '<i class="fresh"></i>' : ""}<span class="lbl">最後更新 </span><b><span class="yr">${stamp.slice(0, 5)}</span>${stamp.slice(5)}</b>`;
+  $("#updated-side").innerHTML = `${fresh ? '<i class="fresh" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#2e8b2e;margin-right:5px"></i>' : ""}最後更新（台灣時間）<b>${stamp}</b>${rel}・資料截至 ${esc(F.as_of)}<br>每日 07:30 自動檢查更新`;
+  const CL = D.changelog?.entries || [];
+  $("#changelog").innerHTML = CL.slice(0, 2).map(e => `<p class="chlog-date">${esc(e.date)}</p><ul class="chlog">${e.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>`).join("") || '<p class="hint">尚無紀錄</p>';
+})();
+
+// ---------- 立委選區地圖 ----------
+let legSel = null, legLayer = "prob";
+function loadScript(src, cb) {
+  const v = (document.querySelector('script[src*="data.js"]')?.src.match(/v=(\d+)/) || [])[1] || "";
+  const s = document.createElement("script"); s.src = `${src}?v=${v}`; s.onload = cb; document.head.appendChild(s);
+}
+function renderLegisMap() {
+  const host = $("#legis-map"); if (!host) return;
+  if (!window.TW_LEGIS) return loadScript("geo/legis.js", renderLegisMap);
+  const G = window.TW_LEGIS, LD = F.legislative.districts, RAW = Object.fromEntries((D.legislative?.districts || []).map(x => [`${x.county}-${x.no}`, x]));
+  const byKey = Object.fromEntries(LD.map(d => [d.key, d]));
+  const COMP = D.legis_composition?.districts || {};
+  const cty = legSel || selCounty || "TPE";
+  const keys = Object.keys(G.paths);
+  const color = k => { const d = byKey[k]; if (!d) return "#ccc"; return legLayer === "prob" ? diverge(d.dpp_win_prob / 100) : mix(DARK ? "#1a1a19" : "#ffffff", PC[d.party2024] || PC.IND, .8); };
+  const nm = k => { const [c, n] = k.split("-"); const cn = byId[c].name; return keys.filter(x => x.startsWith(c + "-")).length > 1 ? `${cn}第 ${n} 選區` : `${cn}選區`; };
+  const own = keys.filter(k => k.startsWith(cty + "-"));
+  const bb = own.reduce((a, k) => { const b = G.bbox[k]; return [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]; }, [1e9, 1e9, -1e9, -1e9]);
+  const pad = Math.max(bb[2] - bb[0], bb[3] - bb[1]) * .06 + .5;
+  const vb = [bb[0] - pad, bb[1] - pad, bb[2] - bb[0] + 2 * pad, bb[3] - bb[1] + 2 * pad];
+  const fs = Math.max(vb[2], vb[3]) / 22;
+  const lum = h => { const [r, g, b] = hex(h); return (0.299 * r + 0.587 * g + 0.114 * b) / 255; };
+  const list = own.map(k => byKey[k]).filter(Boolean).sort((a, b) => a.no - b.no);
+  host.innerHTML = `<h3>立委選區地圖：73 個區域選區</h3>
+    <div class="d-tabs"><button data-l="prob" class="${legLayer === "prob" ? "on" : ""}">2028 綠營勝率</button><button data-l="win" class="${legLayer === "win" ? "on" : ""}">2024 當選政黨</button></div>
+    <div class="lg-grid">
+      <div><svg viewBox="${G.viewBox.join(" ")}" class="twmap lgmap" role="img" aria-label="全國立委選區">
+        ${keys.map(k => `<path class="cty lg ${k.startsWith(cty + "-") ? "sel-c" : ""}" data-k="${k}" d="${G.paths[k]}" fill="${color(k)}"/>`).join("")}
+        <rect x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" class="zoombox"/>
+      </svg><p class="hint">點選任一選區，即可放大該縣市的選區。</p></div>
+      <div><h4 class="lg-title">${esc(byId[cty].name)}：${own.length} 個選區</h4>
+        <svg viewBox="${vb.join(" ")}" class="twmap lgzoom" role="img" aria-label="${esc(byId[cty].name)}立委選區">
+          ${own.map(k => `<path class="cty lg" data-k="${k}" d="${G.paths[k]}" fill="${color(k)}" style="stroke-width:${fs / 9}"/>`).join("")}
+          ${own.length > 1 ? own.map(k => `<text x="${G.label[k][0]}" y="${G.label[k][1] + fs * .35}" class="lgl" style="font-size:${fs}px" fill="${lum(color(k)) < .55 ? "#fff" : "#111"}">${k.split("-")[1]}</text>`).join("") : ""}
+        </svg>
+        <div class="table-scroll"><table class="lg-table"><tr><th>選區</th><th>2024 當選</th><th>綠勝率</th><th>範圍</th></tr>
+        ${list.map(d => { const comp = (COMP[d.key] || []).map(t => t.town + (t.whole ? "" : "（部分）")).join("、");
+          return `<tr data-k="${d.key}"><td>${d.no}</td><td><span class="pill" style="background:${PC[d.party2024] || PC.IND}">${PN[d.party2024]?.slice(0, 1) || "無"}</span>${esc(d.winner2024)}</td><td>${fmt(d.dpp_win_prob, 0)}%</td><td class="muted small">${esc(comp)}</td></tr>`; }).join("")}</table></div>
+      </div>
+    </div>
+    <div class="legend" style="margin-top:8px">${legLayer === "prob" ? `<span>藍營勝</span><i style="background:linear-gradient(90deg,${diverge(0)},${diverge(.5)},${diverge(1)})"></i><span>綠營勝</span>` : Object.keys(PN).filter(k => k !== "IND").map(k => `<span><i class="dot" style="background:${PC[k]}"></i>${PN[k]}</span>`).join("")}</div>
+    <p class="hint">選區範圍：中選會「第 11 屆立法委員選舉選舉區範圍」，以 7,701 個村里合併繪製；2028 若重劃會更新。勝率來自與總統同一套模擬。</p>`;
+  host.querySelectorAll(".d-tabs button").forEach(b => b.onclick = () => { legLayer = b.dataset.l; renderLegisMap(); });
+  const tipHtml = k => { const d = byKey[k], r = RAW[k]; if (!d) return nm(k);
+    const comp = (COMP[k] || []).map(t => t.town + (t.whole ? "" : "（部分）")).join("、");
+    return `<b>${esc(nm(k))}</b><br>2024：${esc(d.winner2024)}（${PN[d.party2024] || "無黨籍"}）${r ? `<br>綠 ${fmt(r.DPP, 1)}%・藍 ${fmt(r.KMT, 1)}%${r.TPP ? `・白 ${fmt(r.TPP, 1)}%` : ""}` : ""}<br>2028 綠營勝率 ${fmt(d.dpp_win_prob, 0)}%<br><span class="muted">${esc(comp)}</span>`; };
+  const box = host.querySelector(".lg-grid"); box.style.position = "relative";
+  const t = document.createElement("div"); t.className = "ctip"; t.hidden = true; box.appendChild(t);
+  const show = (k, e) => { const r = box.getBoundingClientRect(); t.innerHTML = tipHtml(k); t.hidden = false; t.style.left = Math.max(0, Math.min(e.clientX - r.left + 12, r.width - 230)) + "px"; t.style.top = (e.clientY - r.top + 12) + "px"; };
+  host.querySelectorAll("[data-k]").forEach(el => {
+    el.addEventListener("mousemove", e => show(el.dataset.k, e));
+    el.addEventListener("mouseleave", () => { t.hidden = true; });
+    el.addEventListener("click", e => { const c = el.dataset.k.split("-")[0]; if (c !== cty) { legSel = c; renderLegisMap(); } else show(el.dataset.k, e); });
+  });
+}
+
+// ---------- 各鄉鎮市區：各級選舉得票（含人名） ----------
+function renderDistrictTable() {
+  const host = $("#district-table"); if (!host || !selCounty) return;
+  const c = byId[selCounty], data = DS[selCounty] || {};
+  const rows = Object.entries(data).sort((a, b) => b[1].pop - a[1].pop);
+  const hasTown = rows.some(([, d]) => d.township2026);
+  const multiLeg = new Set(rows.flatMap(([, d]) => d.legis || [])).size > 1;
+  const pp = p => PC[p] ? `<span class="pill" style="background:${PC[p]}">${PN[p].slice(0, 1)}</span>` : `<span class="pill" style="background:${PC.IND}">${esc(String(p).slice(0, 1))}</span>`;
+  const cand = (arr, n) => (arr || []).slice(0, n).map(([name, p, pct, el]) => `<div class="cn ${el ? "won" : ""}">${pp(p)}${esc(name)} <b>${fmt(pct, 1)}%</b></div>`).join("") || '<span class="muted">—</span>';
+  const pres = v => v ? ["DPP", "KMT", "TPP"].map(k => `<div class="cn">${pp(k)}${{ DPP: "賴清德", KMT: "侯友宜", TPP: "柯文哲" }[k]} <b>${fmt(v[k], 1)}%</b></div>`).join("") : "—";
+  // 縣市長各區領先統計
+  const lead = {}; rows.forEach(([, d]) => { const w = d.mayor2026?.[0]; if (w) lead[w[0]] = (lead[w[0]] || 0) + 1; });
+  host.innerHTML = `<h3>${esc(c.name)}：各區政治版圖（含候選人）</h3>
+    <p class="hint">2026 縣市長在各區領先：${Object.entries(lead).sort((a, b) => b[1] - a[1]).map(([n, k]) => `${esc(n)} ${k} 區`).join("、")}。${hasTown ? "鄉鎮市長欄為各鄉鎮市（含直轄市原住民區）自己選出的首長。" : ""}依人口排序，可左右捲動。</p>
+    <div class="table-scroll"><table class="dist-table"><thead><tr><th>鄉鎮市區</th><th>人口</th>${multiLeg ? "<th>立委選區</th>" : ""}<th>2026 縣市長</th>${hasTown ? "<th>2026 鄉鎮市長</th>" : ""}<th>2024 總統</th></tr></thead><tbody>
+    ${rows.map(([n, d]) => `<tr><td><b>${esc(n)}</b></td><td>${d.pop.toLocaleString()}</td>${multiLeg ? `<td>${(d.legis || []).map(x => `第 ${x}`).join("、")}</td>` : ""}<td>${cand(d.mayor2026, 2)}</td>${hasTown ? `<td>${d.township2026 ? cand(d.township2026, 2) : '<span class="muted">（區長官派）</span>'}</td>` : ""}<td>${pres(d.pres2024)}</td></tr>`).join("")}
+    </tbody></table></div>
+    <p class="hint">資料：中選會 2026 地方選舉開票（各區得票）、中選會 2024 總統開票、內政部戶政司人口。◎ 粗體為該選舉當選人。</p>`;
+}
+
 renderMatchups(); renderTabs(); renderMap(); whatif();
-selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble(); renderLevels(); renderCandidates(); renderLegis(); renderAcademic(); renderDistrict();
+selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble(); renderLevels(); renderCandidates(); renderLegis(); renderAcademic(); renderDistrict(); renderDistrictTable(); renderLegisMap();
 })();
