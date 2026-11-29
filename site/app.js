@@ -96,14 +96,14 @@ const pvis = Object.values(F.county_pvi);
 const DG = D.demographics;
 const popMax = Math.max(...C.map(c => c.population_10k));
 const LAYERS = {
-  p2028: { name: () => `2028 勝率（${mu().opp}）`, val: c => mu().county_dpp_prob[c.id], color: v => diverge(v / 100), lab: v => `綠 ${fmt(v, 0)}%`, legend: ["藍營勝", "綠營勝"], grad: [0, 1] },
-  m2026: { name: () => "2026 縣市長", val: c => c.mayor2026.share, color: (v, c) => mix("#ffffff", PC[c.mayor2026.party], .55 + (v - 37) / 60), lab: (v, c) => `${c.mayor2026.winner}` },
-  p2024: { name: () => "2024 總統", val: c => c.pres2024, color: v => { const k = Object.entries(v).sort((a, b) => b[1] - a[1]); return mix("#ffffff", PC[k[0][0]], Math.min(1, .45 + (k[0][1] - k[1][1]) / 30)); }, lab: v => { const k = Object.entries(v).sort((a, b) => b[1] - a[1])[0]; return `${PN[k[0]].slice(0, 1)} ${fmt(k[1], 0)}%`; } },
-  pvi: { name: () => "政治傾向 PVI", val: c => F.county_pvi[c.id], color: v => diverge(.5 + Math.max(-.5, Math.min(.5, v / 24))), lab: v => `${v > 0 ? "綠+" : "藍+"}${fmt(Math.abs(v), 0)}`, legend: ["偏藍", "偏綠"], grad: [0, 1] },
-  pop: { name: () => "人口", val: c => c.population_10k, color: v => seq(Math.sqrt(v / popMax)), lab: v => `${fmt(v, 0)} 萬`, legend: ["人少", "人多"], seq: true },
-  age65: { name: () => "高齡（65+）", val: c => DG?.county[c.id]?.age65, color: v => seq(Math.max(0, (v - 14) / 11)), lab: v => `${fmt(v, 1)}%`, legend: ["較年輕", "較高齡"], seq: true },
-  hakka: { name: () => "客家", val: c => DG?.county[c.id]?.hakka, color: v => seq(Math.sqrt(v / 75)), lab: v => `${fmt(v, 0)}%`, legend: ["少", "多"], seq: true },
-  indig: { name: () => "原住民", val: c => DG?.county[c.id]?.indigenous, color: v => seq(Math.sqrt(v / 40)), lab: v => `${fmt(v, 1)}%`, legend: ["少", "多"], seq: true },
+  p2028: { group: "預測與基本盤", name: () => `2028 勝率（${mu().opp}）`, val: c => mu().county_dpp_prob[c.id], color: v => diverge(v / 100), lab: v => `綠 ${fmt(v, 0)}%`, legend: ["藍營勝", "綠營勝"], grad: [0, 1] },
+  m2026: { group: "預測與基本盤", name: () => "2026 縣市長", val: c => c.mayor2026.share, color: (v, c) => mix("#ffffff", PC[c.mayor2026.party], .55 + (v - 37) / 60), lab: (v, c) => `${c.mayor2026.winner}` },
+  p2024: { group: "預測與基本盤", name: () => "2024 總統", val: c => c.pres2024, color: v => { const k = Object.entries(v).sort((a, b) => b[1] - a[1]); return mix("#ffffff", PC[k[0][0]], Math.min(1, .45 + (k[0][1] - k[1][1]) / 30)); }, lab: v => { const k = Object.entries(v).sort((a, b) => b[1] - a[1])[0]; return `${PN[k[0]].slice(0, 1)} ${fmt(k[1], 0)}%`; } },
+  pvi: { group: "預測與基本盤", name: () => "政治傾向 PVI", val: c => F.county_pvi[c.id], color: v => diverge(.5 + Math.max(-.5, Math.min(.5, v / 24))), lab: v => `${v > 0 ? "綠+" : "藍+"}${fmt(Math.abs(v), 0)}`, legend: ["偏藍", "偏綠"], grad: [0, 1] },
+  pop: { group: "選民結構", name: () => "人口", val: c => c.population_10k, color: v => seq(Math.sqrt(v / popMax)), lab: v => `${fmt(v, 0)} 萬`, legend: ["人少", "人多"], seq: true },
+  age65: { group: "選民結構", name: () => "高齡（65+）", val: c => DG?.county[c.id]?.age65, color: v => seq(Math.max(0, (v - 14) / 11)), lab: v => `${fmt(v, 1)}%`, legend: ["較年輕", "較高齡"], seq: true },
+  hakka: { group: "選民結構", name: () => "客家", val: c => DG?.county[c.id]?.hakka, color: v => seq(Math.sqrt(v / 75)), lab: v => `${fmt(v, 0)}%`, legend: ["少", "多"], seq: true },
+  indig: { group: "選民結構", name: () => "原住民", val: c => DG?.county[c.id]?.indigenous, color: v => seq(Math.sqrt(v / 40)), lab: v => `${fmt(v, 1)}%`, legend: ["少", "多"], seq: true },
   cvote: { name: () => "議員得票（綠 vs 藍）", group: "議員",
     val: c => { const v = c.council_vote2026?.share || {}; const d = v.DPP || 0, k = v.KMT || 0; return d + k >= 25 && d && k ? d / (d + k) * 100 : null; },
     color: v => diverge(Math.max(0, Math.min(1, (v - 20) / 60))), lab: v => v == null ? "藍綠<25%" : `綠${fmt(v, 0)}%`, legend: ["國民黨得票較多", "民進黨得票較多"], grad: [0, 1],
@@ -136,11 +136,12 @@ const LAYERS = {
     val: c => { const t = c.township2026; if (!t) return null; const e = ["KMT", "DPP", "IND"].map(k => [k, t[k] || 0]).sort((a, b) => b[1] - a[1])[0]; return { party: e[0], n: e[1], share: e[1] / t.total, t }; },
     color: v => mix(NEUTRAL, PC[v.party], Math.min(1, 0.35 + v.share * 1.1)), lab: v => v == null ? "無鄉鎮" : `${PN[v.party].slice(0, 1)}${v.n}/${v.t.total}`,
     tip: c => { const t = c.township2026; return t ? `鄉鎮市長共 ${t.total} 席：國民黨 ${t.KMT}、民進黨 ${t.DPP}、無黨籍 ${t.IND}` : "此縣市沒有鄉鎮市長選舉（直轄市與省轄市的區長為官派）"; } },
-  resid: { name: () => "超額表現", val: c => F.demography?.county[c.id]?.residual, color: v => diverge(.5 + Math.max(-.5, Math.min(.5, v / 12))), lab: v => `${v > 0 ? "綠+" : "藍+"}${fmt(Math.abs(v), 1)}`, legend: ["藍營超出結構", "綠營超出結構"], grad: [0, 1] },
+  resid: { group: "預測與基本盤", name: () => "超額表現", val: c => F.demography?.county[c.id]?.residual, color: v => diverge(.5 + Math.max(-.5, Math.min(.5, v / 12))), lab: v => `${v > 0 ? "綠+" : "藍+"}${fmt(Math.abs(v), 1)}`, legend: ["藍營超出結構", "綠營超出結構"], grad: [0, 1] },
 };
 window.showLayer = k => { layer = k; renderTabs(); renderMap(); document.querySelector("#map").scrollIntoView({ behavior: "smooth" }); };
 function renderTabs() {
-  $("#layer-tabs").innerHTML = Object.entries(LAYERS).map(([k, L], i, arr) => `${L.group && (i === 0 || arr[i - 1][1].group !== L.group) ? `<span class="tab-sep">${L.group}</span>` : ""}<button class="${k === layer ? "on" : ""}" data-k="${k}">${esc(L.name())}</button>`).join("");
+  const GROUPS = ["預測與基本盤", "選民結構", "議員", "村里長"];
+  $("#layer-tabs").innerHTML = GROUPS.map(g => `<div class="tab-row"><span class="tab-sep">${g}</span>${Object.entries(LAYERS).filter(([, L]) => L.group === g).map(([k, L]) => `<button class="${k === layer ? "on" : ""}" data-k="${k}">${esc(L.name())}</button>`).join("")}</div>`).join("");
   document.querySelectorAll("#layer-tabs button").forEach(b => b.onclick = () => { layer = b.dataset.k; renderTabs(); renderMap(); });
 }
 function renderMap() {

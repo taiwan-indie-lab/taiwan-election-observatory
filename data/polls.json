@@ -1,5 +1,5 @@
 {
-  "_note": "民調原始紀錄。每筆需標註來源、執行單位、調查期間、樣本數、題型。數字為公開報導所載，未經原始報告覆核者標 verified=false。",
+  "_note": "民調原始紀錄。每筆需標註來源、執行單位、調查期間、樣本數、題型。數字為公開報導所載，未經原始報告覆核者標 verified=false。 executed_by＝實際執行調查的機構（用於套用民調機構評分）。",
   "approval": [
     {
       "pollster": "台灣民心調查（戴立安）",
@@ -36,7 +36,9 @@
         "柯文哲": 7.5
       },
       "verified": false,
-      "url": "https://news.tvbs.com.tw/politics/3233044"
+      "url": "https://news.tvbs.com.tw/politics/3233044",
+      "executed_by": "風傳媒",
+      "commissioned_by": "負數票協會"
     }
   ],
   "kmt_primary": [

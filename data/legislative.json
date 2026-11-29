@@ -1,5 +1,5 @@
 {
- "_note": "2024 立委選舉結果與 2028 席次模擬輸入。區域資料取自維基百科 2024 立委區域暨原住民選舉區投票結果列表；基隆至雲林第1選區約14區為模型摘要所得，待以中選會資料逐筆覆核（unverified=true）。others 的 align：G 綠系、B 藍系（含藍營黨團無黨籍）、W 白系、N 中性。2028 選區可能因重劃調整，屆時需更新。",
+ "_note": "2024 立委選舉結果與 2028 席次模擬輸入。區域資料取自維基百科 2024 立委區域暨原住民選舉區投票結果列表；73 區已於 2026-11-29 以維基百科原始 wikitext 逐筆核對。others 的 align：G 綠系、B 藍系（含藍營黨團無黨籍）、W 白系、N 中性。2028 選區可能因重劃調整，屆時需更新。",
  "source": "https://zh.wikipedia.org/wiki/2024年中華民國立法委員選舉區域暨原住民選舉區投票結果列表；不分區：https://en.wikipedia.org/wiki/2024_Taiwanese_legislative_election",
  "seats_2024": {
   "total": 113,
@@ -66,7 +66,8 @@
      "align": "B"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TPE",
@@ -77,7 +78,8 @@
    "KMT": 37.83,
    "TPP": 0,
    "others": [],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TPE",
@@ -94,7 +96,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TPE",
@@ -111,7 +114,8 @@
      "align": "G"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TPE",
@@ -128,7 +132,8 @@
      "align": "W"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TPE",
@@ -145,7 +150,8 @@
      "align": "G"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TPE",
@@ -162,7 +168,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TPE",
@@ -173,7 +180,8 @@
    "KMT": 47.46,
    "TPP": 15.44,
    "others": [],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "NTPC",
@@ -184,7 +192,8 @@
    "KMT": 58.71,
    "TPP": 0,
    "others": [],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "NTPC",
@@ -195,7 +204,8 @@
    "KMT": 0,
    "TPP": 40.62,
    "others": [],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "NTPC",
@@ -212,7 +222,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "NTPC",
@@ -229,7 +240,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "NTPC",
@@ -240,7 +252,8 @@
    "KMT": 45.83,
    "TPP": 0,
    "others": [],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "NTPC",
@@ -257,7 +270,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "NTPC",
@@ -274,7 +288,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "NTPC",
@@ -285,7 +300,8 @@
    "KMT": 42.7,
    "TPP": 20.33,
    "others": [],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "NTPC",
@@ -302,7 +318,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "NTPC",
@@ -313,7 +330,8 @@
    "KMT": 46.52,
    "TPP": 0,
    "others": [],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "NTPC",
@@ -330,7 +348,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "NTPC",
@@ -347,7 +366,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TYN",
@@ -364,7 +384,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TYN",
@@ -381,7 +402,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TYN",
@@ -403,7 +425,8 @@
      "align": "B"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TYN",
@@ -420,7 +443,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TYN",
@@ -431,7 +455,8 @@
    "KMT": 43.88,
    "TPP": 21.45,
    "others": [],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TYN",
@@ -448,7 +473,8 @@
      "align": "G"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TXG",
@@ -465,7 +491,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TXG",
@@ -482,7 +509,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TXG",
@@ -499,7 +527,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TXG",
@@ -516,7 +545,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TXG",
@@ -538,7 +568,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TXG",
@@ -555,7 +586,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TXG",
@@ -572,7 +604,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TXG",
@@ -583,7 +616,8 @@
    "KMT": 57.87,
    "TPP": 0,
    "others": [],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TNN",
@@ -600,7 +634,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TNN",
@@ -617,7 +652,8 @@
      "align": "B"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TNN",
@@ -628,7 +664,8 @@
    "KMT": 29.86,
    "TPP": 0,
    "others": [],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TNN",
@@ -645,7 +682,8 @@
      "align": "B"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TNN",
@@ -662,7 +700,8 @@
      "align": "B"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TNN",
@@ -679,7 +718,8 @@
      "align": "B"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "KHH",
@@ -696,7 +736,8 @@
      "align": "B"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "KHH",
@@ -707,7 +748,8 @@
    "KMT": 36.62,
    "TPP": 0,
    "others": [],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "KHH",
@@ -724,7 +766,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "KHH",
@@ -735,7 +778,8 @@
    "KMT": 34.69,
    "TPP": 0,
    "others": [],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "KHH",
@@ -752,7 +796,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "KHH",
@@ -769,7 +814,8 @@
      "align": "G"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "KHH",
@@ -786,7 +832,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "KHH",
@@ -803,7 +850,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "KEE",
@@ -820,7 +868,8 @@
      "align": "N"
     }
    ],
-   "unverified": true
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "YIL",
@@ -837,7 +886,8 @@
      "align": "G"
     }
    ],
-   "unverified": true
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "HSZ",
@@ -854,7 +904,8 @@
      "align": "G"
     }
    ],
-   "unverified": true
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "HSZ",
@@ -871,7 +922,8 @@
      "align": "G"
     }
    ],
-   "unverified": true
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "HSC",
@@ -893,7 +945,8 @@
      "align": "G"
     }
    ],
-   "unverified": true
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "MIA",
@@ -910,7 +963,8 @@
      "align": "B"
     }
    ],
-   "unverified": true
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "MIA",
@@ -927,7 +981,8 @@
      "align": "N"
     }
    ],
-   "unverified": true
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "CHA",
@@ -944,7 +999,8 @@
      "align": "N"
     }
    ],
-   "unverified": true
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "CHA",
@@ -955,7 +1011,8 @@
    "KMT": 47.3,
    "TPP": 0,
    "others": [],
-   "unverified": true
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "CHA",
@@ -972,7 +1029,8 @@
      "align": "N"
     }
    ],
-   "unverified": true
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "CHA",
@@ -989,7 +1047,8 @@
      "align": "N"
     }
    ],
-   "unverified": true
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "NAN",
@@ -1006,7 +1065,8 @@
      "align": "N"
     }
    ],
-   "unverified": true
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "NAN",
@@ -1023,7 +1083,8 @@
      "align": "N"
     }
    ],
-   "unverified": true
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "YUN",
@@ -1040,7 +1101,8 @@
      "align": "N"
     }
    ],
-   "unverified": true
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "YUN",
@@ -1051,7 +1113,8 @@
    "KMT": 40.52,
    "TPP": 0,
    "others": [],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "CYQ",
@@ -1062,7 +1125,8 @@
    "KMT": 40.78,
    "TPP": 0,
    "others": [],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "CYQ",
@@ -1079,7 +1143,8 @@
      "align": "B"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "CYI",
@@ -1096,7 +1161,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "PIF",
@@ -1113,7 +1179,8 @@
      "align": "B"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "PIF",
@@ -1135,7 +1202,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "TTT",
@@ -1157,7 +1225,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "HUA",
@@ -1174,7 +1243,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "PEN",
@@ -1191,7 +1261,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "KIN",
@@ -1208,7 +1279,8 @@
      "align": "N"
     }
    ],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   },
   {
    "county": "LIE",
@@ -1219,7 +1291,8 @@
    "KMT": 53.08,
    "TPP": 23.39,
    "others": [],
-   "unverified": false
+   "unverified": false,
+   "verified_source": "維基百科 2024 立委區域投票結果列表（原始 wikitext 逐筆核對，2026-11-29）"
   }
  ]
 }

@@ -204,7 +204,9 @@ th{color:var(--muted);font-weight:600;font-size:12px}
 .tl li.done::before{background:var(--accent);border-color:var(--accent)}
 .tl li b{display:inline-block;min-width:88px;font-variant-numeric:tabular-nums}
 
-.tab-sep{font-size:12px;color:var(--muted);align-self:center;margin-left:8px;padding-left:10px;border-left:1px solid var(--line)}
+.layer-tabs{flex-direction:column;gap:6px}
+.tab-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tab-sep{font-size:12px;font-weight:600;color:var(--muted);min-width:84px}
 .maplinks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
 .maplinks button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:4px 12px;cursor:pointer}
 .maplinks button:hover{border-color:var(--accent);color:var(--accent)}

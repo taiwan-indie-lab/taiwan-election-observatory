@@ -63,11 +63,10 @@ num = den = 0.0
 # 民調機構評分（data/pollster_track.json，以 2026 九合一實際結果校準）：準確度加權 + 修正系統性偏差（收縮一半）
 _pt = json.loads((D / "pollster_track.json").read_text(encoding="utf-8")) if (D / "pollster_track.json").exists() else {}
 _rating = {r["pollster"]: r for r in _pt.get("ratings", [])}
-def pollster_rating(name):
-    for k, r in _rating.items():
-        if k in name or name.split("／")[0] in k:
-            return r
-    return None
+def pollster_rating(p):
+    """以執行單位（executed_by）比對評分；沒有標註時才用名稱完全相符比對。"""
+    name = p.get("executed_by") or p["pollster"]
+    return _rating.get(name)
 poll_detail = []
 for p in polls["head_to_head"]:
     r = p["results"]
@@ -78,12 +77,12 @@ for p in polls["head_to_head"]:
     kmt = max(others) if others else 0
     tpp = sum(others) - kmt
     est = two_party_from_three(d, kmt, tpp)
-    rt = pollster_rating(p["pollster"])
+    rt = pollster_rating(p)
     q = rt["weight"] if rt else 1.0
     adj = est - (rt["bias_dpp"] * 0.5 if rt else 0)
     wt = 0.5 ** (age_months(p["field_end"]) / sc["poll_half_life_months"]) * q
     num += adj * wt; den += wt
-    poll_detail.append({"pollster": p["pollster"], "raw": round(est, 2), "adjusted": round(adj, 2), "quality_weight": q, "grade": rt["grade"] if rt else "未評分"})
+    poll_detail.append({"pollster": p["pollster"], "executed_by": p.get("executed_by"), "raw": round(est, 2), "adjusted": round(adj, 2), "quality_weight": q, "grade": rt["grade"] if rt else "未評分"})
 sig_poll = num / den if den else sig_fund
 poll_weight_scale = min(1.0, den)  # 舊民調自動降權
 

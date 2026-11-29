@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T18:09:11",
+  "generated": "2026-11-29T18:40:08",
   "as_of": "2026-11-29",
   "model_version": "v1.6",
   "signals": {
@@ -19,6 +19,7 @@
     "poll_detail": [
       {
         "pollster": "負數票協會／風傳媒",
+        "executed_by": "風傳媒",
         "raw": 52.47,
         "adjusted": 52.47,
         "quality_weight": 0.46,
@@ -826,104 +827,104 @@
     },
     "regression": {
       "coef": {
-        "const": 6.18,
-        "age65": -0.249,
-        "hakka": -0.109,
-        "indigenous": -0.336,
-        "south": 6.87,
-        "kinma": -27.24
+        "const": 5.77,
+        "age65": -0.222,
+        "hakka": -0.115,
+        "indigenous": -0.333,
+        "south": 6.86,
+        "kinma": -25.73
       },
-      "r2_weighted": 0.93,
+      "r2_weighted": 0.933,
       "n": 22
     },
     "county": {
       "TPE": {
-        "fitted": -1.6,
-        "residual": -0.5
+        "fitted": -1.83,
+        "residual": -0.27
       },
       "NTPC": {
-        "fitted": -1.04,
-        "residual": 0.21
+        "fitted": -1.17,
+        "residual": 0.33
       },
       "KEE": {
-        "fitted": -1.62,
-        "residual": -1.59
+        "fitted": -1.64,
+        "residual": -1.57
       },
       "TYN": {
-        "fitted": -3.38,
-        "residual": 0.56
+        "fitted": -3.54,
+        "residual": 0.71
       },
       "YIL": {
-        "fitted": -1.91,
-        "residual": 5.9
+        "fitted": -1.23,
+        "residual": 5.22
       },
       "HSC": {
-        "fitted": -1.74,
-        "residual": -0.75
+        "fitted": -1.45,
+        "residual": -1.04
       },
       "HSZ": {
-        "fitted": -6.84,
-        "residual": -0.86
+        "fitted": -6.61,
+        "residual": -1.09
       },
       "MIA": {
-        "fitted": -6.8,
-        "residual": 0.32
+        "fitted": -6.78,
+        "residual": 0.3
       },
       "TXG": {
-        "fitted": -0.64,
-        "residual": -0.01
+        "fitted": -0.67,
+        "residual": 0.01
       },
       "CHA": {
-        "fitted": -0.16,
-        "residual": -0.76
+        "fitted": 0.27,
+        "residual": -1.2
       },
       "NAN": {
-        "fitted": -3.67,
-        "residual": -1.07
+        "fitted": -2.64,
+        "residual": -2.1
       },
       "YUN": {
-        "fitted": 6.15,
-        "residual": -0.86
+        "fitted": 6.56,
+        "residual": -1.27
       },
       "CYI": {
-        "fitted": 6.85,
-        "residual": -4.66
+        "fitted": 7.01,
+        "residual": -4.83
       },
       "CYQ": {
-        "fitted": 5.45,
-        "residual": 2.64
+        "fitted": 5.93,
+        "residual": 2.17
       },
       "TNN": {
-        "fitted": 6.9,
-        "residual": 0.91
+        "fitted": 6.99,
+        "residual": 0.82
       },
       "KHH": {
-        "fitted": 5.96,
-        "residual": -0.98
+        "fitted": 5.74,
+        "residual": -0.76
       },
       "PIF": {
-        "fitted": 2.46,
-        "residual": 1.74
+        "fitted": 2.3,
+        "residual": 1.89
       },
       "HUA": {
-        "fitted": -12.57,
-        "residual": -1.98
+        "fitted": -12.92,
+        "residual": -1.63
       },
       "TTT": {
-        "fitted": -14.29,
-        "residual": 0.21
+        "fitted": -13.96,
+        "residual": -0.12
       },
       "PEN": {
-        "fitted": 0.26,
-        "residual": -0.31
+        "fitted": -0.23,
+        "residual": 0.17
       },
       "KIN": {
-        "fitted": -26.04,
-        "residual": 0.36
+        "fitted": -26.02,
+        "residual": 0.34
       },
       "LIE": {
-        "fitted": -25.18,
-        "residual": -2.13
+        "fitted": -25.29,
+        "residual": -2.01
       }
     }
   },
