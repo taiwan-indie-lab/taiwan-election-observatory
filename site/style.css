@@ -328,8 +328,33 @@ main{min-width:0}
 .dist-table .cn.won{font-weight:700}
 .dist-table .cn.won b{font-weight:800}
 
-#legis-map .legend{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}#legis-map .legend i:not(.dot){display:inline-block;width:180px;height:10px;border-radius:5px}
+#legis-map .legend,#council-map .legend{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}#legis-map .legend i:not(.dot),#council-map .legend i:not(.dot){display:inline-block;width:180px;height:10px;border-radius:5px}
 
 .blocks>.span2 svg.chart{max-width:900px;display:block;margin:0 auto}
 
 @media (max-width:560px){.updated .yr{display:none}.brand{font-size:14px}.top-right{gap:5px}.updated{font-size:11px}}
+
+.vbars{display:flex;flex-direction:column;gap:7px;margin:4px 0 10px}
+.vb{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.vb-l{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vb-l .muted{font-size:12px}
+.vb-r{display:flex;align-items:center;gap:8px}
+.vb-t{flex:1;height:10px;background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:5px;overflow:hidden}
+.vb-t i{display:block;height:100%;border-radius:5px}
+.vb-r span{font-variant-numeric:tabular-nums;font-weight:600;min-width:46px;text-align:right}
+.won-tag{font-size:11px;color:var(--accent);border:1px solid var(--accent);border-radius:99px;padding:0 6px}
+.dcard-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.dcard h4{margin:0;font-size:20px}
+.dcard h5{margin:14px 0 6px;font-size:13px;color:var(--muted);font-weight:600}
+.dstats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.dstats div{background:color-mix(in srgb,var(--line) 35%,transparent);border-radius:8px;padding:6px 8px}
+.dstats b{display:block;font-size:15px}
+.dstats span{font-size:11px;color:var(--muted)}
+.kv{font-size:14px;line-height:1.8}
+.twmap .picked{stroke:var(--ink)!important;stroke-width:2!important}
+.lgzoom .picked{stroke-width:1.2!important}
+.nm{display:inline-flex;align-items:center;gap:3px;margin:1px 8px 1px 0;white-space:nowrap}
+.cm-side{margin-top:10px}
+.lg-table tr[data-g]{cursor:pointer}
+.lg-table tr[data-g]:hover{background:color-mix(in srgb,var(--line) 40%,transparent)}
+.dlink{color:inherit}
