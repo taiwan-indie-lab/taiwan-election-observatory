@@ -105,5 +105,20 @@ window.Charts = (() => {
     bindTips(host, ".bar", i => `<b>${esc(marks[i].g.label)}</b><br>${esc(marks[i].s.name)}：${f1(marks[i].v)}${unit}`);
   }
 
-  return { donut, dumbbell, scatter, bars };
+  // 熱度矩陣：rows = [{label, cells:[{v, text, tip}]}]，cols = 欄名；color(v) 決定底色
+  function matrix(host, { rows, cols, color, textColor, note }) {
+    host.innerHTML = `<div class="table-scroll"><table class="mtx"><thead><tr><th></th>${cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>
+      ${rows.map((r, ri) => `<tr><th>${esc(r.label)}</th>${r.cells.map((c, ci) => c.v == null
+        ? `<td class="na" data-r="${ri}" data-c="${ci}">${esc(c.text || "—")}</td>`
+        : `<td data-r="${ri}" data-c="${ci}" style="background:${color(c.v)};color:${textColor(color(c.v))}">${esc(c.text)}</td>`).join("")}</tr>`).join("")}
+    </tbody></table></div>${note ? `<p class="hint">${note}</p>` : ""}`;
+    const tip = tipFor(host);
+    host.querySelectorAll("td").forEach(td => {
+      const r = rows[+td.dataset.r], c = r.cells[+td.dataset.c];
+      td.addEventListener("mousemove", e => tip.show(e, `<b>${esc(r.label)}・${esc(cols[+td.dataset.c])}</b><br>${c.tip || esc(c.text || "無資料")}`));
+      td.addEventListener("mouseleave", () => tip.hide());
+    });
+  }
+
+  return { donut, dumbbell, scatter, bars, matrix };
 })();

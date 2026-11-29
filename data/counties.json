@@ -36,7 +36,37 @@
     "TPP": 6,
     "IND": null
    },
-   "turnout2024": 74.28
+   "turnout2024": 74.28,
+   "village2026": {
+    "total": 456,
+    "KMT": 190,
+    "DPP": 21,
+    "IND": 242
+   },
+   "council2022": {
+    "total": 61,
+    "KMT": 30,
+    "DPP": 21,
+    "TPP": 4,
+    "IND": 4,
+    "other": 2
+   },
+   "council_vote2026": {
+    "share": {
+     "KMT": 40.47,
+     "DPP": 38.54,
+     "TPP": 9.16,
+     "IND": 4.69,
+     "OTHER": 7.15
+    },
+    "votes": {
+     "KMT": 581662,
+     "DPP": 553878,
+     "TPP": 131722,
+     "IND": 67376,
+     "OTHER": 102627
+    }
+   }
   },
   {
    "id": "NTPC",
@@ -79,6 +109,42 @@
     "KMT": 0,
     "DPP": 0,
     "IND": 1
+   },
+   "village2026": {
+    "total": 1039,
+    "KMT": 165,
+    "DPP": 15,
+    "IND": 857
+   },
+   "township_rep2026": {
+    "total": 7,
+    "KMT": null,
+    "DPP": null,
+    "IND": 7
+   },
+   "council2022": {
+    "total": 66,
+    "KMT": 32,
+    "DPP": 28,
+    "TPP": 1,
+    "IND": 3,
+    "other": 2
+   },
+   "council_vote2026": {
+    "share": {
+     "DPP": 44.39,
+     "KMT": 41.29,
+     "TPP": 8.05,
+     "IND": 5.34,
+     "OTHER": 0.93
+    },
+    "votes": {
+     "DPP": 960218,
+     "KMT": 893233,
+     "TPP": 174208,
+     "IND": 115619,
+     "OTHER": 20060
+    }
    }
   },
   {
@@ -116,7 +182,37 @@
     "TPP": null,
     "IND": 5
    },
-   "turnout2024": 70.57
+   "turnout2024": 70.57,
+   "village2026": {
+    "total": 157,
+    "KMT": 7,
+    "DPP": null,
+    "IND": 150
+   },
+   "council2022": {
+    "total": 31,
+    "KMT": 13,
+    "DPP": 12,
+    "TPP": 0,
+    "IND": 4,
+    "other": 2
+   },
+   "council_vote2026": {
+    "share": {
+     "KMT": 35.44,
+     "DPP": 34.03,
+     "IND": 21.72,
+     "TPP": 5.59,
+     "OTHER": 3.21
+    },
+    "votes": {
+     "KMT": 68492,
+     "DPP": 65782,
+     "IND": 41990,
+     "TPP": 10814,
+     "OTHER": 6205
+    }
+   }
   },
   {
    "id": "TYN",
@@ -159,6 +255,42 @@
     "KMT": 0,
     "DPP": 0,
     "IND": 1
+   },
+   "village2026": {
+    "total": 529,
+    "KMT": 48,
+    "DPP": 1,
+    "IND": 480
+   },
+   "township_rep2026": {
+    "total": 11,
+    "KMT": null,
+    "DPP": null,
+    "IND": 11
+   },
+   "council2022": {
+    "total": 63,
+    "KMT": 29,
+    "DPP": 24,
+    "TPP": 0,
+    "IND": 10,
+    "other": 0
+   },
+   "council_vote2026": {
+    "share": {
+     "KMT": 39.43,
+     "DPP": 36.99,
+     "IND": 19.71,
+     "TPP": 3.2,
+     "OTHER": 0.69
+    },
+    "votes": {
+     "KMT": 454231,
+     "DPP": 426138,
+     "IND": 227049,
+     "TPP": 36819,
+     "OTHER": 7852
+    }
    }
   },
   {
@@ -202,6 +334,42 @@
     "KMT": 4,
     "DPP": 7,
     "IND": 1
+   },
+   "village2026": {
+    "total": 237,
+    "KMT": 5,
+    "DPP": 4,
+    "IND": 228
+   },
+   "township_rep2026": {
+    "total": 131,
+    "KMT": 22,
+    "DPP": 33,
+    "IND": 76
+   },
+   "council2022": {
+    "total": 34,
+    "KMT": 13,
+    "DPP": 11,
+    "TPP": 0,
+    "IND": 9,
+    "other": 1
+   },
+   "council_vote2026": {
+    "share": {
+     "DPP": 39.52,
+     "KMT": 31.4,
+     "IND": 25.62,
+     "TPP": 1.45,
+     "OTHER": 2.01
+    },
+    "votes": {
+     "DPP": 95760,
+     "KMT": 76082,
+     "IND": 62073,
+     "TPP": 3515,
+     "OTHER": 4882
+    }
    }
   },
   {
@@ -240,7 +408,37 @@
     "TPP": null,
     "IND": 6
    },
-   "turnout2024": 74.59
+   "turnout2024": 74.59,
+   "village2026": {
+    "total": 122,
+    "KMT": 10,
+    "DPP": null,
+    "IND": 111
+   },
+   "council2022": {
+    "total": 34,
+    "KMT": 12,
+    "DPP": 8,
+    "TPP": 2,
+    "IND": 8,
+    "other": 4
+   },
+   "council_vote2026": {
+    "share": {
+     "DPP": 30.28,
+     "KMT": 29.98,
+     "IND": 20.88,
+     "TPP": 12.92,
+     "OTHER": 5.93
+    },
+    "votes": {
+     "DPP": 67350,
+     "KMT": 66684,
+     "IND": 46445,
+     "TPP": 28735,
+     "OTHER": 13181
+    }
+   }
   },
   {
    "id": "HSZ",
@@ -284,6 +482,42 @@
     "KMT": 9,
     "DPP": 1,
     "IND": 3
+   },
+   "village2026": {
+    "total": 193,
+    "KMT": 31,
+    "DPP": null,
+    "IND": 162
+   },
+   "township_rep2026": {
+    "total": 143,
+    "KMT": 39,
+    "DPP": 8,
+    "IND": 88
+   },
+   "council2022": {
+    "total": 37,
+    "KMT": 19,
+    "DPP": 6,
+    "TPP": 1,
+    "IND": 10,
+    "other": 1
+   },
+   "council_vote2026": {
+    "share": {
+     "KMT": 43.61,
+     "DPP": 20.21,
+     "IND": 19.56,
+     "TPP": 9.76,
+     "OTHER": 6.86
+    },
+    "votes": {
+     "KMT": 130711,
+     "DPP": 60558,
+     "IND": 58632,
+     "TPP": 29243,
+     "OTHER": 20567
+    }
    }
   },
   {
@@ -328,6 +562,42 @@
     "KMT": 3,
     "DPP": 0,
     "IND": 15
+   },
+   "village2026": {
+    "total": 277,
+    "KMT": null,
+    "DPP": null,
+    "IND": 277
+   },
+   "township_rep2026": {
+    "total": 186,
+    "KMT": 3,
+    "DPP": 4,
+    "IND": 174
+   },
+   "council2022": {
+    "total": 38,
+    "KMT": 7,
+    "DPP": 7,
+    "TPP": 0,
+    "IND": 23,
+    "other": 1
+   },
+   "council_vote2026": {
+    "share": {
+     "IND": 46.35,
+     "KMT": 26.9,
+     "DPP": 22.08,
+     "TPP": 3.75,
+     "OTHER": 0.92
+    },
+    "votes": {
+     "IND": 130885,
+     "KMT": 75948,
+     "DPP": 62336,
+     "TPP": 10600,
+     "OTHER": 2600
+    }
    }
   },
   {
@@ -372,6 +642,42 @@
     "KMT": 0,
     "DPP": 0,
     "IND": 1
+   },
+   "village2026": {
+    "total": 625,
+    "KMT": 72,
+    "DPP": 6,
+    "IND": 546
+   },
+   "township_rep2026": {
+    "total": 11,
+    "KMT": null,
+    "DPP": null,
+    "IND": 11
+   },
+   "council2022": {
+    "total": 65,
+    "KMT": 32,
+    "DPP": 24,
+    "TPP": 1,
+    "IND": 7,
+    "other": 1
+   },
+   "council_vote2026": {
+    "share": {
+     "DPP": 42.35,
+     "KMT": 39.95,
+     "IND": 11.35,
+     "TPP": 5.03,
+     "OTHER": 1.31
+    },
+    "votes": {
+     "DPP": 640723,
+     "KMT": 604423,
+     "IND": 171751,
+     "TPP": 76141,
+     "OTHER": 19795
+    }
    }
   },
   {
@@ -416,6 +722,42 @@
     "KMT": 8,
     "DPP": 1,
     "IND": 17
+   },
+   "village2026": {
+    "total": 591,
+    "KMT": 5,
+    "DPP": 2,
+    "IND": 584
+   },
+   "township_rep2026": {
+    "total": 316,
+    "KMT": 20,
+    "DPP": 37,
+    "IND": 251
+   },
+   "council2022": {
+    "total": 54,
+    "KMT": 27,
+    "DPP": 16,
+    "TPP": 2,
+    "IND": 9,
+    "other": 0
+   },
+   "council_vote2026": {
+    "share": {
+     "KMT": 40.62,
+     "DPP": 32.77,
+     "IND": 21.49,
+     "TPP": 5.13,
+     "OTHER": 0
+    },
+    "votes": {
+     "KMT": 264559,
+     "DPP": 213443,
+     "IND": 139964,
+     "TPP": 33409,
+     "OTHER": 0
+    }
    }
   },
   {
@@ -459,6 +801,42 @@
     "KMT": 9,
     "DPP": 1,
     "IND": 3
+   },
+   "village2026": {
+    "total": 263,
+    "KMT": 22,
+    "DPP": null,
+    "IND": 241
+   },
+   "township_rep2026": {
+    "total": 161,
+    "KMT": 27,
+    "DPP": 12,
+    "IND": 121
+   },
+   "council2022": {
+    "total": 37,
+    "KMT": 13,
+    "DPP": 8,
+    "TPP": 1,
+    "IND": 15,
+    "other": 0
+   },
+   "council_vote2026": {
+    "share": {
+     "IND": 44.94,
+     "KMT": 31.15,
+     "DPP": 21.56,
+     "TPP": 0.86,
+     "OTHER": 1.49
+    },
+    "votes": {
+     "IND": 121495,
+     "KMT": 84201,
+     "DPP": 58295,
+     "TPP": 2314,
+     "OTHER": 4019
+    }
    }
   },
   {
@@ -504,6 +882,42 @@
     "KMT": 2,
     "DPP": 5,
     "IND": 13
+   },
+   "village2026": {
+    "total": 392,
+    "KMT": 3,
+    "DPP": 3,
+    "IND": 386
+   },
+   "township_rep2026": {
+    "total": 228,
+    "KMT": 9,
+    "DPP": 22,
+    "IND": 197
+   },
+   "council2022": {
+    "total": 43,
+    "KMT": 9,
+    "DPP": 11,
+    "TPP": 1,
+    "IND": 21,
+    "other": 1
+   },
+   "council_vote2026": {
+    "share": {
+     "IND": 50.7,
+     "DPP": 28.35,
+     "KMT": 15.42,
+     "TPP": 4.33,
+     "OTHER": 1.21
+    },
+    "votes": {
+     "IND": 183161,
+     "DPP": 102411,
+     "KMT": 55723,
+     "TPP": 15632,
+     "OTHER": 4360
+    }
    }
   },
   {
@@ -542,7 +956,37 @@
     "TPP": null,
     "IND": 9
    },
-   "turnout2024": 72.9
+   "turnout2024": 72.9,
+   "village2026": {
+    "total": 84,
+    "KMT": 5,
+    "DPP": null,
+    "IND": 79
+   },
+   "council2022": {
+    "total": 23,
+    "KMT": 6,
+    "DPP": 6,
+    "TPP": 0,
+    "IND": 10,
+    "other": 1
+   },
+   "council_vote2026": {
+    "share": {
+     "IND": 33.74,
+     "DPP": 31.83,
+     "KMT": 29.84,
+     "TPP": 2.29,
+     "OTHER": 2.3
+    },
+    "votes": {
+     "IND": 44123,
+     "DPP": 41621,
+     "KMT": 39028,
+     "TPP": 2998,
+     "OTHER": 3006
+    }
+   }
   },
   {
    "id": "CYQ",
@@ -585,6 +1029,42 @@
     "KMT": 1,
     "DPP": 9,
     "IND": 8
+   },
+   "village2026": {
+    "total": 358,
+    "KMT": 1,
+    "DPP": null,
+    "IND": 357
+   },
+   "township_rep2026": {
+    "total": 192,
+    "KMT": 15,
+    "DPP": 1,
+    "IND": 176
+   },
+   "council2022": {
+    "total": 37,
+    "KMT": 8,
+    "DPP": 18,
+    "TPP": 0,
+    "IND": 11,
+    "other": 0
+   },
+   "council_vote2026": {
+    "share": {
+     "DPP": 54.12,
+     "IND": 27.06,
+     "KMT": 18.26,
+     "TPP": 0.56,
+     "OTHER": 0
+    },
+    "votes": {
+     "DPP": 144512,
+     "IND": 72240,
+     "KMT": 48760,
+     "TPP": 1497,
+     "OTHER": 0
+    }
    }
   },
   {
@@ -623,7 +1103,37 @@
     "TPP": null,
     "IND": 14
    },
-   "turnout2024": 71.98
+   "turnout2024": 71.98,
+   "village2026": {
+    "total": 650,
+    "KMT": 23,
+    "DPP": 33,
+    "IND": 594
+   },
+   "council2022": {
+    "total": 57,
+    "KMT": 15,
+    "DPP": 28,
+    "TPP": 0,
+    "IND": 10,
+    "other": 4
+   },
+   "council_vote2026": {
+    "share": {
+     "DPP": 46.33,
+     "KMT": 26.8,
+     "IND": 22.59,
+     "TPP": 2.54,
+     "OTHER": 1.75
+    },
+    "votes": {
+     "DPP": 457374,
+     "KMT": 264602,
+     "IND": 223019,
+     "TPP": 25093,
+     "OTHER": 17188
+    }
+   }
   },
   {
    "id": "KHH",
@@ -666,6 +1176,42 @@
     "KMT": 0,
     "DPP": 0,
     "IND": 3
+   },
+   "village2026": {
+    "total": 893,
+    "KMT": 79,
+    "DPP": 85,
+    "IND": 729
+   },
+   "township_rep2026": {
+    "total": 21,
+    "KMT": null,
+    "DPP": null,
+    "IND": 21
+   },
+   "council2022": {
+    "total": 65,
+    "KMT": 29,
+    "DPP": 27,
+    "TPP": 0,
+    "IND": 5,
+    "other": 4
+   },
+   "council_vote2026": {
+    "share": {
+     "DPP": 48.78,
+     "KMT": 39.99,
+     "IND": 10.08,
+     "TPP": 0.78,
+     "OTHER": 0.37
+    },
+    "votes": {
+     "DPP": 710039,
+     "KMT": 582049,
+     "IND": 146773,
+     "TPP": 11425,
+     "OTHER": 5313
+    }
    }
   },
   {
@@ -709,6 +1255,42 @@
     "KMT": 5,
     "DPP": 8,
     "IND": 20
+   },
+   "village2026": {
+    "total": 443,
+    "KMT": 9,
+    "DPP": 1,
+    "IND": 433
+   },
+   "township_rep2026": {
+    "total": 326,
+    "KMT": 27,
+    "DPP": 24,
+    "IND": 274
+   },
+   "council2022": {
+    "total": 55,
+    "KMT": 19,
+    "DPP": 13,
+    "TPP": 0,
+    "IND": 23,
+    "other": 0
+   },
+   "council_vote2026": {
+    "share": {
+     "IND": 38.0,
+     "DPP": 31.7,
+     "KMT": 29.61,
+     "TPP": 0.7,
+     "OTHER": 0
+    },
+    "votes": {
+     "IND": 167583,
+     "DPP": 139813,
+     "KMT": 130577,
+     "TPP": 3084,
+     "OTHER": 0
+    }
    }
   },
   {
@@ -754,6 +1336,42 @@
     "KMT": 5,
     "DPP": 0,
     "IND": 8
+   },
+   "village2026": {
+    "total": 178,
+    "KMT": 73,
+    "DPP": 2,
+    "IND": 101
+   },
+   "township_rep2026": {
+    "total": 138,
+    "KMT": 45,
+    "DPP": 6,
+    "IND": 85
+   },
+   "council2022": {
+    "total": 33,
+    "KMT": 18,
+    "DPP": 3,
+    "TPP": 1,
+    "IND": 11,
+    "other": 0
+   },
+   "council_vote2026": {
+    "share": {
+     "KMT": 45.83,
+     "IND": 36.49,
+     "DPP": 14.72,
+     "TPP": 2.41,
+     "OTHER": 0.56
+    },
+    "votes": {
+     "KMT": 75236,
+     "IND": 59903,
+     "DPP": 24162,
+     "TPP": 3959,
+     "OTHER": 919
+    }
    }
   },
   {
@@ -797,6 +1415,40 @@
     "KMT": 11,
     "DPP": 0,
     "IND": 5
+   },
+   "village2026": {
+    "total": 139,
+    "KMT": 20,
+    "DPP": null,
+    "IND": 119
+   },
+   "township_rep2026": {
+    "total": 134,
+    "KMT": 26,
+    "DPP": 5,
+    "IND": 103
+   },
+   "council2022": {
+    "total": 30,
+    "KMT": 18,
+    "DPP": 2,
+    "TPP": 0,
+    "IND": 10,
+    "other": 0
+   },
+   "council_vote2026": {
+    "share": {
+     "KMT": 59.99,
+     "IND": 30.0,
+     "DPP": 10.01,
+     "OTHER": 0
+    },
+    "votes": {
+     "KMT": 66440,
+     "IND": 33222,
+     "DPP": 11090,
+     "OTHER": 0
+    }
    }
   },
   {
@@ -840,6 +1492,42 @@
     "KMT": 1,
     "DPP": 2,
     "IND": 3
+   },
+   "village2026": {
+    "total": 96,
+    "KMT": 4,
+    "DPP": null,
+    "IND": 92
+   },
+   "township_rep2026": {
+    "total": 51,
+    "KMT": 1,
+    "DPP": 1,
+    "IND": 49
+   },
+   "council2022": {
+    "total": 19,
+    "KMT": 4,
+    "DPP": 3,
+    "TPP": 0,
+    "IND": 11,
+    "other": 1
+   },
+   "council_vote2026": {
+    "share": {
+     "IND": 72.41,
+     "DPP": 14.61,
+     "KMT": 10.75,
+     "TPP": 2.23,
+     "OTHER": 0
+    },
+    "votes": {
+     "IND": 37223,
+     "DPP": 7510,
+     "KMT": 5524,
+     "TPP": 1148,
+     "OTHER": 0
+    }
    }
   },
   {
@@ -884,6 +1572,42 @@
     "KMT": 4,
     "DPP": 0,
     "IND": 2
+   },
+   "village2026": {
+    "total": 37,
+    "KMT": 17,
+    "DPP": null,
+    "IND": 20
+   },
+   "township_rep2026": {
+    "total": 46,
+    "KMT": 12,
+    "DPP": null,
+    "IND": 32
+   },
+   "council2022": {
+    "total": 19,
+    "KMT": 7,
+    "DPP": 1,
+    "TPP": 0,
+    "IND": 11,
+    "other": 0
+   },
+   "council_vote2026": {
+    "share": {
+     "IND": 68.35,
+     "KMT": 20.05,
+     "TPP": 6.36,
+     "DPP": 4.56,
+     "OTHER": 0.69
+    },
+    "votes": {
+     "IND": 31212,
+     "KMT": 9155,
+     "TPP": 2905,
+     "DPP": 2082,
+     "OTHER": 314
+    }
    }
   },
   {
@@ -927,6 +1651,38 @@
     "KMT": 4,
     "DPP": 0,
     "IND": 0
+   },
+   "village2026": {
+    "total": 22,
+    "KMT": 16,
+    "DPP": null,
+    "IND": 6
+   },
+   "township_rep2026": {
+    "total": 22,
+    "KMT": 11,
+    "DPP": 2,
+    "IND": 9
+   },
+   "council2022": {
+    "total": 9,
+    "KMT": 7,
+    "DPP": 0,
+    "TPP": 0,
+    "IND": 2,
+    "other": 0
+   },
+   "council_vote2026": {
+    "share": {
+     "KMT": 53.09,
+     "IND": 45.68,
+     "OTHER": 1.23
+    },
+    "votes": {
+     "KMT": 4136,
+     "IND": 3559,
+     "OTHER": 96
+    }
    }
   }
  ],
@@ -974,7 +1730,22 @@
    "IND": 180
   },
   "source": "https://www.storm.mg/article/11186132",
-  "per_county_source": "https://0u0n.org/councilor（11/29 02:14，僅列各縣市前三大黨；null=未列出，不代表 0）"
+  "per_county_source": "https://0u0n.org/councilor（11/29 02:14，僅列各縣市前三大黨；null=未列出，不代表 0）",
+  "vote_share_national": {
+   "DPP": 38.92,
+   "KMT": 36.8,
+   "IND": 17.55,
+   "TPP": 4.86,
+   "OTHER": 1.86
+  },
+  "votes_national": {
+   "DPP": 4845095,
+   "KMT": 4581456,
+   "IND": 2185297,
+   "TPP": 605261,
+   "OTHER": 232984
+  },
+  "vote_source": "中選會計票網站 政黨得票數（議員選舉），資料時間 11/29 00:21：https://vote.cec.gov.tw/2026-local/zh-TW/indexP.html"
  },
  "grassroots_note": "基層選舉政黨標籤弱：村里長 87% 為無黨籍，但國民黨掛牌村里長（805）是民進黨（173）的 4.7 倍，鄉鎮市長藍 66、綠 34——基層組織仍是國民黨的結構性優勢，也是 2028 動員能量的來源。",
  "mayor_aggregate_2026": {
@@ -1014,6 +1785,27 @@
    "KMT": -9,
    "DPP": -1,
    "IND": 10
+  },
+  "per_county_note": "村里長、代表分縣市資料僅列前三大黨（null=未列入前三，不代表 0）；來源 https://0u0n.org/local（11/29 02:14）"
+ },
+ "councils2022": {
+  "source": "https://zh.wikipedia.org/zh-tw/2022年中華民國直轄市議員及縣市議員選舉（席次）；全國得票：https://en.wikipedia.org/wiki/2022_Taiwanese_local_elections",
+  "seats": {
+   "KMT": 367,
+   "DPP": 277,
+   "TPP": 14,
+   "IND": 227,
+   "other": 25,
+   "total": 910
+  },
+  "vote_share": {
+   "KMT": 37.75,
+   "DPP": 33.28,
+   "TPP": 4.0,
+   "IND": 19.69,
+   "NPP": 1.56,
+   "TSP": 1.09,
+   "other": 2.63
   }
  }
 }

@@ -295,6 +295,48 @@ $("#schedule").innerHTML = `<h3>資料更新頻率（選舉日：${esc(sch.elect
   ${sch.phases.map(p => `<tr><td>${esc(p.phase)}</td><td style="white-space:normal">${esc(p.polls)}</td><td style="white-space:normal">${esc(p.model)}</td><td style="white-space:normal">${esc(p.deep_report)}</td><td style="white-space:normal">${esc(p.structural)}</td></tr>`).join("")}</table></div>
   <p class="hint">事件觸發即時更新：${sch.triggers.map(esc).join("；")}</p>`;
 
+
+// ---------- 全層級版圖與議員分析 ----------
+function renderLevels() {
+  const ratio = (d, k, min = 0) => (d == null || k == null || d + k < min || d + k === 0) ? null : d / (d + k) * 100;
+  const OPP = new Set(["KMT", "TPP", "IND"]);
+  const cols = ["總統 2024", "縣市長 2026", "議員得票 2026", "議員席次 2026", "鄉鎮市長", "鄉鎮市民代表", "村里長"];
+  const rows = [...C].sort((a, b) => F.county_pvi[b.id] - F.county_pvi[a.id]).map(c => {
+    const p = c.pres2024, m = c.mayor2026, cv = c.council_vote2026?.share || {}, cs = c.council2026 || {};
+    let mv = null;
+    if (m.party === "DPP" && OPP.has(m.opp_party)) mv = m.share / (m.share + m.opp_share) * 100;
+    else if (m.opp_party === "DPP" && OPP.has(m.party)) mv = m.opp_share / (m.share + m.opp_share) * 100;
+    const seatCell = (g, label, min) => { const v = ratio(g?.DPP ?? (g ? 0 : null), g?.KMT ?? (g ? 0 : null), min);
+      return { v, text: g ? (v == null ? `綠${g.DPP || 0}・藍${g.KMT || 0}` : `${fmt(v, 0)}%`) : "無此層級", tip: g ? `${label}共 ${g.total} 席：民進黨 ${g.DPP ?? "未列"}、國民黨 ${g.KMT ?? "未列"}、無黨籍 ${g.IND ?? "未列"}${v == null ? "<br>政黨掛牌席次太少，不計比例" : `<br>綠÷（綠＋藍）＝${fmt(v, 1)}%`}` : "此縣市沒有這個層級的選舉" }; };
+    const cvv = ratio(cv.DPP || 0, cv.KMT || 0, 25);
+    return { label: c.name, cells: [
+      { v: ratio(p.DPP, p.KMT), text: `${fmt(ratio(p.DPP, p.KMT), 0)}%`, tip: `賴 ${p.DPP}%、侯 ${p.KMT}%、柯 ${p.TPP}%<br>綠÷（綠＋藍）＝${fmt(ratio(p.DPP, p.KMT), 1)}%` },
+      { v: mv, text: mv == null ? "無綠營對決" : `${fmt(mv, 0)}%`, tip: `${esc(m.winner)}（${PN[m.party]}）${m.share}% vs ${esc(m.opp)}（${PN[m.opp_party]}）${m.opp_share}%` },
+      { v: cvv, text: cvv == null ? `綠${fmt(cv.DPP || 0, 0)}・藍${fmt(cv.KMT || 0, 0)}` : `${fmt(cvv, 0)}%`, tip: `民進黨 ${cv.DPP ?? 0}%、國民黨 ${cv.KMT ?? 0}%、民眾黨 ${cv.TPP ?? 0}%、無黨籍 ${cv.IND ?? 0}%${cvv == null ? "<br>藍綠合計不到 25%（無黨籍為主），不計比例" : ""}` },
+      seatCell(cs, "議員", 5), seatCell(c.township2026, "鄉鎮市長", 3), seatCell(c.township_rep2026, "代表", 6), seatCell(c.village2026, "村里長", 6),
+    ] };
+  });
+  CH.matrix($("#levels"), { rows, cols, color: v => diverge(Math.max(0, Math.min(1, (v - 20) / 60))), textColor: bg => isLight(bg) ? "#1d1d1f" : "#fff",
+    note: "每格＝民進黨 ÷（民進黨＋國民黨），只看藍綠兩黨；越綠越偏民進黨、越藍越偏國民黨。縣市依綜合政治傾向由綠到藍排序。<b>看得出來的規律：從總統往下到村里長，顏色整體一路變藍</b>——民進黨在全國性選舉強，國民黨的優勢在地方組織。鄉鎮市民代表、村里長的分縣市資料只含前三大黨。滑鼠移到格子上看原始數字。" });
+
+  const cvn = D.counties.councils2026.vote_share_national, v22 = D.counties.councils2022.vote_share;
+  CH.bars($("#council-trend"), {
+    groups: [["DPP", "民進黨"], ["KMT", "國民黨"], ["TPP", "民眾黨"], ["IND", "無黨籍"]].map(([k, n]) => ({ label: n, values: [v22[k], cvn[k]] })),
+    series: [{ name: "2022", color: DARK ? "#6a6a70" : "#b9b8b2" }, { name: "2026", color: DARK ? "#d6d6da" : "#3a3a3e" }],
+    note: `民進黨 ${v22.DPP}% → ${cvn.DPP}%（+${fmt(cvn.DPP - v22.DPP, 1)}），國民黨 ${v22.KMT}% → ${cvn.KMT}%（${fmt(cvn.KMT - v22.KMT, 1)}）：民進黨議員總得票首度超越國民黨。席次則是國民黨 344 席仍多於民進黨 308 席。資料：中選會（2026）、維基百科（2022）。`,
+  });
+
+  const effRows = C.map(c => {
+    const cv = c.council_vote2026?.share || {}, cs = c.council2026 || {};
+    const dv = cv.DPP || 0, kv = cv.KMT || 0;
+    if (!dv || !kv || dv + kv < 25 || (cs.DPP || 0) + (cs.KMT || 0) < 5) return null;
+    return { label: c.name, a: dv / (dv + kv) * 100, b: (cs.DPP || 0) / ((cs.DPP || 0) + (cs.KMT || 0)) * 100,
+      extra: `得票 綠${cv.DPP}%・藍${cv.KMT}%；席次 綠${cs.DPP || 0}・藍${cs.KMT || 0}` };
+  }).filter(Boolean).sort((x, y) => (y.b - y.a) - (x.b - x.a));
+  CH.dumbbell($("#council-eff"), { rows: effRows, aName: "議員得票：綠÷（綠＋藍）", bName: "議員席次：綠÷（綠＋藍）", aColor: mix(PC.DPP, "#ffffff", .45), bColor: PC.DPP, lo: 20, hi: 80,
+    note: "右欄為「席次比 − 得票比」：正值代表民進黨把票轉成席次的效率較好（配票、提名精準），負值代表國民黨較有效率。例如彰化民進黨得票不差但席次落後，常見原因是提名過多或票源集中。" });
+}
+
 // ---------- 圖表 ----------
 const CH = window.Charts;
 function renderBubble() {
@@ -345,5 +387,5 @@ function renderCharts() {
 }
 
 renderMatchups(); renderTabs(); renderMap(); whatif();
-selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble();
+selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble(); renderLevels();
 })();

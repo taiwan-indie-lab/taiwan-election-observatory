@@ -82,7 +82,10 @@ sig_appr = 50 + sc["approval_slope"] * (latest_appr - 50)
 
 # ---------- 訊號 4：2026 地方選舉 ----------
 L = base["2026_mayor_aggregate"]
-sig_local = L["DPP"] / (L["DPP"] + L["KMT"]) * 100
+_cv = load("counties.json")["councils2026"]["vote_share_national"]
+sig_local_mayor = L["DPP"] / (L["DPP"] + L["KMT"]) * 100
+sig_local_council = _cv["DPP"] / (_cv["DPP"] + _cv["KMT"]) * 100
+sig_local = (sig_local_mayor + sig_local_council) / 2  # 縣市長（候選人效應大）與議員（政黨對決）各半
 
 wts = dict(sc["signal_weights"])
 wts["poll"] *= poll_weight_scale
@@ -94,6 +97,7 @@ signals = {
     "appr": round(sig_appr, 2), "local": round(sig_local, 2),
     "weights": {k: round(v / S, 3) for k, v in wts.items()},
     "core_dpp_two_party": round(national_core, 2),
+    "local_mayor": round(sig_local_mayor, 2), "local_council": round(sig_local_council, 2),
 }
 
 # ---------- 縣市基準（藍白合下的二黨得票） ----------
@@ -106,8 +110,13 @@ for c in counties:
 # ---------- v1.1 縣市結構指數：得票率 × 勝負差距 × 議會席次 × 投票率 ----------
 CW = sc["county_blend"]
 nat_mayor_tp = L["DPP"] / (L["DPP"] + L["KMT"]) * 100
-cn = load("counties.json")["councils2026"]["by_party"]
-nat_council = cn["DPP"] / (cn["DPP"] + cn["KMT"]) * 100
+_cj = load("counties.json")
+_cvn = _cj["councils2026"]["vote_share_national"]
+nat_council = _cvn["DPP"] / (_cvn["DPP"] + _cvn["KMT"]) * 100
+_g = _cj["grassroots2026"]
+_gd = _g["township_mayor"]["DPP"] + _g["township_rep"]["DPP"] + _g["village_chief"]["DPP"]
+_gk = _g["township_mayor"]["KMT"] + _g["township_rep"]["KMT"] + _g["village_chief"]["KMT"]
+nat_grass = _gd / (_gd + _gk) * 100
 OPP = {"KMT", "TPP", "IND"}
 for c in counties:
     m, cc = c["mayor2026"], c["council2026"]
@@ -117,10 +126,18 @@ for c in counties:
         d = m["share"] if m["party"] == "DPP" else m["opp_share"]
         o = m["opp_share"] if m["party"] == "DPP" else m["share"]
         comp["mayor26"] = (d / (d + o) * 100 - nat_mayor_tp) * CW["mayor_shrink"]
-    # 議會：綠席次 /（綠+藍席次），相對全國；地方派系與無黨籍多 → 收縮
-    k, dp = cc.get("KMT") or 0, cc.get("DPP") or 0
-    if k + dp >= 5:
-        comp["council26"] = (dp / (k + dp) * 100 - nat_council) * CW["council_shrink"]
+    # 議員：綠得票 /（綠+藍得票），相對全國（中選會政黨得票）；議員是全面政黨對決，候選人效應小於縣市長
+    cv = (c.get("council_vote2026") or {}).get("share", {})
+    dv, kv = cv.get("DPP") or 0, cv.get("KMT") or 0
+    if dv + kv >= 25:
+        comp["council26"] = (dv / (dv + kv) * 100 - nat_council) * CW["council_shrink"]
+    # 基層：鄉鎮市長 + 代表 + 村里長的綠藍掛牌席次比（多數為無黨籍，雜訊大 → 強收縮）
+    gd = gk = 0
+    for key in ("township2026", "township_rep2026", "village2026"):
+        g = c.get(key) or {}
+        gd += g.get("DPP") or 0; gk += g.get("KMT") or 0
+    if gd + gk >= 8:
+        comp["grassroots26"] = (gd / (gd + gk) * 100 - nat_grass) * CW["grass_shrink"]
     w = {k2: CW["weights"][k2] for k2 in comp}
     c["_rel"] = sum(comp[k2] * w[k2] for k2 in comp) / sum(w.values())
     c["_components"] = {k2: round(v, 2) for k2, v in comp.items()}
@@ -203,7 +220,7 @@ blend = sum(r["dpp_win_prob"] * m["likelihood"] for r, m in zip(results, sc["mat
 out = {
     "generated": datetime.datetime.now().isoformat(timespec="seconds"),
     "as_of": sc["as_of"],
-    "model_version": "v1.2",
+    "model_version": "v1.3",
     "signals": signals,
     "overall_dpp_win_prob": round(blend, 1),
     "matchups": results,

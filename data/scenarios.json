@@ -85,14 +85,16 @@
   }
  ],
  "county_blend": {
-  "_note": "縣市傾向 = 2024總統PVI、2026縣市長二黨得票差、2026議會綠藍席次比 的加權；後兩者先乘收縮係數（候選人效應、地方派系雜訊）",
+  "_note": "縣市傾向 = 2024總統PVI ×45% + 2026議員政黨得票（中選會）×30% + 2026縣市長二黨得票 ×15% + 2026基層掛牌席次（鄉鎮市長、代表、村里長）×10%；後三者先乘收縮係數",
   "weights": {
-   "pvi24": 0.6,
-   "mayor26": 0.25,
-   "council26": 0.15
+   "pvi24": 0.45,
+   "council26": 0.3,
+   "mayor26": 0.15,
+   "grassroots26": 0.1
   },
   "mayor_shrink": 0.5,
-  "council_shrink": 0.3
+  "council_shrink": 0.6,
+  "grass_shrink": 0.15
  },
  "_calibration": "county_sd 由 2.0 調為 2.5：TPOC 六都預測平均誤差 2.98 點（data/pollster_track.json）",
  "voting_age_18_in_2028": false,
