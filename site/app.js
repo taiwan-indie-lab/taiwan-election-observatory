@@ -20,7 +20,7 @@ const seq = t => DARK ? mix("#2a2622", "#e08a5c", t) : mix("#efe6dc", "#8a3b16",
 const isLight = h => { const [r, g, b] = hex(h); return (r * 299 + g * 587 + b * 114) / 1000 > 165; };
 
 // ---------- state ----------
-let sel = F.matchups[1].id;  // 預設：賴 vs 盧（藍白合）
+let sel = [...F.matchups].sort((a, b) => b.likelihood - a.likelihood)[0].id;  // 預設：發生機率最高的情境
 let layer = "p2028";
 let selCounty = null;
 const mu = () => F.matchups.find(m => m.id === sel);
@@ -31,7 +31,10 @@ $("#built").textContent = D.built.replace("T", " ");
 const ov = F.overall_dpp_win_prob;
 const lean = ov >= 65 ? "賴清德明顯占優" : ov >= 55 ? "略偏賴清德連任" : ov > 45 ? "五五波" : ov > 35 ? "略偏在野" : "在野明顯占優";
 $("#hero-line").textContent = lean;
-$("#hero-sub").textContent = `綜合六種對決情境（依發生機率加權），模型估計賴清德連任機率約 ${fmt(ov, 0)}%。但若國民黨與民眾黨成功整合，勝率降至 ${fmt(Math.min(...F.matchups.filter(m => m.type === "藍白合").map(m => m.dpp_win_prob)), 0)}–${fmt(F.matchups.find(m => m.id === "lai_lu_unified").dpp_win_prob, 0)}%；若藍白合破局形成三腳督，則升至約七成五到八成。`;
+const U = F.matchups.filter(m => m.type === "藍白合"), T3 = F.matchups.filter(m => m.type === "三腳督");
+const top2 = [...U].sort((a, b) => b.likelihood - a.likelihood).slice(0, 2).map(m => m.dpp_win_prob).sort((a, b) => a - b);
+const rng = a => a.length ? `${fmt(Math.min(...a), 0)}–${fmt(Math.max(...a), 0)}%` : "—";
+$("#hero-sub").textContent = `綜合 ${F.matchups.length} 種對決情境（依候選人登錄檔自動產生、依發生機率加權），模型估計賴清德連任機率約 ${fmt(ov, 0)}%。若藍白合由最可能的人選出戰，勝率約 ${rng(top2)}；若破局形成三腳督，則升至 ${rng(T3.slice(0, 2).map(m => m.dpp_win_prob))}。`;
 const agg = D.counties.mayor_aggregate_2026;
 const seats = C.reduce((a, c) => (a[c.mayor2026.party] = (a[c.mayor2026.party] || 0) + 1, a), {});
 $("#kpis").innerHTML = [
@@ -50,9 +53,9 @@ function rangeBar(m) {
 }
 function renderMatchups() {
   $("#matchups").innerHTML = F.matchups.map(m => {
-    const lk = D.scenarios.matchups.find(s => s.id === m.id)?.likelihood;
+    const lk = m.likelihood;
     return `<button class="mu ${m.id === sel ? "on" : ""}" data-id="${m.id}">
-      <div class="t">${m.type}　·　情境機率 ${Math.round(lk * 100)}%</div>
+      <div class="t">${m.type}　·　情境機率 ${lk < 0.01 ? "<1" : Math.round(lk * 100)}%</div>
       <div class="n">${esc(m.label)}</div>
       <div class="p"><span>賴清德 <b style="color:var(--dpp)">${fmt(m.dpp_win_prob, 0)}%</b></span><span>${esc(m.opp)} <b style="color:var(--kmt)">${fmt(100 - m.dpp_win_prob, 0)}%</b></span></div>
       <div class="prob"><i style="width:${m.dpp_win_prob}%"></i></div>
@@ -296,6 +299,26 @@ $("#schedule").innerHTML = `<h3>資料更新頻率（選舉日：${esc(sch.elect
   <p class="hint">事件觸發即時更新：${sch.triggers.map(esc).join("；")}</p>`;
 
 
+
+// ---------- 候選人動態 ----------
+const STATUS = { potential: ["可能人選", "#8a8a8f"], declared: ["表態參選", "#b4572b"], primary: ["初選中", "#c98a12"], nominee: ["正式提名", "#2e7d5b"], withdrawn: ["退出／不選", "#b0b0b5"] };
+function renderCandidates() {
+  const CJ = D.candidates; if (!CJ) return;
+  const share = {}; F.matchups.forEach(m => { share[m.opp] = (share[m.opp] || 0) + m.likelihood; });
+  $("#cand-board").innerHTML = Object.entries(CJ.parties).map(([k, p]) => `<div class="cand-col"><h4><span class="pill" style="background:${PC[k]}">${p.name.slice(0, 1)}</span>${p.name}</h4>
+    ${p.candidates.map(c => { const [sl, sc] = STATUS[c.status] || [c.status, "#888"]; const pr = k === "KMT" ? share[c.name] : null;
+      return `<div class="cand ${c.status === "withdrawn" ? "out" : ""}"><div class="cn">${esc(c.name)}<span class="st" style="border-color:${sc};color:${sc}">${sl}</span></div>
+        ${pr != null ? `<div class="cbar2"><i style="width:${pr * 100}%;background:${PC[k]}"></i></div><div class="hint" style="margin:2px 0 4px">成為在野主要對手的機率 ${fmt(pr * 100, 0)}%</div>` : ""}
+        <div class="hint" style="margin:0">${esc(c.note)}</div></div>`; }).join("")}
+    ${p.nomination_method ? `<p class="hint">提名方式：${esc(p.nomination_method)}</p>` : ""}</div>`).join("")
+    + `<div class="cand-col"><h4>🤝 ${esc(CJ.coalition.label)}</h4><div class="cand"><div class="cn">狀態<span class="st">${esc(CJ.coalition.status)}</span></div>
+      <div class="cbar2"><i style="width:${CJ.coalition.unified_prob * 100}%;background:${PC.KMT}"></i></div><div class="hint" style="margin:2px 0 4px">整合成功機率 ${fmt(CJ.coalition.unified_prob * 100, 0)}%</div>
+      <div class="hint" style="margin:0">${esc(CJ.coalition.note)}</div></div></div>`;
+  $("#cand-timeline").innerHTML = `<ol class="tl">${CJ.milestones.map(m => `<li class="${m.status}"><b>${esc(m.date)}</b>${esc(m.label)}</li>`).join("")}</ol>
+    <p class="hint">選舉日：${esc(CJ.election_day)}。登錄檔最後更新 ${esc(CJ.updated)}；每日自動任務依政黨正式公告或兩家以上可靠媒體更新狀態，<b>某黨正式提名後，對決情境與勝率會自動重算</b>。</p>
+    <details><summary class="hint" style="cursor:pointer">異動紀錄（${CJ.history.length}）</summary><ul class="hint">${CJ.history.slice().reverse().map(h => `<li>${esc(h.date)}：${esc(h.change)}${h.source && h.source.startsWith("http") ? ` <a href="${esc(h.source)}" target="_blank" rel="noopener">來源</a>` : ""}</li>`).join("")}</ul></details>`;
+}
+
 // ---------- 全層級版圖與議員分析 ----------
 function renderLevels() {
   const ratio = (d, k, min = 0) => (d == null || k == null || d + k < min || d + k === 0) ? null : d / (d + k) * 100;
@@ -387,5 +410,5 @@ function renderCharts() {
 }
 
 renderMatchups(); renderTabs(); renderMap(); whatif();
-selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble(); renderLevels();
+selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble(); renderLevels(); renderCandidates();
 })();

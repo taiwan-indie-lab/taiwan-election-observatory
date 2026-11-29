@@ -208,19 +208,62 @@ def simulate(opp_effect, three_way=None):
         "county_dpp_prob": {k: round(v / N * 100, 1) for k, v in cty_win.items()},
     }
 
+# ---------- 對決情境：由候選人登錄檔自動產生 ----------
+def build_matchups():
+    """依 data/candidates.json 產生對決情境與發生機率。
+    - 某黨有 nominee → 只用 nominee；否則依 prior 正規化（排除 withdrawn）
+    - 藍白合機率 = coalition.unified_prob（status 為「合作確定」時 =1、「破局」時 =0）"""
+    p = D / "candidates.json"
+    if not p.exists():
+        return None
+    cj = json.loads(p.read_text(encoding="utf-8"))
+    def pool(party):
+        cs = [c for c in cj["parties"][party]["candidates"] if c["status"] != "withdrawn"]
+        nom = [c for c in cs if c["status"] == "nominee"]
+        cs = nom or cs
+        tot = sum(c.get("prior", 0) for c in cs) or 1
+        return [(c, (c.get("prior", 0) / tot) if not nom else 1 / len(nom)) for c in cs]
+    dpp = max(pool("DPP"), key=lambda x: x[1])[0]
+    kmt, tpp = pool("KMT"), pool("TPP")
+    co = cj["coalition"]
+    up = {"合作確定": 1.0, "破局": 0.0}.get(co.get("status"), co.get("unified_prob", 0.65))
+    tpp_lead = max(tpp, key=lambda x: x[1])[0] if tpp else None
+    leads = list(kmt)
+    for lc in co.get("lead_candidates", []):  # 白營人選也可能領銜藍白合
+        leads.append(({"name": lc["name"], "effect": lc.get("effect", 0)}, lc.get("weight", 0)))
+    ltot = sum(w for _, w in leads) or 1
+    out = []
+    for c, w in leads:
+        lk = w / ltot * up
+        if lk > 0.001:
+            out.append({"id": f"u_{c['name']}", "type": "藍白合", "label": f"{dpp['name']} vs {c['name']}（藍白合）", "dpp": dpp["name"],
+                        "opp": c["name"], "opp_effect": c.get("effect", 0), "likelihood": round(lk, 4), "note": c.get("note", "")})
+    if tpp_lead and up < 1:
+        for c, w in kmt:
+            lk = w * (1 - up)
+            if lk > 0.001:
+                out.append({"id": f"t_{c['name']}", "type": "三腳督", "label": f"{dpp['name']} vs {c['name']} vs {tpp_lead['name']}", "dpp": dpp["name"],
+                            "opp": c["name"], "opp_effect": c.get("effect", 0), "tpp_share": tpp_lead.get("vote_share", 15),
+                            "tpp_candidate": tpp_lead["name"], "likelihood": round(lk, 4), "note": "藍白合破局"})
+    out.sort(key=lambda m: (m["type"] != "藍白合", -m["likelihood"]))
+    return out
+
+MATCHUPS = build_matchups() or sc["matchups"]
+
 results = []
-for m in sc["matchups"]:
+for m in MATCHUPS:
     r = simulate(m["opp_effect"], m.get("tpp_share"))
-    r.update({"id": m["id"], "label": m["label"], "dpp": m["dpp"], "opp": m["opp"], "type": m["type"], "note": m.get("note", "")})
+    r.update({"id": m["id"], "label": m["label"], "dpp": m["dpp"], "opp": m["opp"], "type": m["type"], "note": m.get("note", ""),
+              "likelihood": m["likelihood"], "tpp_candidate": m.get("tpp_candidate")})
     results.append(r)
 
 # 綜合：依各情境發生機率加權
-blend = sum(r["dpp_win_prob"] * m["likelihood"] for r, m in zip(results, sc["matchups"])) / sum(m["likelihood"] for m in sc["matchups"])
+blend = sum(r["dpp_win_prob"] * m["likelihood"] for r, m in zip(results, MATCHUPS)) / sum(m["likelihood"] for m in MATCHUPS)
 
 out = {
     "generated": datetime.datetime.now().isoformat(timespec="seconds"),
     "as_of": sc["as_of"],
-    "model_version": "v1.3",
+    "model_version": "v1.4",
     "signals": signals,
     "overall_dpp_win_prob": round(blend, 1),
     "matchups": results,
@@ -229,9 +272,9 @@ out = {
         "components": c["_components"], "lean": round(c["_rel"], 2),
         "electorate_10k": round(c["_electorate"], 1),
         "margin2026": round(c["mayor2026"]["share"] - c["mayor2026"]["opp_share"], 2),
-        "median_dpp_by_matchup": {r["id"]: round((national_core - m["opp_effect"]) + c["_rel"], 1) for r, m in zip(results, sc["matchups"]) if r["type"] == "藍白合"},
+        "median_dpp_by_matchup": {r["id"]: round((national_core - m["opp_effect"]) + c["_rel"], 1) for r, m in zip(results, MATCHUPS) if r["type"] == "藍白合"},
         # 戰場指數：勝負越接近 50%、選舉人越多 → 越關鍵
-        "battleground": round((1 - abs(results[1]["county_dpp_prob"][c["id"]] - 50) / 50) * c["_electorate"], 1),
+        "battleground": round((1 - abs(results[0]["county_dpp_prob"][c["id"]] - 50) / 50) * c["_electorate"], 1),
     } for c in counties},
     "county_blend": sc["county_blend"],
     "demography": demo_out,

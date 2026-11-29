@@ -1,7 +1,7 @@
 {
-  "generated": "2026-11-29T17:23:53",
+  "generated": "2026-11-29T17:34:11",
   "as_of": "2026-11-29",
-  "model_version": "v1.3",
+  "model_version": "v1.4",
   "signals": {
     "fund": 47.94,
     "poll": 52.47,
@@ -18,7 +18,7 @@
     "local_council": 51.4,
     "cohort_drift": 0.04
   },
-  "overall_dpp_win_prob": 57.8,
+  "overall_dpp_win_prob": 58.1,
   "matchups": [
     {
       "dpp_win_prob": 37.4,
@@ -49,12 +49,14 @@
         "KIN": 0.0,
         "LIE": 0.0
       },
-      "id": "lai_chiang_unified",
+      "id": "u_蔣萬安",
       "label": "賴清德 vs 蔣萬安（藍白合）",
       "dpp": "賴清德",
       "opp": "蔣萬安",
       "type": "藍白合",
-      "note": "藍營初選民調領先、中間選民好感高；但剛連任台北市長，提前參選需面對『落跑』質疑"
+      "note": "藍營人選民調多居首；2026 以 53.7% 連任台北市長，提前參選需面對『未做滿任期』質疑",
+      "likelihood": 0.26,
+      "tpp_candidate": null
     },
     {
       "dpp_win_prob": 44.9,
@@ -85,12 +87,14 @@
         "KIN": 0.0,
         "LIE": 0.0
       },
-      "id": "lai_lu_unified",
+      "id": "u_盧秀燕",
       "label": "賴清德 vs 盧秀燕（藍白合）",
       "dpp": "賴清德",
       "opp": "盧秀燕",
       "type": "藍白合",
-      "note": "施政滿意度高，但台中接班失利削弱其『中台灣票倉』論述"
+      "note": "台中市長任期屆滿；台中接班失利削弱其中台灣論述",
+      "likelihood": 0.26,
+      "tpp_candidate": null
     },
     {
       "dpp_win_prob": 58.0,
@@ -121,12 +125,14 @@
         "KIN": 0.0,
         "LIE": 0.0
       },
-      "id": "lai_han_unified",
+      "id": "u_韓國瑜",
       "label": "賴清德 vs 韓國瑜（藍白合）",
       "dpp": "賴清德",
       "opp": "韓國瑜",
       "type": "藍白合",
-      "note": "深藍動員強，但2020敗選記憶與兩極化形象限制中間票"
+      "note": "立法院長；深藍動員強但中間選民接受度有限",
+      "likelihood": 0.0845,
+      "tpp_candidate": null
     },
     {
       "dpp_win_prob": 75.3,
@@ -157,84 +163,166 @@
         "KIN": 0.0,
         "LIE": 0.0
       },
-      "id": "lai_cheng_unified",
+      "id": "u_鄭麗文",
       "label": "賴清德 vs 鄭麗文（藍白合）",
       "dpp": "賴清德",
       "opp": "鄭麗文",
       "type": "藍白合",
-      "note": "黨主席但民調僅4–5%，九合一失利後黨內壓力大"
+      "note": "黨主席；民調 4–5%，九合一失利後黨內壓力大",
+      "likelihood": 0.0455,
+      "tpp_candidate": null
     },
     {
-      "dpp_win_prob": 81.5,
-      "dpp_two_party_median": 53.73,
-      "dpp_two_party_p10": 48.4,
-      "dpp_two_party_p90": 59.09,
+      "dpp_win_prob": 75.8,
+      "dpp_two_party_median": 52.9,
+      "dpp_two_party_p10": 47.59,
+      "dpp_two_party_p90": 58.25,
       "county_dpp_prob": {
-        "TPE": 59.6,
-        "NTPC": 70.2,
-        "KEE": 49.4,
-        "TYN": 52.8,
-        "YIL": 95.0,
-        "HSC": 56.1,
-        "HSZ": 14.7,
-        "MIA": 22.0,
-        "TXG": 72.0,
-        "CHA": 69.7,
-        "NAN": 35.6,
-        "YUN": 97.3,
-        "CYI": 89.1,
-        "CYQ": 99.5,
-        "TNN": 99.4,
-        "KHH": 97.0,
-        "PIF": 95.5,
-        "HUA": 0.4,
-        "TTT": 0.6,
-        "PEN": 76.8,
-        "KIN": 0.0,
-        "LIE": 0.0
-      },
-      "id": "lai_lu_huang_3way",
-      "label": "賴清德 vs 盧秀燕 vs 黃國昌",
-      "dpp": "賴清德",
-      "opp": "盧秀燕",
-      "type": "三腳督",
-      "note": "藍白合破局，民眾黨自推人選"
-    },
-    {
-      "dpp_win_prob": 75.4,
-      "dpp_two_party_median": 52.89,
-      "dpp_two_party_p10": 47.48,
-      "dpp_two_party_p90": 58.37,
-      "county_dpp_prob": {
-        "TPE": 52.9,
-        "NTPC": 64.1,
-        "KEE": 43.1,
-        "TYN": 46.5,
-        "YIL": 92.8,
-        "HSC": 50.1,
-        "HSZ": 11.4,
-        "MIA": 17.9,
-        "TXG": 65.8,
+        "TPE": 53.3,
+        "NTPC": 64.4,
+        "KEE": 43.3,
+        "TYN": 46.2,
+        "YIL": 93.2,
+        "HSC": 49.8,
+        "HSZ": 11.5,
+        "MIA": 17.6,
+        "TXG": 66.2,
         "CHA": 63.4,
         "NAN": 29.8,
-        "YUN": 96.0,
-        "CYI": 85.6,
+        "YUN": 96.2,
+        "CYI": 85.8,
         "CYQ": 99.2,
-        "TNN": 98.9,
-        "KHH": 95.6,
-        "PIF": 93.5,
-        "HUA": 0.3,
-        "TTT": 0.4,
-        "PEN": 71.0,
+        "TNN": 99.1,
+        "KHH": 95.8,
+        "PIF": 93.8,
+        "HUA": 0.2,
+        "TTT": 0.3,
+        "PEN": 71.8,
         "KIN": 0.0,
         "LIE": 0.0
       },
-      "id": "lai_chiang_huang_3way",
+      "id": "t_蔣萬安",
       "label": "賴清德 vs 蔣萬安 vs 黃國昌",
       "dpp": "賴清德",
       "opp": "蔣萬安",
       "type": "三腳督",
-      "note": "藍白合破局"
+      "note": "藍白合破局",
+      "likelihood": 0.14,
+      "tpp_candidate": "黃國昌"
+    },
+    {
+      "dpp_win_prob": 81.2,
+      "dpp_two_party_median": 53.72,
+      "dpp_two_party_p10": 48.29,
+      "dpp_two_party_p90": 59.2,
+      "county_dpp_prob": {
+        "TPE": 59.1,
+        "NTPC": 70.0,
+        "KEE": 49.6,
+        "TYN": 52.9,
+        "YIL": 94.7,
+        "HSC": 56.7,
+        "HSZ": 14.7,
+        "MIA": 22.2,
+        "TXG": 71.3,
+        "CHA": 69.2,
+        "NAN": 35.7,
+        "YUN": 97.2,
+        "CYI": 88.9,
+        "CYQ": 99.5,
+        "TNN": 99.3,
+        "KHH": 97.0,
+        "PIF": 95.2,
+        "HUA": 0.5,
+        "TTT": 0.5,
+        "PEN": 76.0,
+        "KIN": 0.0,
+        "LIE": 0.0
+      },
+      "id": "t_盧秀燕",
+      "label": "賴清德 vs 盧秀燕 vs 黃國昌",
+      "dpp": "賴清德",
+      "opp": "盧秀燕",
+      "type": "三腳督",
+      "note": "藍白合破局",
+      "likelihood": 0.14,
+      "tpp_candidate": "黃國昌"
+    },
+    {
+      "dpp_win_prob": 88.4,
+      "dpp_two_party_median": 54.97,
+      "dpp_two_party_p10": 49.63,
+      "dpp_two_party_p90": 60.53,
+      "county_dpp_prob": {
+        "TPE": 68.9,
+        "NTPC": 78.1,
+        "KEE": 59.3,
+        "TYN": 62.8,
+        "YIL": 97.2,
+        "HSC": 65.4,
+        "HSZ": 21.8,
+        "MIA": 30.2,
+        "TXG": 79.2,
+        "CHA": 77.6,
+        "NAN": 45.5,
+        "YUN": 98.5,
+        "CYI": 93.0,
+        "CYQ": 99.8,
+        "TNN": 99.7,
+        "KHH": 98.3,
+        "PIF": 97.4,
+        "HUA": 1.0,
+        "TTT": 1.1,
+        "PEN": 83.0,
+        "KIN": 0.0,
+        "LIE": 0.0
+      },
+      "id": "t_韓國瑜",
+      "label": "賴清德 vs 韓國瑜 vs 黃國昌",
+      "dpp": "賴清德",
+      "opp": "韓國瑜",
+      "type": "三腳督",
+      "note": "藍白合破局",
+      "likelihood": 0.0455,
+      "tpp_candidate": "黃國昌"
+    },
+    {
+      "dpp_win_prob": 95.2,
+      "dpp_two_party_median": 56.97,
+      "dpp_two_party_p10": 51.61,
+      "dpp_two_party_p90": 62.52,
+      "county_dpp_prob": {
+        "TPE": 81.4,
+        "NTPC": 88.2,
+        "KEE": 73.4,
+        "TYN": 76.4,
+        "YIL": 98.9,
+        "HSC": 78.8,
+        "HSZ": 34.7,
+        "MIA": 45.4,
+        "TXG": 88.9,
+        "CHA": 88.0,
+        "NAN": 60.7,
+        "YUN": 99.5,
+        "CYI": 96.9,
+        "CYQ": 100.0,
+        "TNN": 99.9,
+        "KHH": 99.4,
+        "PIF": 99.0,
+        "HUA": 2.6,
+        "TTT": 3.2,
+        "PEN": 91.3,
+        "KIN": 0.0,
+        "LIE": 0.0
+      },
+      "id": "t_鄭麗文",
+      "label": "賴清德 vs 鄭麗文 vs 黃國昌",
+      "dpp": "賴清德",
+      "opp": "鄭麗文",
+      "type": "三腳督",
+      "note": "藍白合破局",
+      "likelihood": 0.0245,
+      "tpp_candidate": "黃國昌"
     }
   ],
   "county_pvi": {
@@ -273,12 +361,12 @@
       "electorate_10k": 148.5,
       "margin2026": 8.03,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 46.8,
-        "lai_lu_unified": 47.5,
-        "lai_han_unified": 48.6,
-        "lai_cheng_unified": 50.3
+        "u_蔣萬安": 46.8,
+        "u_盧秀燕": 47.5,
+        "u_韓國瑜": 48.6,
+        "u_鄭麗文": 50.3
       },
-      "battleground": 83.2
+      "battleground": 67.4
     },
     "NTPC": {
       "components": {
@@ -291,12 +379,12 @@
       "electorate_10k": 215.6,
       "margin2026": 2.96,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 48.0,
-        "lai_lu_unified": 48.7,
-        "lai_han_unified": 49.8,
-        "lai_cheng_unified": 51.5
+        "u_蔣萬安": 48.0,
+        "u_盧秀燕": 48.7,
+        "u_韓國瑜": 49.8,
+        "u_鄭麗文": 51.5
       },
-      "battleground": 165.6
+      "battleground": 140.2
     },
     "KEE": {
       "components": {
@@ -308,12 +396,12 @@
       "electorate_10k": 18.9,
       "margin2026": 3.65,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 45.7,
-        "lai_lu_unified": 46.4,
-        "lai_han_unified": 47.5,
-        "lai_cheng_unified": 49.2
+        "u_蔣萬安": 45.7,
+        "u_盧秀燕": 46.4,
+        "u_韓國瑜": 47.5,
+        "u_鄭麗文": 49.2
       },
-      "battleground": 7.7
+      "battleground": 6.0
     },
     "TYN": {
       "components": {
@@ -326,12 +414,12 @@
       "electorate_10k": 116.9,
       "margin2026": 11.36,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 46.0,
-        "lai_lu_unified": 46.7,
-        "lai_han_unified": 47.8,
-        "lai_cheng_unified": 49.5
+        "u_蔣萬安": 46.0,
+        "u_盧秀燕": 46.7,
+        "u_韓國瑜": 47.8,
+        "u_鄭麗文": 49.5
       },
-      "battleground": 53.5
+      "battleground": 41.4
     },
     "YIL": {
       "components": {
@@ -344,12 +432,12 @@
       "electorate_10k": 24.5,
       "margin2026": 9.41,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 52.9,
-        "lai_lu_unified": 53.6,
-        "lai_han_unified": 54.7,
-        "lai_cheng_unified": 56.4
+        "u_蔣萬安": 52.9,
+        "u_盧秀燕": 53.6,
+        "u_韓國瑜": 54.7,
+        "u_鄭麗文": 56.4
       },
-      "battleground": 10.3
+      "battleground": 12.3
     },
     "HSC": {
       "components": {
@@ -362,12 +450,12 @@
       "electorate_10k": 23.9,
       "margin2026": 17.74,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 46.4,
-        "lai_lu_unified": 47.1,
-        "lai_han_unified": 48.2,
-        "lai_cheng_unified": 49.9
+        "u_蔣萬安": 46.4,
+        "u_盧秀燕": 47.1,
+        "u_韓國瑜": 48.2,
+        "u_鄭麗文": 49.9
       },
-      "battleground": 11.8
+      "battleground": 9.5
     },
     "HSZ": {
       "components": {
@@ -380,12 +468,12 @@
       "electorate_10k": 31.7,
       "margin2026": 16.97,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 41.2,
-        "lai_lu_unified": 41.9,
-        "lai_han_unified": 43.0,
-        "lai_cheng_unified": 44.7
+        "u_蔣萬安": 41.2,
+        "u_盧秀燕": 41.9,
+        "u_韓國瑜": 43.0,
+        "u_鄭麗文": 44.7
       },
-      "battleground": 1.8
+      "battleground": 1.2
     },
     "MIA": {
       "components": {
@@ -398,12 +486,12 @@
       "electorate_10k": 28.6,
       "margin2026": 24.42,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 42.4,
-        "lai_lu_unified": 43.1,
-        "lai_han_unified": 44.2,
-        "lai_cheng_unified": 45.9
+        "u_蔣萬安": 42.4,
+        "u_盧秀燕": 43.1,
+        "u_韓國瑜": 44.2,
+        "u_鄭麗文": 45.9
       },
-      "battleground": 3.0
+      "battleground": 2.1
     },
     "TXG": {
       "components": {
@@ -416,12 +504,12 @@
       "electorate_10k": 155.0,
       "margin2026": 2.29,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 48.2,
-        "lai_lu_unified": 48.9,
-        "lai_han_unified": 50.0,
-        "lai_cheng_unified": 51.7
+        "u_蔣萬安": 48.2,
+        "u_盧秀燕": 48.9,
+        "u_韓國瑜": 50.0,
+        "u_鄭麗文": 51.7
       },
-      "battleground": 123.7
+      "battleground": 106.0
     },
     "CHA": {
       "components": {
@@ -434,12 +522,12 @@
       "electorate_10k": 66.7,
       "margin2026": 5.45,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 47.9,
-        "lai_lu_unified": 48.6,
-        "lai_han_unified": 49.7,
-        "lai_cheng_unified": 51.4
+        "u_蔣萬安": 47.9,
+        "u_盧秀燕": 48.6,
+        "u_韓國瑜": 49.7,
+        "u_鄭麗文": 51.4
       },
-      "battleground": 49.2
+      "battleground": 42.2
     },
     "NAN": {
       "components": {
@@ -452,12 +540,12 @@
       "electorate_10k": 27.0,
       "margin2026": 25.0,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 44.1,
-        "lai_lu_unified": 44.8,
-        "lai_han_unified": 45.9,
-        "lai_cheng_unified": 47.6
+        "u_蔣萬安": 44.1,
+        "u_盧秀燕": 44.8,
+        "u_韓國瑜": 45.9,
+        "u_鄭麗文": 47.6
       },
-      "battleground": 6.2
+      "battleground": 4.6
     },
     "YUN": {
       "components": {
@@ -470,12 +558,12 @@
       "electorate_10k": 36.9,
       "margin2026": 0.05,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 54.2,
-        "lai_lu_unified": 54.9,
-        "lai_han_unified": 56.0,
-        "lai_cheng_unified": 57.7
+        "u_蔣萬安": 54.2,
+        "u_盧秀燕": 54.9,
+        "u_韓國瑜": 56.0,
+        "u_鄭麗文": 57.7
       },
-      "battleground": 10.0
+      "battleground": 12.0
     },
     "CYI": {
       "components": {
@@ -487,12 +575,12 @@
       "electorate_10k": 13.3,
       "margin2026": 11.03,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 51.1,
-        "lai_lu_unified": 51.8,
-        "lai_han_unified": 52.9,
-        "lai_cheng_unified": 54.6
+        "u_蔣萬安": 51.1,
+        "u_盧秀燕": 51.8,
+        "u_韓國瑜": 52.9,
+        "u_鄭麗文": 54.6
       },
-      "battleground": 9.3
+      "battleground": 10.7
     },
     "CYQ": {
       "components": {
@@ -505,12 +593,12 @@
       "electorate_10k": 26.5,
       "margin2026": 11.74,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 57.0,
-        "lai_lu_unified": 57.7,
-        "lai_han_unified": 58.8,
-        "lai_cheng_unified": 60.5
+        "u_蔣萬安": 57.0,
+        "u_盧秀燕": 57.7,
+        "u_韓國瑜": 58.8,
+        "u_鄭麗文": 60.5
       },
-      "battleground": 2.1
+      "battleground": 2.8
     },
     "TNN": {
       "components": {
@@ -523,12 +611,12 @@
       "electorate_10k": 98.0,
       "margin2026": 7.79,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 56.7,
-        "lai_lu_unified": 57.4,
-        "lai_han_unified": 58.5,
-        "lai_cheng_unified": 60.2
+        "u_蔣萬安": 56.7,
+        "u_盧秀燕": 57.4,
+        "u_韓國瑜": 58.5,
+        "u_鄭麗文": 60.2
       },
-      "battleground": 8.8
+      "battleground": 11.6
     },
     "KHH": {
       "components": {
@@ -541,12 +629,12 @@
       "electorate_10k": 145.2,
       "margin2026": 7.11,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 53.8,
-        "lai_lu_unified": 54.5,
-        "lai_han_unified": 55.6,
-        "lai_cheng_unified": 57.3
+        "u_蔣萬安": 53.8,
+        "u_盧秀燕": 54.5,
+        "u_韓國瑜": 55.6,
+        "u_鄭麗文": 57.3
       },
-      "battleground": 43.3
+      "battleground": 53.7
     },
     "PIF": {
       "components": {
@@ -559,12 +647,12 @@
       "electorate_10k": 44.2,
       "margin2026": 22.92,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 53.1,
-        "lai_lu_unified": 53.8,
-        "lai_han_unified": 54.9,
-        "lai_cheng_unified": 56.6
+        "u_蔣萬安": 53.1,
+        "u_盧秀燕": 53.8,
+        "u_韓國瑜": 54.9,
+        "u_鄭麗文": 56.6
       },
-      "battleground": 17.5
+      "battleground": 21.1
     },
     "HUA": {
       "components": {
@@ -576,10 +664,10 @@
       "electorate_10k": 17.1,
       "margin2026": 0.21,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 34.3,
-        "lai_lu_unified": 35.0,
-        "lai_han_unified": 36.1,
-        "lai_cheng_unified": 37.8
+        "u_蔣萬安": 34.3,
+        "u_盧秀燕": 35.0,
+        "u_韓國瑜": 36.1,
+        "u_鄭麗文": 37.8
       },
       "battleground": 0.0
     },
@@ -594,10 +682,10 @@
       "electorate_10k": 11.3,
       "margin2026": 24.96,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 34.8,
-        "lai_lu_unified": 35.5,
-        "lai_han_unified": 36.6,
-        "lai_cheng_unified": 38.3
+        "u_蔣萬安": 34.8,
+        "u_盧秀燕": 35.5,
+        "u_韓國瑜": 36.6,
+        "u_鄭麗文": 38.3
       },
       "battleground": 0.0
     },
@@ -612,12 +700,12 @@
       "electorate_10k": 5.1,
       "margin2026": 10.9,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 48.8,
-        "lai_lu_unified": 49.5,
-        "lai_han_unified": 50.6,
-        "lai_cheng_unified": 52.3
+        "u_蔣萬安": 48.8,
+        "u_盧秀燕": 49.5,
+        "u_韓國瑜": 50.6,
+        "u_鄭麗文": 52.3
       },
-      "battleground": 4.7
+      "battleground": 4.0
     },
     "KIN": {
       "components": {
@@ -628,10 +716,10 @@
       "electorate_10k": 4.6,
       "margin2026": 34.23,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 23.2,
-        "lai_lu_unified": 23.9,
-        "lai_han_unified": 25.0,
-        "lai_cheng_unified": 26.7
+        "u_蔣萬安": 23.2,
+        "u_盧秀燕": 23.9,
+        "u_韓國瑜": 25.0,
+        "u_鄭麗文": 26.7
       },
       "battleground": 0.0
     },
@@ -645,10 +733,10 @@
       "electorate_10k": 0.8,
       "margin2026": 16.66,
       "median_dpp_by_matchup": {
-        "lai_chiang_unified": 21.6,
-        "lai_lu_unified": 22.3,
-        "lai_han_unified": 23.4,
-        "lai_cheng_unified": 25.1
+        "u_蔣萬安": 21.6,
+        "u_盧秀燕": 22.3,
+        "u_韓國瑜": 23.4,
+        "u_鄭麗文": 25.1
       },
       "battleground": 0.0
     }

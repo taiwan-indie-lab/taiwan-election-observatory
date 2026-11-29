@@ -9,10 +9,18 @@ for _s in (sys.stdout, sys.stderr):
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 D = ROOT / "data"
 bundle = {}
-for name in ("counties", "polls", "scenarios", "forecast", "ai_views", "sources", "schedule", "pollster_track", "demographics"):
+for name in ("counties", "polls", "scenarios", "forecast", "ai_views", "sources", "schedule", "pollster_track", "demographics", "candidates"):
     p = D / f"{name}.json"
     bundle[name] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 bundle["built"] = datetime.datetime.now().isoformat(timespec="minutes")
 out = ROOT / "site" / "data.js"
 out.write_text("window.DATA = " + json.dumps(bundle, ensure_ascii=False) + ";\n", encoding="utf-8")
 print(f"wrote {out} ({out.stat().st_size // 1024} KB)")
+
+# 快取破壞：index.html 引用的 css/js 加上版本號，部署後訪客會立刻載入新版
+import re
+idx = ROOT / "site" / "index.html"
+ver = datetime.datetime.now().strftime("%Y%m%d%H%M")
+html = idx.read_text(encoding="utf-8")
+html = re.sub(r'(src|href)="((?:geo/)?[\w.-]+\.(?:js|css))(?:\?v=\d+)?"', lambda m: f'{m.group(1)}="{m.group(2)}?v={ver}"', html)
+idx.write_text(html, encoding="utf-8")
