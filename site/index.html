@@ -8,14 +8,14 @@
   // 主題：使用者選擇優先（localStorage），否則預設淺色
   document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
 </script>
-<link rel="stylesheet" href="style.css?v=20261129184025">
+<link rel="stylesheet" href="style.css?v=20261129231123">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <div class="brand">台灣選舉觀測站 <span class="tag">2028 預測 v1.6</span> <button class="theme-btn" id="theme-btn" type="button"></button></div>
     <nav>
-      <a href="#forecast">2028 預測</a><a href="#candidates">候選人</a><a href="#legis">立委</a><a href="#map">縣市版圖</a><a href="#voters">選民結構</a><a href="#local">九合一結果</a><a href="#polls">民調</a><a href="#cross">交叉比對</a><a href="#ai">AI 觀點</a><a href="#method">方法與更新</a>
+      <a href="#forecast">2028 預測</a><a href="#candidates">候選人</a><a href="#legis">立委</a><a href="#map">縣市版圖</a><a href="#voters">選民結構</a><a href="#local">九合一結果</a><a href="#polls">民調</a><a href="#academic">學術分析</a><a href="#cross">交叉比對</a><a href="#ai">AI 觀點</a><a href="#method">方法與更新</a>
     </nav>
   </div>
 </header>
@@ -118,8 +118,21 @@
     <div class="panel" id="track"></div>
   </section>
 
+  <section id="academic">
+    <h2>學術分析：政大選研中心 × 世新大學</h2>
+    <p class="hint">民調看的是「現在投誰」，學術長期追蹤看的是「選民是誰」。政大選研中心從 1992 年起每年追蹤政黨認同、台灣人認同與統獨立場；世新大學民調中心則用 2026 縣市長選舉的實際開票檢驗準確度。</p>
+    <div class="kpis kpis4" id="acad-kpis"></div>
+    <div class="panel"><h3>政黨認同趨勢（2016 → 2026.06）</h3><div id="acad-pid"></div></div>
+    <div class="two">
+      <div class="panel"><h3>台灣人／中國人認同</h3><div id="acad-id"></div></div>
+      <div class="panel"><h3>統獨立場（合併為三類）</h3><div id="acad-tondu"></div></div>
+    </div>
+    <div class="panel"><h3>政黨認同能預測總統大選嗎？歷屆回測</h3><div id="acad-bt"></div></div>
+    <div class="panel"><h3>世新大學民調：2026 實際開票檢驗</h3><div id="acad-shu"></div></div>
+  </section>
+
   <section id="cross">
-    <h2>交叉比對：四個訊號</h2>
+    <h2>交叉比對：五個訊號</h2>
     <p class="hint">每個訊號都換算成「賴清德在綠 vs 藍白合中的二黨得票率」，50% 為勝負線。</p>
     <div id="signals" class="panel"></div>
     <h3>國內外分析觀點</h3>
@@ -153,9 +166,9 @@
   </section>
 </main>
 <footer class="wrap foot">資料：中選會、各民調機構、媒體與智庫公開報導 · 分析：Claude（Anthropic）· 交叉驗證：Gemini（Google，待啟用）</footer>
-<script src="geo/taiwan.js?v=20261129184025"></script>
-<script src="charts.js?v=20261129184025"></script>
-<script src="data.js?v=20261129184025"></script>
-<script src="app.js?v=20261129184025"></script>
+<script src="geo/taiwan.js?v=20261129231123"></script>
+<script src="charts.js?v=20261129231123"></script>
+<script src="data.js?v=20261129231123"></script>
+<script src="app.js?v=20261129231123"></script>
 </body>
 </html>

@@ -221,3 +221,8 @@ tr.ai-row td{background:color-mix(in srgb,var(--accent) 7%,transparent)}
 
 .two.pt-charts{grid-template-columns:1fr;margin:8px 0 12px;gap:22px}.pt-charts h4{margin:0 0 6px;font-size:14px}
 .pt-table{margin:6px 0 10px}.pt-table summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0}
+
+.chart .col:hover{fill:var(--line);opacity:.35}
+
+.two>*{min-width:0}
+#appr-list table{display:block;overflow-x:auto}

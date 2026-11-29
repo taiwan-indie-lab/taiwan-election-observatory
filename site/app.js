@@ -32,7 +32,7 @@ const mu = () => F.matchups.find(m => m.id === sel);
 $("#asof").textContent = F.as_of;
 $("#built").textContent = D.built.replace("T", " ");
 const ov = F.overall_dpp_win_prob;
-const lean = ov >= 65 ? "賴清德明顯占優" : ov >= 55 ? "略偏賴清德連任" : ov > 45 ? "五五波" : ov > 35 ? "略偏在野" : "在野明顯占優";
+const lean = ov >= 70 ? "賴清德明顯占優" : ov >= 55 ? "賴清德略占優勢" : ov > 45 ? "五五波" : ov > 35 ? "略偏在野" : "在野明顯占優";
 $("#hero-line").textContent = lean;
 const U = F.matchups.filter(m => m.type === "藍白合"), T3 = F.matchups.filter(m => m.type === "三腳督");
 const top2 = [...U].sort((a, b) => b.likelihood - a.likelihood).slice(0, 2).map(m => m.dpp_win_prob).sort((a, b) => a - b);
@@ -78,10 +78,11 @@ function whatif() {
   const tp = (d, k, t) => (d + t * toD) / (d + t * toD + k + t * toOpp) * 100;
   const fund = tp(P24.DPP, P24.KMT, P24.TPP);
   const appr = 50 + D.scenarios.approval_slope * (S.appr - 50);
-  const pollW = F.signals.weights.poll / (F.signals.weights.fund + F.signals.weights.poll + F.signals.weights.appr + F.signals.weights.local) * (SW.fund + SW.poll + SW.appr + SW.local);
-  const w = { fund: SW.fund, poll: pollW, appr: SW.appr, local: S.local };
-  const W = w.fund + w.poll + w.appr + w.local;
-  const core = (w.fund * fund + w.poll * F.signals.poll + w.appr * appr + w.local * F.signals.local) / W - S.cand;
+  const FW = F.signals.weights, sumF = FW.fund + FW.poll + FW.appr + FW.local + (FW.acad || 0);
+  const pollW = FW.poll / sumF * (SW.fund + SW.poll + SW.appr + SW.local + (SW.acad || 0));
+  const w = { fund: SW.fund, poll: pollW, appr: SW.appr, local: S.local, acad: SW.acad || 0 };
+  const W = w.fund + w.poll + w.appr + w.local + w.acad;
+  const core = (w.fund * fund + w.poll * F.signals.poll + w.appr * appr + w.local * F.signals.local + w.acad * (F.signals.acad || 50)) / W - S.cand;
   const p = Phi((core - 50) / D.scenarios.national_sd) * 100;
   $("#o-trans").textContent = `${S.trans}%`; $("#o-appr").textContent = `${S.appr}%`;
   $("#o-cand").textContent = `${S.cand > 0 ? "+" : ""}${S.cand.toFixed(1)}`; $("#o-local").textContent = S.local.toFixed(2);
@@ -329,14 +330,14 @@ $("#appr-list").innerHTML = `<table><tr><th>機構</th><th>時間</th><th>指標
   <p class="hint">⚠ 九合一選後尚無新的 2028 對決民調；首批選後民調出爐後模型會明顯更新。</p>`;
 
 // ---------- signals ----------
-const SN = { fund: "結構基本盤", poll: "對決民調", appr: "執政評價", local: "2026 地方選舉" };
+const SN = { fund: "結構基本盤", poll: "對決民調", appr: "執政評價", local: "2026 地方選舉", acad: "學術：政大政黨認同" };
 const sigRow = (name, v, w, core) => {
   const pos = Math.max(0, Math.min(100, (v - 40) / 20 * 100));
   return `<div class="sig ${core ? "core" : ""}"><span>${name}${w != null ? `<br><small style="color:var(--muted)">權重 ${Math.round(w * 100)}%</small>` : ""}</span>
     <div class="track"><div class="c"></div><div class="m" style="left:${pos}%"></div></div><span class="val">${fmt(v, 1)}% ${v >= 50 ? "綠優" : "藍優"}</span></div>`;
 };
 $("#signals").innerHTML = Object.keys(SN).map(k => sigRow(SN[k], F.signals[k], F.signals.weights[k])).join("") + sigRow("加權核心估計", F.signals.core_dpp_two_party, null, true)
-  + `<p class="hint">刻度：40%（左，藍大優）— 50% — 60%（右，綠大優）。基本盤偏藍、其他三項偏綠，彼此拉扯使核心估計落在勝負線附近，這正是 2028 難以預測的原因。</p>`;
+  + `<p class="hint">刻度：40%（左，藍大優）— 50% — 60%（右，綠大優）。基本盤偏藍、其他訊號偏綠，彼此拉扯使核心估計落在勝負線附近，這正是 2028 難以預測的原因。學術訊號雜訊大（歷屆回測誤差標準差約 5 點），所以權重最低；它的推導見「學術分析」。</p>`;
 const CAT = { official: "官方", poll: "民調", media: "國內媒體", thinktank: "智庫／學術", foreign: "國外媒體" };
 $("#source-cards").innerHTML = D.sources.items.filter(s => ["thinktank", "foreign", "poll"].includes(s.category)).map(s => `<div class="card"><div class="k">${CAT[s.category]}</div><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a><p>${esc(s.stance)}</p></div>`).join("");
 $("#sources").innerHTML = D.sources.items.map(s => `<li>[${CAT[s.category]}] <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></li>`).join("");
@@ -509,6 +510,34 @@ function renderCharts() {
   });
 }
 
+// ---------- 學術分析 ----------
+function renderAcademic() {
+  const A = D.academic; if (!A) return;
+  const N = A.nccu, ys = N.years, last = ys.length - 1, ad = F.signals.acad_detail;
+  const NC = DARK ? ["#d95926", "#9085e9", "#c98500"] : ["#eb6834", "#6250d6", "#eda100"];
+  const sum = (...ks) => ys.map((_, i) => +ks.reduce((a, k) => a + N.tondu[k][i], 0).toFixed(1));
+  const sq = sum("decide_later", "status_quo_forever");
+  $("#acad-kpis").innerHTML = [
+    [`${fmt(N.party.DPP[last] - N.party.KMT[last], 1)} 點`, `綠減藍政黨認同差（${ys[last]}，2020 以來最大）`],
+    [`${fmt(N.identity.taiwanese[last], 1)}%`, "自認「台灣人」"],
+    [`${fmt(sq[last], 1)}%`, "主張維持現狀（再決定＋永遠）"],
+    [`${fmt(F.signals.acad, 1)}%`, `學術訊號：綠營二黨得票（權重 ${Math.round(F.signals.weights.acad * 100)}%）`],
+  ].map(([v, l]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+  CH.lines($("#acad-pid"), { xs: ys, series: [["DPP", "民進黨", PC.DPP], ["KMT", "國民黨", PC.KMT], ["TPP", "民眾黨", PC.TPP], ["neutral", "中立無反應", PC.IND]].map(([k, n, c]) => ({ name: n, color: c, values: N.party[k] })), max: 60,
+    note: `資料：<a href="${esc(N.url)}" target="_blank" rel="noopener">政大選研中心</a>（每年合併數萬份電訪，2026.06 為上半年）。民眾黨認同從 2023 的 14.3% 降到 8.8%；民進黨 33.8% 對國民黨 21.0%，差距回到 2020 蔡英文連任那年的水準。但超過三分之一選民沒有政黨傾向，他們才決定 2028。` });
+  CH.lines($("#acad-id"), { xs: ys, series: [["taiwanese", "台灣人", NC[0]], ["both", "都是", NC[1]], ["chinese", "中國人", NC[2]]].map(([k, n, c]) => ({ name: n, color: c, values: N.identity[k] })), max: 70,
+    note: "台灣人認同自 2020 起穩定在六成以上，中國人認同 2.5%。認同結構幾乎不動，代表 2028 的勝負不在認同，而在執政評價、候選人與藍白是否整合。" });
+  CH.lines($("#acad-tondu"), { xs: ys, series: [["維持現狀", sq, NC[1]], ["偏向獨立", sum("lean_indep", "indep_asap"), NC[0]], ["偏向統一", sum("unify_asap", "lean_unify"), NC[2]]].map(([n, v, c]) => ({ name: n, color: c, values: v })), max: 70,
+    note: "維持現狀佔六成，其中「永遠維持現狀」從 2018 的 24% 升到 34.4%，已超過「再決定」。統獨議題對兩大黨都難以動員新選民。" });
+  const rows = ad.backtest.map(r => `<tr><td>${r.election}</td><td>${r.pid_year}</td><td>${fmt(r.pid_2p, 1)}%</td><td>${fmt(r.actual_2p, 1)}%</td><td>${r.resid > 0 ? "+" : ""}${fmt(r.resid, 1)}</td></tr>`).join("");
+  $("#acad-bt").innerHTML = `<div class="table-scroll"><table><tr><th>總統大選</th><th>用哪年認同</th><th>認同換算綠營二黨</th><th>實際綠營二黨</th><th>實際 − 換算</th></tr>${rows}</table></div>
+    <p class="hint">換算方式：民眾黨認同者 22% 投綠、62% 投藍白合（與模型相同）。過去五次平均「實際比認同換算高 ${fmt(ad.range.equal_weight - ad.raw, 1)} 點」，但 2024 有民眾黨後反而低 4.8 點，誤差標準差 ${fmt(ad.sd, 1)} 點，雜訊很大。</p>
+    <p class="hint">模型做法：近期選舉權重較高（半衰期 8 年），校正值 ${ad.offset > 0 ? "+" : ""}${fmt(ad.offset, 2)} 點，${ys[last]} 認同換算 ${fmt(ad.raw, 1)}% → 學術訊號 <b>${fmt(F.signals.acad, 1)}%</b>。敏感度：五屆等權 ${fmt(ad.range.equal_weight, 1)}%、只看 2024 ${fmt(ad.range.only_2024, 1)}%。不同做法會讓賴清德整體勝率相差約 8 個百分點，所以這個訊號只給低權重。</p>`;
+  const sh = A.shih_hsin, r = (D.pollster_track.ratings || []).find(x => x.pollster === "世新大學");
+  $("#acad-shu").innerHTML = (r ? `<div class="kpis kpis4">${[[r.grade + " 級", "本站評分"], [`${fmt(r.mae, 1)} 點`, `平均誤差（${r.n} 筆）`], [`${r.bias_dpp > 0 ? "+" : ""}${fmt(r.bias_dpp, 1)} 點`, "綠營偏差（負＝低估民進黨）"], [r.winner_hit, "勝負命中"]].map(([v, l]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("")}</div>` : "")
+    + `<p>${esc(sh.summary)}</p><p class="hint">${esc(sh.caveat)} 完整評分見「民調追蹤」中的機構排名。</p>`;
+}
+
 renderMatchups(); renderTabs(); renderMap(); whatif();
-selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble(); renderLevels(); renderCandidates(); renderLegis();
+selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble(); renderLevels(); renderCandidates(); renderLegis(); renderAcademic();
 })();

@@ -8,13 +8,13 @@
    "model_version": "v1.6",
    "forecasters": {
     "Claude 模型": {
-     "p_dpp": 58.1,
-     "dpp_two_party": 49.87,
-     "dpp_seats": 59.0,
-     "p_dpp_majority": 57.2
+     "p_dpp": 66.5,
+     "dpp_two_party": 50.78,
+     "dpp_seats": 61.0,
+     "p_dpp_majority": 66.5
     },
     "Claude 判讀": {
-     "p_dpp": 58.1
+     "p_dpp": 66.5
     },
     "Gemini": {
      "p_dpp": 65,

@@ -105,6 +105,28 @@ window.Charts = (() => {
     bindTips(host, ".bar", i => `<b>${esc(marks[i].g.label)}</b><br>${esc(marks[i].s.name)}：${f1(marks[i].v)}${unit}`);
   }
 
+  // 折線趨勢：xs = 標籤；series = [{name, color, values:[...]}]（null 表示無資料）；最後一點直接標數值
+  function lines(host, { xs, series, max, min = 0, unit = "%", note, height = 260 }) {
+    const W = 640, H = height, L = 40, R = 92, T = 14, B = 30;
+    const all = series.flatMap(s => s.values).filter(v => v != null);
+    max = max || Math.ceil(Math.max(...all) * 1.1 / 10) * 10;
+    const X = i => L + i / (xs.length - 1) * (W - L - R), Y = v => T + (1 - (v - min) / (max - min)) * (H - T - B);
+    const step = (max - min) / 4, yt = [0, 1, 2, 3, 4].map(k => min + k * step);
+    const ends = series.map(s => { const i = s.values.map(v => v != null).lastIndexOf(true); return { s, i, y: Y(s.values[i]) }; }).sort((a, b) => a.y - b.y);
+    for (let k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 13) ends[k].y = ends[k - 1].y + 13;
+    host.innerHTML = `<div class="chart-legend">${series.map(s => `<span><i class="dot" style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>
+    <svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="趨勢折線圖">
+      ${yt.map(t => `<line x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}" class="grid"/><text x="${L - 6}" y="${Y(t) + 4}" class="tick end">${Math.round(t)}</text>`).join("")}
+      ${xs.map((x, i) => `<text x="${X(i)}" y="${H - B + 16}" class="tick">${esc(x)}</text>`).join("")}
+      ${series.map(s => { let d = "", pen = false; s.values.forEach((v, i) => { if (v == null) { pen = false; return; } d += `${pen ? "L" : "M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`; pen = true; });
+        return `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`
+          + s.values.map((v, i) => v == null ? "" : `<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="${s.color}" stroke="var(--panel)" stroke-width="1.5"/>`).join(""); }).join("")}
+      ${ends.map(e => `<text x="${W - R + 8}" y="${e.y + 4}" class="pl">${esc(e.s.name)} ${f1(e.s.values[e.i])}</text>`).join("")}
+      ${xs.map((x, i) => `<rect x="${X(i) - (W - L - R) / (xs.length - 1) / 2}" y="${T}" width="${(W - L - R) / (xs.length - 1)}" height="${H - T - B}" class="hit col"/>`).join("")}
+    </svg>${note ? `<p class="hint">${note}</p>` : ""}`;
+    bindTips(host, ".col", i => `<b>${esc(xs[i])}</b>` + series.map(s => s.values[i] == null ? "" : `<br><i class="dot" style="background:${s.color}"></i> ${esc(s.name)}：${f1(s.values[i])}${unit}`).join(""));
+  }
+
   // 熱度矩陣：rows = [{label, cells:[{v, text, tip}]}]，cols = 欄名；color(v) 決定底色
   function matrix(host, { rows, cols, color, textColor, note }) {
     host.innerHTML = `<div class="table-scroll"><table class="mtx"><thead><tr><th></th>${cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>
@@ -201,5 +223,5 @@ window.Charts = (() => {
     bindTips(host, ".bub", i => pts[i].tip || esc(pts[i].label));
   }
 
-  return { donut, dumbbell, scatter, bars, matrix, hemicycle, histogram, rankBars, biasMap };
+  return { donut, dumbbell, scatter, bars, lines, matrix, hemicycle, histogram, rankBars, biasMap };
 })();

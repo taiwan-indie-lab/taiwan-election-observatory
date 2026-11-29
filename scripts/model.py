@@ -99,14 +99,34 @@ sig_local_mayor = L["DPP"] / (L["DPP"] + L["KMT"]) * 100
 sig_local_council = _cv["DPP"] / (_cv["DPP"] + _cv["KMT"]) * 100
 sig_local = (sig_local_mayor + sig_local_council) / 2  # 縣市長（候選人效應大）與議員（政黨對決）各半
 
+# ---------- 訊號 5：學術（政大選研中心政黨認同，以歷屆總統大選回測校正） ----------
+ACAD = load("academic.json")["nccu"]
+def _pid2p(d, k, t):
+    return (d + t * T["to_dpp"]) / (d + t * T["to_dpp"] + k + t * T["to_opp"]) * 100
+_bt = ACAD["backtest"]["rows"]
+for r in _bt:
+    r["pid_2p"] = round(_pid2p(r["DPP"], r["KMT"], r["TPP"]), 2)
+    r["resid"] = round(r["actual_2p"] - r["pid_2p"], 2)
+# 近期權重較高（半衰期 2 屆＝8 年）：2024 起有民眾黨，選民結構與過去不同
+_last = max(r["election"] for r in _bt)
+_w = [0.5 ** ((_last - r["election"]) / 8) for r in _bt]
+acad_offset = sum(w * r["resid"] for w, r in zip(_w, _bt)) / sum(_w)
+acad_offset_equal = statistics.mean(r["resid"] for r in _bt)
+acad_sd = statistics.stdev(r["resid"] for r in _bt)
+_pp = ACAD["party"]
+acad_raw = _pid2p(_pp["DPP"][-1], _pp["KMT"][-1], _pp["TPP"][-1] or 0)
+sig_acad = acad_raw + acad_offset
+acad_range = {"equal_weight": round(acad_raw + acad_offset_equal, 2), "recency": round(sig_acad, 2), "only_2024": round(acad_raw + _bt[-1]["resid"], 2)}
+
 wts = dict(sc["signal_weights"])
 wts["poll"] *= poll_weight_scale
 S = sum(wts.values())
-national_core = (wts["fund"] * sig_fund + wts["poll"] * sig_poll + wts["appr"] * sig_appr + wts["local"] * sig_local) / S
+national_core = (wts["fund"] * sig_fund + wts["poll"] * sig_poll + wts["appr"] * sig_appr + wts["local"] * sig_local + wts.get("acad", 0) * sig_acad) / S
 
 signals = {
     "fund": round(sig_fund, 2), "poll": round(sig_poll, 2),
-    "appr": round(sig_appr, 2), "local": round(sig_local, 2),
+    "appr": round(sig_appr, 2), "local": round(sig_local, 2), "acad": round(sig_acad, 2),
+    "acad_detail": {"raw": round(acad_raw, 2), "offset": round(acad_offset, 2), "sd": round(acad_sd, 2), "range": acad_range, "as_of": ACAD["years"][-1], "backtest": _bt},
     "weights": {k: round(v / S, 3) for k, v in wts.items()},
     "core_dpp_two_party": round(national_core, 2),
     "local_mayor": round(sig_local_mayor, 2), "local_council": round(sig_local_council, 2),

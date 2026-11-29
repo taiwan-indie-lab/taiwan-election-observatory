@@ -1,5 +1,5 @@
 {
- "_note": "選民結構資料。verified=已在公開報導/官方發布中查到；approx=依過往官方調查與趨勢的近似值，待以 data.gov.tw 開放資料覆核（每日任務會逐步補正）。 客家比例 22 縣市已改為客委會 110 年調查官方數字；原住民比例花蓮、屏東、台東為內政部 114 年底官方數字。",
+ "_note": "選民結構資料。verified=已在公開報導/官方發布中查到；approx=依過往官方調查與趨勢的近似值，待以 data.gov.tw 開放資料覆核（每日任務會逐步補正）。 高齡比例 22 縣市為內政部戶政司 114 年 12 月底村里單一年齡人口（ODRP014）加總之官方數字；客家比例 22 縣市已改為客委會 110 年調查官方數字；原住民比例花蓮、屏東、台東為內政部 114 年底官方數字。",
  "county": {
   "TPE": {
    "age65": 24.18,
@@ -11,15 +11,16 @@
    ]
   },
   "NTPC": {
-   "age65": 20.5,
+   "age65": 19.95,
    "hakka": 16.7,
    "indigenous": 1.4,
    "v": [
+    "age65",
     "hakka"
    ]
   },
   "KEE": {
-   "age65": 23.0,
+   "age65": 22.28,
    "hakka": 12.5,
    "indigenous": 2.6,
    "v": [
@@ -28,7 +29,7 @@
    ]
   },
   "TYN": {
-   "age65": 15.4,
+   "age65": 16.72,
    "hakka": 39.9,
    "indigenous": 3.9,
    "v": [
@@ -38,7 +39,7 @@
    ]
   },
   "YIL": {
-   "age65": 22.0,
+   "age65": 20.77,
    "hakka": 7.7,
    "indigenous": 3.7,
    "v": [
@@ -47,10 +48,11 @@
    ]
   },
   "HSC": {
-   "age65": 15.5,
+   "age65": 16.16,
    "hakka": 30.3,
    "indigenous": 0.9,
    "v": [
+    "age65",
     "hakka"
    ]
   },
@@ -64,26 +66,29 @@
    ]
   },
   "MIA": {
-   "age65": 21.0,
+   "age65": 20.23,
    "hakka": 62.5,
    "indigenous": 2.1,
    "v": [
+    "age65",
     "hakka"
    ]
   },
   "TXG": {
-   "age65": 18.0,
+   "age65": 17.4,
    "hakka": 17.5,
    "indigenous": 1.3,
    "v": [
+    "age65",
     "hakka"
    ]
   },
   "CHA": {
-   "age65": 20.0,
+   "age65": 20.37,
    "hakka": 7.8,
    "indigenous": 0.5,
    "v": [
+    "age65",
     "hakka"
    ]
   },
@@ -97,18 +102,20 @@
    ]
   },
   "YUN": {
-   "age65": 22.5,
+   "age65": 21.76,
    "hakka": 8.5,
    "indigenous": 0.3,
    "v": [
+    "age65",
     "hakka"
    ]
   },
   "CYI": {
-   "age65": 20.0,
+   "age65": 19.9,
    "hakka": 9.1,
    "indigenous": 0.4,
    "v": [
+    "age65",
     "hakka"
    ]
   },
@@ -122,23 +129,25 @@
    ]
   },
   "TNN": {
-   "age65": 21.0,
+   "age65": 20.48,
    "hakka": 7.1,
    "indigenous": 0.5,
    "v": [
+    "age65",
     "hakka"
    ]
   },
   "KHH": {
-   "age65": 21.5,
+   "age65": 20.79,
    "hakka": 14.7,
    "indigenous": 1.3,
    "v": [
+    "age65",
     "hakka"
    ]
   },
   "PIF": {
-   "age65": 22.4,
+   "age65": 21.84,
    "hakka": 23.1,
    "indigenous": 8.1,
    "v": [
@@ -148,44 +157,49 @@
    ]
   },
   "HUA": {
-   "age65": 21.0,
+   "age65": 21.52,
    "hakka": 34.2,
    "indigenous": 30.3,
    "v": [
+    "age65",
     "hakka",
     "indigenous"
    ]
   },
   "TTT": {
-   "age65": 21.0,
+   "age65": 20.93,
    "hakka": 20.6,
    "indigenous": 38.1,
    "v": [
+    "age65",
     "hakka",
     "indigenous"
    ]
   },
   "PEN": {
-   "age65": 21.5,
+   "age65": 21.03,
    "hakka": 9.5,
    "indigenous": 0.4,
    "v": [
+    "age65",
     "hakka"
    ]
   },
   "KIN": {
-   "age65": 18.0,
+   "age65": 19.69,
    "hakka": 16.5,
    "indigenous": 0.5,
    "v": [
+    "age65",
     "hakka"
    ]
   },
   "LIE": {
-   "age65": 15.0,
+   "age65": 17.14,
    "hakka": 16.0,
    "indigenous": 0.5,
    "v": [
+    "age65",
     "hakka"
    ]
   }
@@ -194,8 +208,8 @@
   "age65": {
    "value": 20.06,
    "as_of": "2025-12",
-   "source": "內政部戶籍統計",
-   "url": "https://www.worldjournal.com/wj/amp/story/121475/9256358"
+   "source": "內政部戶政司 村里單一年齡人口（ODRP014，114年12月）",
+   "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11412"
   },
   "indigenous": {
    "value": 2.7,
@@ -214,24 +228,39 @@
   "first_time_2026": 600000
  },
  "party_id_trend": {
-  "source": "政大選舉研究中心 臺灣民眾政黨偏好（2026-07 為論壇轉貼數字，待官網覆核）",
+  "source": "政大選舉研究中心 臺灣民眾政黨偏好分佈（官網趨勢圖，年度合併；2026.06 為上半年）",
   "points": [
    {
-    "date": "2025-06",
-    "DPP": 31.6,
-    "KMT": 18.9,
-    "TPP": 10.6,
-    "neutral": 38.2,
-    "url": "https://news.ltn.com.tw/news/politics/breakingnews/5100547"
+    "date": "2023",
+    "DPP": 28.3,
+    "KMT": 19.4,
+    "TPP": 14.3,
+    "neutral": 36.9,
+    "url": "https://esc.nccu.edu.tw/PageDoc?fid=7806"
    },
    {
-    "date": "2026-07",
+    "date": "2024",
+    "DPP": 32.3,
+    "KMT": 20.5,
+    "TPP": 11.8,
+    "neutral": 34.5,
+    "url": "https://esc.nccu.edu.tw/PageDoc?fid=7806"
+   },
+   {
+    "date": "2025",
+    "DPP": 30.8,
+    "KMT": 20.1,
+    "TPP": 10.9,
+    "neutral": 37.4,
+    "url": "https://esc.nccu.edu.tw/PageDoc?fid=7806"
+   },
+   {
+    "date": "2026.06",
     "DPP": 33.8,
     "KMT": 21.0,
     "TPP": 8.8,
     "neutral": 35.5,
-    "url": "https://disp.cc/b/HatePolitics/i8gX",
-    "verified": false
+    "url": "https://esc.nccu.edu.tw/PageDoc?fid=7806"
    }
   ]
  },

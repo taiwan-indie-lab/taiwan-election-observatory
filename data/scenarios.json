@@ -1,116 +1,118 @@
 {
- "_note": "模型可調參數。opp_effect：在野候選人相對『一般藍營候選人』的加分（百分點，正值有利在野）。likelihood：此對決成真的主觀機率（加總=1）。調整後重跑 scripts/model.py。",
- "as_of": "2026-11-29",
- "seed": 2028,
- "simulations": 20000,
- "national_sd": 3.5,
- "county_sd": 2.5,
- "tpp_sd": 3.0,
- "poll_half_life_months": 4,
- "approval_slope": 0.35,
- "signal_weights": {
-  "fund": 0.35,
-  "poll": 0.2,
-  "appr": 0.25,
-  "local": 0.2
- },
- "tpp_transfer": {
-  "to_dpp": 0.22,
-  "to_opp": 0.62,
-  "abstain": 0.16,
-  "_source": "依 TEDS 2024 民眾黨選民第二偏好與 2026 嘉義市藍白合實戰估計，屬假設值"
- },
- "matchups": [
-  {
-   "id": "lai_chiang_unified",
-   "type": "藍白合",
-   "label": "賴清德 vs 蔣萬安（藍白合）",
-   "dpp": "賴清德",
-   "opp": "蔣萬安",
-   "opp_effect": 1.0,
-   "likelihood": 0.25,
-   "note": "藍營初選民調領先、中間選民好感高；但剛連任台北市長，提前參選需面對『落跑』質疑"
+  "_note": "模型可調參數。opp_effect：在野候選人相對『一般藍營候選人』的加分（百分點，正值有利在野）。likelihood：此對決成真的主觀機率（加總=1）。調整後重跑 scripts/model.py。",
+  "as_of": "2026-11-29",
+  "seed": 2028,
+  "simulations": 20000,
+  "national_sd": 3.5,
+  "county_sd": 2.5,
+  "tpp_sd": 3.0,
+  "poll_half_life_months": 4,
+  "approval_slope": 0.35,
+  "signal_weights": {
+    "fund": 0.315,
+    "poll": 0.18,
+    "appr": 0.225,
+    "local": 0.18,
+    "acad": 0.1
   },
-  {
-   "id": "lai_lu_unified",
-   "type": "藍白合",
-   "label": "賴清德 vs 盧秀燕（藍白合）",
-   "dpp": "賴清德",
-   "opp": "盧秀燕",
-   "opp_effect": 0.3,
-   "likelihood": 0.25,
-   "note": "施政滿意度高，但台中接班失利削弱其『中台灣票倉』論述"
+  "tpp_transfer": {
+    "to_dpp": 0.22,
+    "to_opp": 0.62,
+    "abstain": 0.16,
+    "_source": "依 TEDS 2024 民眾黨選民第二偏好與 2026 嘉義市藍白合實戰估計，屬假設值"
   },
-  {
-   "id": "lai_han_unified",
-   "type": "藍白合",
-   "label": "賴清德 vs 韓國瑜（藍白合）",
-   "dpp": "賴清德",
-   "opp": "韓國瑜",
-   "opp_effect": -0.8,
-   "likelihood": 0.1,
-   "note": "深藍動員強，但2020敗選記憶與兩極化形象限制中間票"
+  "matchups": [
+    {
+      "id": "lai_chiang_unified",
+      "type": "藍白合",
+      "label": "賴清德 vs 蔣萬安（藍白合）",
+      "dpp": "賴清德",
+      "opp": "蔣萬安",
+      "opp_effect": 1.0,
+      "likelihood": 0.25,
+      "note": "藍營初選民調領先、中間選民好感高；但剛連任台北市長，提前參選需面對『落跑』質疑"
+    },
+    {
+      "id": "lai_lu_unified",
+      "type": "藍白合",
+      "label": "賴清德 vs 盧秀燕（藍白合）",
+      "dpp": "賴清德",
+      "opp": "盧秀燕",
+      "opp_effect": 0.3,
+      "likelihood": 0.25,
+      "note": "施政滿意度高，但台中接班失利削弱其『中台灣票倉』論述"
+    },
+    {
+      "id": "lai_han_unified",
+      "type": "藍白合",
+      "label": "賴清德 vs 韓國瑜（藍白合）",
+      "dpp": "賴清德",
+      "opp": "韓國瑜",
+      "opp_effect": -0.8,
+      "likelihood": 0.1,
+      "note": "深藍動員強，但2020敗選記憶與兩極化形象限制中間票"
+    },
+    {
+      "id": "lai_cheng_unified",
+      "type": "藍白合",
+      "label": "賴清德 vs 鄭麗文（藍白合）",
+      "dpp": "賴清德",
+      "opp": "鄭麗文",
+      "opp_effect": -2.5,
+      "likelihood": 0.05,
+      "note": "黨主席但民調僅4–5%，九合一失利後黨內壓力大"
+    },
+    {
+      "id": "lai_lu_huang_3way",
+      "type": "三腳督",
+      "label": "賴清德 vs 盧秀燕 vs 黃國昌",
+      "dpp": "賴清德",
+      "opp": "盧秀燕",
+      "opp_effect": 0.3,
+      "tpp_share": 15,
+      "likelihood": 0.2,
+      "note": "藍白合破局，民眾黨自推人選"
+    },
+    {
+      "id": "lai_chiang_huang_3way",
+      "type": "三腳督",
+      "label": "賴清德 vs 蔣萬安 vs 黃國昌",
+      "dpp": "賴清德",
+      "opp": "蔣萬安",
+      "opp_effect": 1.0,
+      "tpp_share": 15,
+      "likelihood": 0.15,
+      "note": "藍白合破局"
+    }
+  ],
+  "county_blend": {
+    "_note": "縣市傾向 = 2024總統PVI ×45% + 2026議員政黨得票（中選會）×30% + 2026縣市長二黨得票 ×15% + 2026基層掛牌席次（鄉鎮市長、代表、村里長）×10%；後三者先乘收縮係數",
+    "weights": {
+      "pvi24": 0.45,
+      "council26": 0.3,
+      "mayor26": 0.15,
+      "grassroots26": 0.1
+    },
+    "mayor_shrink": 0.5,
+    "council_shrink": 0.6,
+    "grass_shrink": 0.15
   },
-  {
-   "id": "lai_cheng_unified",
-   "type": "藍白合",
-   "label": "賴清德 vs 鄭麗文（藍白合）",
-   "dpp": "賴清德",
-   "opp": "鄭麗文",
-   "opp_effect": -2.5,
-   "likelihood": 0.05,
-   "note": "黨主席但民調僅4–5%，九合一失利後黨內壓力大"
+  "_calibration": "county_sd 由 2.0 調為 2.5：TPOC 六都預測平均誤差 2.98 點（data/pollster_track.json）",
+  "voting_age_18_in_2028": false,
+  "_voting_age_note": "青年基本法（2025/12 三讀）要求 2 年內完備 18 歲選舉權法制；修法完成前以 20 歲計",
+  "legislative": {
+    "_note": "立委模擬參數。tpp_list_mean：民眾黨 2028 不分區得票中心值（2024 為 22.07%；政黨認同由 2023 高峰 14.3% 跌至 2026 年 8.8%，但世代替換 +1.7，故取 17%）。district_beta：全國擺盪傳導到選區的比例。threeway_district_bonus：藍白合破局時綠營在選區的額外優勢（在野分票）。",
+    "district_beta": 0.9,
+    "district_sd": 3.0,
+    "county_sd": 1.5,
+    "threeway_district_bonus": 1.5,
+    "tpp_list_mean": 17.0,
+    "tpp_list_sd": 3.0,
+    "other_list_mean": 6.5,
+    "dpp_list_2024": 36.16,
+    "other_own": 0.7,
+    "other_cross": 0.15,
+    "_calibration": "2024 重現：區域綠 37（實際 36），不符 3 區（台北5、苗栗1 因當選人本人除外後已修正、台東）"
   },
-  {
-   "id": "lai_lu_huang_3way",
-   "type": "三腳督",
-   "label": "賴清德 vs 盧秀燕 vs 黃國昌",
-   "dpp": "賴清德",
-   "opp": "盧秀燕",
-   "opp_effect": 0.3,
-   "tpp_share": 15,
-   "likelihood": 0.2,
-   "note": "藍白合破局，民眾黨自推人選"
-  },
-  {
-   "id": "lai_chiang_huang_3way",
-   "type": "三腳督",
-   "label": "賴清德 vs 蔣萬安 vs 黃國昌",
-   "dpp": "賴清德",
-   "opp": "蔣萬安",
-   "opp_effect": 1.0,
-   "tpp_share": 15,
-   "likelihood": 0.15,
-   "note": "藍白合破局"
-  }
- ],
- "county_blend": {
-  "_note": "縣市傾向 = 2024總統PVI ×45% + 2026議員政黨得票（中選會）×30% + 2026縣市長二黨得票 ×15% + 2026基層掛牌席次（鄉鎮市長、代表、村里長）×10%；後三者先乘收縮係數",
-  "weights": {
-   "pvi24": 0.45,
-   "council26": 0.3,
-   "mayor26": 0.15,
-   "grassroots26": 0.1
-  },
-  "mayor_shrink": 0.5,
-  "council_shrink": 0.6,
-  "grass_shrink": 0.15
- },
- "_calibration": "county_sd 由 2.0 調為 2.5：TPOC 六都預測平均誤差 2.98 點（data/pollster_track.json）",
- "voting_age_18_in_2028": false,
- "_voting_age_note": "青年基本法（2025/12 三讀）要求 2 年內完備 18 歲選舉權法制；修法完成前以 20 歲計",
- "legislative": {
-  "_note": "立委模擬參數。tpp_list_mean：民眾黨 2028 不分區得票中心值（2024 為 22.07%；政黨認同由 2023 高峰 14.3% 跌至 2026 年 8.8%，但世代替換 +1.7，故取 17%）。district_beta：全國擺盪傳導到選區的比例。threeway_district_bonus：藍白合破局時綠營在選區的額外優勢（在野分票）。",
-  "district_beta": 0.9,
-  "district_sd": 3.0,
-  "county_sd": 1.5,
-  "threeway_district_bonus": 1.5,
-  "tpp_list_mean": 17.0,
-  "tpp_list_sd": 3.0,
-  "other_list_mean": 6.5,
-  "dpp_list_2024": 36.16,
-  "other_own": 0.7,
-  "other_cross": 0.15,
-  "_calibration": "2024 重現：區域綠 37（實際 36），不符 3 區（台北5、苗栗1 因當選人本人除外後已修正、台東）"
- }
+  "signal_weights_note": "學術訊號（政大政黨認同）回測誤差標準差約 4.8 點，雜訊大，只給 10% 權重；其餘四項等比例縮減。"
 }
