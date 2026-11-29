@@ -131,3 +131,11 @@ th{color:var(--muted);font-weight:600;font-size:12px}
 @media (max-width:700px){.src-list{columns:1}}
 .src-list li{break-inside:avoid;margin-bottom:4px}
 .foot{color:var(--muted);font-size:12px;padding:30px 20px 50px}
+
+.kpis4{grid-template-columns:repeat(4,1fr);margin-bottom:16px}
+@media (max-width:760px){.kpis4{grid-template-columns:repeat(2,1fr)}}
+.agerow{display:grid;grid-template-columns:56px 1fr 64px;gap:8px;align-items:center;font-size:13px;margin:7px 0}
+.agerow .stack{height:20px}
+.coef{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0 14px}
+.coef div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px}
+.coef b{display:block;font-size:18px;font-variant-numeric:tabular-nums}

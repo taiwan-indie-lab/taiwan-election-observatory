@@ -84,6 +84,7 @@ function whatif() {
 
 // ---------- map ----------
 const pvis = Object.values(F.county_pvi);
+const DG = D.demographics;
 const popMax = Math.max(...C.map(c => c.population_10k));
 const LAYERS = {
   p2028: { name: () => `2028 勝率（${mu().opp}）`, val: c => mu().county_dpp_prob[c.id], color: v => diverge(v / 100), lab: v => `綠 ${fmt(v, 0)}%`, legend: ["藍營勝", "綠營勝"], grad: [0, 1] },
@@ -91,6 +92,10 @@ const LAYERS = {
   p2024: { name: () => "2024 總統", val: c => c.pres2024, color: v => { const k = Object.entries(v).sort((a, b) => b[1] - a[1]); return mix("#ffffff", PC[k[0][0]], Math.min(1, .45 + (k[0][1] - k[1][1]) / 30)); }, lab: v => { const k = Object.entries(v).sort((a, b) => b[1] - a[1])[0]; return `${PN[k[0]].slice(0, 1)} ${fmt(k[1], 0)}%`; } },
   pvi: { name: () => "政治傾向 PVI", val: c => F.county_pvi[c.id], color: v => diverge(.5 + Math.max(-.5, Math.min(.5, v / 24))), lab: v => `${v > 0 ? "綠+" : "藍+"}${fmt(Math.abs(v), 0)}`, legend: ["偏藍", "偏綠"], grad: [0, 1] },
   pop: { name: () => "人口", val: c => c.population_10k, color: v => seq(Math.sqrt(v / popMax)), lab: v => `${fmt(v, 0)} 萬`, legend: ["人少", "人多"], seq: true },
+  age65: { name: () => "高齡（65+）", val: c => DG?.county[c.id]?.age65, color: v => seq(Math.max(0, (v - 14) / 11)), lab: v => `${fmt(v, 1)}%`, legend: ["較年輕", "較高齡"], seq: true },
+  hakka: { name: () => "客家", val: c => DG?.county[c.id]?.hakka, color: v => seq(Math.sqrt(v / 75)), lab: v => `${fmt(v, 0)}%`, legend: ["少", "多"], seq: true },
+  indig: { name: () => "原住民", val: c => DG?.county[c.id]?.indigenous, color: v => seq(Math.sqrt(v / 40)), lab: v => `${fmt(v, 1)}%`, legend: ["少", "多"], seq: true },
+  resid: { name: () => "超額表現", val: c => F.demography?.county[c.id]?.residual, color: v => diverge(.5 + Math.max(-.5, Math.min(.5, v / 12))), lab: v => `${v > 0 ? "綠+" : "藍+"}${fmt(Math.abs(v), 1)}`, legend: ["藍營超出結構", "綠營超出結構"], grad: [0, 1] },
 };
 function renderTabs() {
   $("#layer-tabs").innerHTML = Object.entries(LAYERS).map(([k, L]) => `<button class="${k === layer ? "on" : ""}" data-k="${k}">${esc(L.name())}</button>`).join("");
@@ -166,6 +171,37 @@ $("#mayor-table").innerHTML = `<tr><th>縣市</th><th>當選人</th><th>得票�
       <td>${m.flip ? '<span class="flip">翻轉</span>' : ""} ${m.pending ? '<span class="pend">待驗票</span>' : ""}</td></tr>`;
   }).join("");
 
+// ---------- 選民結構 ----------
+function renderVoters() {
+  const DM = F.demography; if (!DM || !DG) return;
+  const co = DM.cohort, pid = DG.party_id_trend.points.at(-1);
+  $("#voter-kpis").innerHTML = [
+    [`${fmt(DG.national.age65.value, 2)}%`, `65 歲以上人口（${DG.national.age65.as_of}，超高齡社會）`],
+    [`約 ${Math.round(DG.cohort_2028.new_voters_20plus / 1e4)} 萬`, "2028 新增選民（20 歲制）"],
+    [`${co.drift_tpp_share_age20 > 0 ? "+" : ""}${fmt(co.drift_tpp_share_age20, 1)}`, "世代替換對白營得票（百分點）"],
+    [`${fmt(pid.neutral, 1)}%`, `中立無政黨傾向（政大 ${pid.date}）`],
+  ].map(([v, l]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+  const AV = DM.age_vote_calibrated;
+  $("#age-chart").innerHTML = Object.entries(AV).map(([b, v]) => `<div class="agerow"><span>${b}</span>${stack(v)}<span title="藍白合下綠營二黨得票">綠 ${fmt(DM.age_two_party_unified[b], 1)}%</span></div>`).join("")
+    + `<p class="hint">右欄＝藍白合時綠營的二黨得票。年輕世代大量投給白營，但若白營選民依假設流向整合，各年齡層綠營二黨得票都在 45–49%，<b>70 歲以上最低（約 45%）</b>。<br>${esc(DG.age_vote_2024._note)}</p>`;
+  const fmtS = a => `綠 ${fmt(a[0], 1)}／藍 ${fmt(a[1], 1)}／白 ${fmt(a[2], 1)}`;
+  $("#cohort").innerHTML = `<table><tr><th>情境</th><th>三黨得票（%）</th></tr>
+    <tr><td>2024 實際</td><td>${fmtS(co.base_2024)}</td></tr>
+    <tr><td>2028（20 歲投票）</td><td>${fmtS(co["2028_age20"])}</td></tr>
+    <tr><td>2028（若 18 歲投票）</td><td>${fmtS(co["2028_age18"])}</td></tr></table>
+    <p style="margin-top:12px">約 80 萬名高齡選民凋零、約 83 萬名年輕選民進場（若 18 歲投票再加約 39 萬）。結果：<b>藍營流失約 ${fmt(co.base_2024[1] - co["2028_age20"][1], 1)} 點、白營增加約 ${fmt(co.drift_tpp_share_age20, 1)} 點</b>；藍白合下綠營的二黨得票幾乎不變（${co.drift_two_party_age20 >= 0 ? "+" : ""}${fmt(co.drift_two_party_age20, 2)}）。</p>
+    <p class="hint">含意：人口變化本身不改變藍綠大勢，但會<b>提高民眾黨在藍白合談判中的籌碼</b>；若合作破局，白營的基本盤也更大。新選民傾向與死亡年齡分布為假設值，見 data/demographics.json。</p>`;
+  const rc = DM.regression.coef;
+  const CN = { age65: ["高齡比例", "每多 1 個百分點"], hakka: ["客家比例", "每多 1 個百分點"], indigenous: ["原住民比例", "每多 1 個百分點"], south: ["南部（雲嘉南高屏）", "相對其他地區"], kinma: ["金門、連江", "相對其他地區"] };
+  const rows = C.map(c => ({ c, d: DG.county[c.id], r: DM.county[c.id] })).filter(x => x.d && x.r).sort((a, b) => b.r.residual - a.r.residual);
+  const sg = v => `<span style="color:${v >= 0 ? "var(--dpp)" : "var(--kmt)"}">${v >= 0 ? "綠+" : "藍+"}${fmt(Math.abs(v), 1)}</span>`;
+  $("#regress").innerHTML = `<p>以 22 縣市的綜合政治傾向為依變數、選舉人數加權，人口結構與地域可解釋 <b>${Math.round(DM.regression.r2_weighted * 100)}%</b> 的差異（R²）。係數（正值偏綠、負值偏藍，單位：傾向百分點）：</p>
+    <div class="coef">${Object.entries(CN).map(([k, [n, u]]) => `<div>${n}<b style="color:${rc[k] >= 0 ? "var(--dpp)" : "var(--kmt)"}">${rc[k] > 0 ? "+" : ""}${fmt(rc[k], k === "south" || k === "kinma" ? 1 : 2)}</b><span class="hint" style="margin:0">${u}</span></div>`).join("")}</div>
+    <div class="table-scroll"><table><tr><th>縣市</th><th>65+</th><th>客家</th><th>原住民</th><th>結構預期傾向</th><th>實際綜合傾向</th><th>超額表現</th></tr>
+    ${rows.map(x => `<tr><td>${x.c.name}</td><td>${fmt(x.d.age65, 1)}%</td><td>${fmt(x.d.hakka, 0)}%</td><td>${fmt(x.d.indigenous, 1)}%</td><td>${sg(x.r.fitted)}</td><td>${sg(F.county_pvi[x.c.id])}</td><td><b>${sg(x.r.residual)}</b></td></tr>`).join("")}</table></div>
+    <p class="hint">「超額表現」＝實際傾向減去人口結構預期，代表人口結構以外的因素（地方經營、派系、候選人）。例如宜蘭比結構預期更偏綠、嘉義市與花蓮更偏藍。只有 22 個樣本、6 個變數，可能過度配適，請把係數視為描述而非因果。客家、原住民與部分高齡比例為近似值（標示見 data/demographics.json）。</p>`;
+}
+
 // ---------- v1.1 結構模擬：戰場與縣市結構指數 ----------
 const CD = F.county_detail || {};
 const COMPN = { pvi24: "2024總統PVI", mayor26: "2026縣市長得票差", council26: "2026議會席次比" };
@@ -236,5 +272,5 @@ $("#schedule").innerHTML = `<h3>資料更新頻率（選舉日：${esc(sch.elect
   <p class="hint">事件觸發即時更新：${sch.triggers.map(esc).join("；")}</p>`;
 
 renderMatchups(); renderTabs(); renderMap(); whatif();
-selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure();
+selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters();
 })();

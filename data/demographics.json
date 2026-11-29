@@ -1,0 +1,60 @@
+{
+  "_note": "選民結構資料。verified=已在公開報導/官方發布中查到；approx=依過往官方調查與趨勢的近似值，待以 data.gov.tw 開放資料覆核（每日任務會逐步補正）。",
+  "county": {
+    "TPE":  {"age65": 24.18, "hakka": 14.0, "indigenous": 0.7,  "v": ["age65"]},
+    "NTPC": {"age65": 20.5,  "hakka": 15.1, "indigenous": 1.4,  "v": []},
+    "KEE":  {"age65": 23.0,  "hakka": 11.0, "indigenous": 2.6,  "v": ["age65"]},
+    "TYN":  {"age65": 15.4,  "hakka": 40.5, "indigenous": 3.9,  "v": ["age65", "indigenous"]},
+    "YIL":  {"age65": 22.0,  "hakka": 12.6, "indigenous": 3.7,  "v": ["age65"]},
+    "HSC":  {"age65": 15.5,  "hakka": 34.5, "indigenous": 0.9,  "v": []},
+    "HSZ":  {"age65": 15.08, "hakka": 73.6, "indigenous": 3.7,  "v": ["age65"]},
+    "MIA":  {"age65": 21.0,  "hakka": 64.6, "indigenous": 2.1,  "v": []},
+    "TXG":  {"age65": 18.0,  "hakka": 17.5, "indigenous": 1.3,  "v": ["hakka"]},
+    "CHA":  {"age65": 20.0,  "hakka": 11.0, "indigenous": 0.5,  "v": []},
+    "NAN":  {"age65": 22.66, "hakka": 20.4, "indigenous": 5.9,  "v": ["age65"]},
+    "YUN":  {"age65": 22.5,  "hakka": 11.0, "indigenous": 0.3,  "v": []},
+    "CYI":  {"age65": 20.0,  "hakka": 10.0, "indigenous": 0.4,  "v": []},
+    "CYQ":  {"age65": 24.11, "hakka": 11.0, "indigenous": 1.2,  "v": ["age65"]},
+    "TNN":  {"age65": 21.0,  "hakka": 7.0,  "indigenous": 0.5,  "v": []},
+    "KHH":  {"age65": 21.5,  "hakka": 12.0, "indigenous": 1.3,  "v": []},
+    "PIF":  {"age65": 22.4,  "hakka": 22.9, "indigenous": 7.5,  "v": ["age65"]},
+    "HUA":  {"age65": 21.0,  "hakka": 32.4, "indigenous": 29.7, "v": ["indigenous"]},
+    "TTT":  {"age65": 21.0,  "hakka": 22.2, "indigenous": 38.1, "v": ["indigenous"]},
+    "PEN":  {"age65": 21.5,  "hakka": 4.0,  "indigenous": 0.4,  "v": []},
+    "KIN":  {"age65": 18.0,  "hakka": 3.0,  "indigenous": 0.5,  "v": []},
+    "LIE":  {"age65": 15.0,  "hakka": 2.0,  "indigenous": 0.5,  "v": []}
+  },
+  "national": {
+    "age65": {"value": 20.06, "as_of": "2025-12", "source": "內政部戶籍統計", "url": "https://www.worldjournal.com/wj/amp/story/121475/9256358"},
+    "indigenous": {"value": 2.7, "as_of": "2025-12", "source": "內政部統計處", "url": "https://www.moi.gov.tw/News_Content.aspx?n=2905&s=336847"},
+    "hakka": {"value": 19.3, "as_of": "2016", "source": "客委會客家人口調查（客家基本法定義）", "url": "https://hakka.ncu.edu.tw/HAKKA_Periodical/Periodical_Detail_13_1_1.aspx"},
+    "electorate_2024": 19548531,
+    "first_time_2024": 1020000,
+    "first_time_2026": 600000
+  },
+  "party_id_trend": {
+    "source": "政大選舉研究中心 臺灣民眾政黨偏好（2026-07 為論壇轉貼數字，待官網覆核）",
+    "points": [
+      {"date": "2025-06", "DPP": 31.6, "KMT": 18.9, "TPP": 10.6, "neutral": 38.2, "url": "https://news.ltn.com.tw/news/politics/breakingnews/5100547"},
+      {"date": "2026-07", "DPP": 33.8, "KMT": 21.0, "TPP": 8.8, "neutral": 35.5, "url": "https://disp.cc/b/HatePolitics/i8gX", "verified": false}
+    ]
+  },
+  "age_vote_2024": {
+    "_note": "2024 總統各年齡層投票傾向的『推估值』：綜合選前民調（美麗島 20–29 歲柯文哲 36.2%）、《新新聞》估柯文哲在 20–39 歲約 48.8%、與學界對世代投票的研究；模型會把加權總和校正到全國實際得票。非 TEDS 官方交叉表。",
+    "bands": ["20-29", "30-39", "40-49", "50-59", "60-69", "70+"],
+    "electorate_share": [14.5, 16.5, 19.0, 17.5, 16.5, 16.0],
+    "turnout": [0.66, 0.69, 0.73, 0.77, 0.80, 0.68],
+    "DPP": [33, 36, 40, 43, 44, 42],
+    "KMT": [17, 23, 32, 39, 45, 51],
+    "TPP": [50, 41, 28, 18, 11, 7]
+  },
+  "cohort_2028": {
+    "_note": "2024→2028 世代替換假設。新選民＝2004–2007 年出生（約 83 萬，依出生數）；若 18 歲投票權在 2028 前完成修法，另加 2008–2009 年出生約 39 萬。死亡約每年 20 萬，其中七成五為 70 歲以上。",
+    "new_voters_20plus": 830000,
+    "new_voters_if_18": 390000,
+    "deaths_4yr": 800000,
+    "death_age_mix": {"70+": 0.75, "60-69": 0.15, "50-59": 0.07, "40-49": 0.03},
+    "new_voter_turnout": 0.66,
+    "new_voter_lean": {"DPP": 31, "KMT": 15, "TPP": 54}
+  }
+}

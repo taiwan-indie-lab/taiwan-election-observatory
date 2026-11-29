@@ -132,6 +132,20 @@ shift = sum(c["_rel"] * c["_electorate"] for c in counties) / E
 for c in counties:
     c["_rel"] -= shift
 
+# ---------- 選民結構：世代替換修正基本盤 + 縣市結構迴歸 ----------
+import importlib.util
+_spec = importlib.util.spec_from_file_location("demography", pathlib.Path(__file__).with_name("demography.py"))
+demography = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(demography)
+demo_out = None
+if (D / "demographics.json").exists():
+    demo_out = demography.compute(load("demographics.json"), counties, P24, T)
+    drift = demo_out["cohort"]["drift_two_party_age18" if sc.get("voting_age_18_in_2028") else "drift_two_party_age20"]
+    sig_fund += drift
+    national_core += drift * wts["fund"] / S
+    signals["fund"] = round(sig_fund, 2)
+    signals["core_dpp_two_party"] = round(national_core, 2)
+    signals["cohort_drift"] = drift
+
 # ---------- 蒙地卡羅 ----------
 random.seed(sc["seed"])
 N = sc["simulations"]
@@ -189,7 +203,7 @@ blend = sum(r["dpp_win_prob"] * m["likelihood"] for r, m in zip(results, sc["mat
 out = {
     "generated": datetime.datetime.now().isoformat(timespec="seconds"),
     "as_of": sc["as_of"],
-    "model_version": "v1.1",
+    "model_version": "v1.2",
     "signals": signals,
     "overall_dpp_win_prob": round(blend, 1),
     "matchups": results,
@@ -203,6 +217,7 @@ out = {
         "battleground": round((1 - abs(results[1]["county_dpp_prob"][c["id"]] - 50) / 50) * c["_electorate"], 1),
     } for c in counties},
     "county_blend": sc["county_blend"],
+    "demography": demo_out,
     "assumptions": {
         "tpp_transfer": T, "national_sd": SD_NAT, "county_sd": SD_CTY,
         "approval_slope": sc["approval_slope"], "simulations": N,

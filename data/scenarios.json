@@ -94,5 +94,7 @@
   "mayor_shrink": 0.5,
   "council_shrink": 0.3
  },
- "_calibration": "county_sd 由 2.0 調為 2.5：TPOC 六都預測平均誤差 2.98 點（data/pollster_track.json）"
+ "_calibration": "county_sd 由 2.0 調為 2.5：TPOC 六都預測平均誤差 2.98 點（data/pollster_track.json）",
+ "voting_age_18_in_2028": false,
+ "_voting_age_note": "青年基本法（2025/12 三讀）要求 2 年內完備 18 歲選舉權法制；修法完成前以 20 歲計"
 }
