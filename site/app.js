@@ -5,7 +5,7 @@ const byId = Object.fromEntries(C.map(c => [c.id, c]));
 const $ = s => document.querySelector(s);
 const DARK = matchMedia("(prefers-color-scheme: dark)").matches;
 // 政黨色：經 dataviz 驗證器檢查（淺色／深色各自通過色盲與一般視覺分辨門檻）
-const PC = DARK ? { DPP: "#3f9a3a", KMT: "#7166e8", TPP: "#1c9fba", IND: "#8a8a8f" } : { DPP: "#2e8b2e", KMT: "#2547a8", TPP: "#1ba3c6", IND: "#8a8a8f" };
+const PC = DARK ? { DPP: "#6a9a1a", KMT: "#4a74e6", TPP: "#16a5a5", IND: "#8a8a8f" } : { DPP: "#2e8b2e", KMT: "#2547a8", TPP: "#1ba3c6", IND: "#8a8a8f" };
 const NEUTRAL = DARK ? "#3a3a3e" : "#e9e7e1";
 const PN = { DPP: "民進黨", KMT: "國民黨", TPP: "民眾黨", IND: "無黨籍" };
 const fmt = (v, d = 1) => (v == null ? "—" : Number(v).toFixed(d));
