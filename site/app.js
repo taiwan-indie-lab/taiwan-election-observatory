@@ -563,9 +563,39 @@ function districtCard(cid, n, d) {
       <p class="hint" style="margin-top:2px">落選：${x.cands.filter(r => !r[4]).map(r => `${esc(r[0])}（${(PN[r[1]] || r[1]).slice(0, 1)} ${fmt(r[2], 1)}%）`).join("、") || "無"}</p>`).join("")}
     <h5>2024 總統（本區得票）</h5>${voteBars(pres, { scale: 100 })}
     ${leg ? `<h5>立委選區</h5>${leg}` : ""}
+    <div id="vblock"></div>
   </div>`;
 }
-const pillP = p => `<span class="pill" style="background:${PC[p] || PC.IND}">${esc((PN[p] || "無").slice(0, 1))}</span>`;
+const pillP = p => `<span class="pill" style="background:${PC[p] || PC.IND}" title="${esc(PN[p] || (p === "IND" ? "無黨籍" : p))}">${esc((PN[p] || (p === "IND" ? "無" : String(p))).slice(0, 1))}</span>`;
+
+// ---------- 村里長（點鄉鎮市區後，在詳細卡內顯示） ----------
+let vPick = null;
+function villageBlock(cid, town) {
+  const host = document.getElementById("vblock"); if (!host) return;
+  if (!window.TW_VILL || !window.TW_VILL[cid]) {
+    host.innerHTML = '<p class="hint">載入村里長資料中…</p>';
+    return loadScript(`geo/villages/${cid}.js`, () => villageBlock(cid, town));
+  }
+  const T = window.TW_VILL[cid][town];
+  if (!T) { host.innerHTML = '<p class="hint">沒有這個區的村里資料。</p>'; return; }
+  const R = T.r || {}, names = Object.keys(T.v);
+  const unit = town.endsWith("鄉") ? "村" : "里";
+  const win = n => (R[n] || []).find(x => x[3]) || null;
+  const col = n => { const w = win(n); if (!w) return DARK ? "#2a2a2e" : "#ecebe6"; const c = PC[w[1]] || PC.IND; return w[1] === "IND" ? mix(DARK ? "#1a1a19" : "#ffffff", c, .55) : c; };
+  const cnt = {}; names.forEach(n => { const w = win(n); const k = w ? (PC[w[1]] && w[1] !== "IND" ? w[1] : "IND") : "none"; cnt[k] = (cnt[k] || 0) + 1; });
+  const [x0, y0, x1, y1] = T.bbox, pad = Math.max(x1 - x0, y1 - y0) * .03 + 1;
+  const order = names.slice().sort((a, b) => a.localeCompare(b, "zh-Hant"));
+  host.innerHTML = `<h5>2026 ${unit}長（${names.length} 個${unit}）　${["KMT", "DPP", "TPP", "IND"].filter(k => cnt[k]).map(k => `${pillP(k)}${cnt[k]}`).join(" ")}${cnt.none ? `　<span class="muted">無人登記／待補 ${cnt.none}</span>` : ""}</h5>
+    <div class="vgrid">
+      <svg viewBox="${x0 - pad} ${y0 - pad} ${x1 - x0 + 2 * pad} ${y1 - y0 + 2 * pad}" class="twmap vmap" role="img" aria-label="${esc(town)}各${unit}${unit}長政黨">
+        ${names.map(n => `<path class="cty vv ${n === vPick ? "picked" : ""}" data-v="${esc(n)}" d="${T.v[n]}" fill="${col(n)}"><title>${esc(n)}</title></path>`).join("")}
+      </svg>
+      <div class="vlist">${order.map(n => { const rs = R[n] || [], w = win(n);
+        return `<div class="vrow ${n === vPick ? "on" : ""}" data-v="${esc(n)}"><b>${esc(n)}</b>${w ? `<span>${pillP(w[1])}${esc(w[0])}<i>${rs.length > 1 ? fmt(w[2], 1) + "%" : "同額"}</i></span>` : '<span class="muted">—</span>'}</div>`; }).join("")}</div>
+    </div>
+    ${vPick && R[vPick] ? `<div class="vdetail"><h5>${esc(vPick)}：全部候選人</h5>${voteBars(R[vPick].map(r => [r[0], r[1], r[2], r[3]]), { scale: 100 })}</div>` : `<p class="hint">點地圖或名單上的${unit}，看全部候選人得票。灰白色：無黨籍當選（大多數村里長未掛政黨）；「—」為 2022 年後整併或改名的村里，地圖仍是舊邊界。</p>`}`;
+  host.querySelectorAll("[data-v]").forEach(el => el.addEventListener("click", () => { vPick = el.dataset.v; villageBlock(cid, town); }));
+}
 
 // ---------- 議員選區地圖 ----------
 let cSel = null, cPick = null;
@@ -698,6 +728,7 @@ function renderDistrict() {
       </div>`;
     host.querySelectorAll(".d-tabs button").forEach(b => b.onclick = () => { dLayer = b.dataset.k; renderDistrict(); });
     const bk = host.querySelector("#dcard-back"); if (bk) bk.onclick = () => { dSel = null; renderDistrict(); };
+    if (dSel && data[dSel]) villageBlock(selCounty, dSel);
     const tipHtml = i => {
       const x = cells[+i], d = x.d; if (!d) return `<b>${esc(x.n)}</b><br>無資料`;
       const p = d.pres2024 ? Object.entries(d.pres2024).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${PN[k].slice(0, 1)} ${fmt(v, 1)}%`).join("、") : "—";
@@ -709,7 +740,7 @@ function renderDistrict() {
     const show = (el, e) => { const r = box.getBoundingClientRect(); t.innerHTML = tipHtml(el.dataset.i); t.hidden = false; t.style.left = Math.max(0, Math.min(e.clientX - r.left + 12, r.width - 210)) + "px"; t.style.top = (e.clientY - r.top + 12) + "px"; };
     host.querySelectorAll(".dt").forEach(el => {
       el.addEventListener("mousemove", e => show(el, e));
-      el.addEventListener("click", () => { t.hidden = true; dSel = cells[+el.dataset.i].n; renderDistrict(); if (innerWidth < 900) host.querySelector(".dcard")?.scrollIntoView({ behavior: "smooth", block: "start" }); });
+      el.addEventListener("click", () => { t.hidden = true; dSel = cells[+el.dataset.i].n; vPick = null; renderDistrict(); if (innerWidth < 900) host.querySelector(".dcard")?.scrollIntoView({ behavior: "smooth", block: "start" }); });
       el.addEventListener("mouseleave", () => { t.hidden = true; });
     });
   });
@@ -800,7 +831,7 @@ function renderLegisMap() {
 // ---------- 各鄉鎮市區：各級選舉得票（含人名） ----------
 function renderDistrictTable() {
   const host = $("#district-table"); if (!host || !selCounty) return;
-  setTimeout(() => host.querySelectorAll(".dlink").forEach(a => a.onclick = () => { dSel = a.dataset.n; renderDistrict(); }), 0);
+  setTimeout(() => host.querySelectorAll(".dlink").forEach(a => a.onclick = () => { dSel = a.dataset.n; vPick = null; renderDistrict(); }), 0);
   const c = byId[selCounty], data = DS[selCounty] || {};
   const rows = Object.entries(data).sort((a, b) => b[1].pop - a[1].pop);
   const hasTown = rows.some(([, d]) => d.township2026);
