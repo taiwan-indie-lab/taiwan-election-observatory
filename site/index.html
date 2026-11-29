@@ -8,12 +8,18 @@
   // 主題：使用者選擇優先（localStorage），否則預設淺色
   document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
 </script>
-<link rel="stylesheet" href="style.css?v=20261129232908">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#18191d">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="選舉觀測站">
+<link rel="stylesheet" href="style.css?v=20261129233758">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand">台灣選舉觀測站 <span class="tag">2028 預測 v1.6</span> <button class="theme-btn" id="theme-btn" type="button"></button></div>
+    <div class="brand">台灣選舉觀測站 <span class="tag">2028 預測 v1.6</span> <button class="theme-btn" id="theme-btn" type="button"></button> <button class="theme-btn install-btn" id="install-btn" type="button" hidden>⬇ <span class="long">下載 </span>App</button></div>
     <nav>
       <a href="#forecast">2028 預測</a><a href="#candidates">候選人</a><a href="#legis">立委</a><a href="#map">縣市版圖</a><a href="#voters">選民結構</a><a href="#local">九合一結果</a><a href="#polls">民調</a><a href="#academic">學術分析</a><a href="#cross">交叉比對</a><a href="#ai">AI 觀點</a><a href="#method">方法與更新</a>
     </nav>
@@ -77,6 +83,7 @@
       <aside class="detail panel" id="detail"><p class="hint">點選縣市查看人口、歷次選舉與 2028 勝率。</p></aside>
     </div>
     <div class="legend" id="legend"></div>
+    <div class="panel" id="district"><p class="hint">載入鄉鎮市區地圖中…</p></div>
     <div class="region-table panel" id="region-table"></div>
     <div class="panel" id="structure"></div>
   </section>
@@ -166,9 +173,18 @@
   </section>
 </main>
 <footer class="wrap foot">資料：中選會、各民調機構、媒體與智庫公開報導 · 分析：Claude（Anthropic）· 交叉驗證：Gemini（Google，待啟用）</footer>
-<script src="geo/taiwan.js?v=20261129232908"></script>
-<script src="charts.js?v=20261129232908"></script>
-<script src="data.js?v=20261129232908"></script>
-<script src="app.js?v=20261129232908"></script>
+<dialog id="install-help" class="install-help">
+  <h3>把「選舉觀測站」裝到手機或電腦</h3>
+  <p><b>iPhone / iPad（Safari）</b>：點下方工具列的「分享」<span aria-hidden="true">⎋</span> → 選「加入主畫面」→「新增」。</p>
+  <p><b>Android（Chrome）</b>：點右上角「⋮」→「安裝應用程式」或「加到主畫面」。</p>
+  <p><b>電腦（Chrome / Edge）</b>：網址列右側的「安裝」圖示，或選單 →「安裝選舉觀測站」。</p>
+  <p class="hint">裝好後會像一般 App 一樣有圖示、全螢幕開啟，沒有網路時也能看最後一次載入的內容；資料每天自動更新。免費、不需要帳號，也不會收集個人資料。</p>
+  <form method="dialog"><button class="theme-btn">知道了</button></form>
+</dialog>
+<script src="pwa.js?v=20261129233758"></script>
+<script src="geo/taiwan.js?v=20261129233758"></script>
+<script src="charts.js?v=20261129233758"></script>
+<script src="data.js?v=20261129233758"></script>
+<script src="app.js?v=20261129233758"></script>
 </body>
 </html>

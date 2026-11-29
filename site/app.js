@@ -165,7 +165,7 @@ function renderMap() {
   const tip = $("#maptip");
   document.querySelectorAll(".twmap .cty").forEach(el => {
     const c = byId[el.dataset.id], v = L.val(c);
-    el.onclick = () => { selCounty = c.id; renderMap(); renderDetail(); };
+    el.onclick = () => { selCounty = c.id; renderMap(); renderDetail(); renderDistrict(); };
     el.onkeydown = e => { if (e.key === "Enter") el.onclick(); };
     el.onmousemove = e => {
       const r = $("#tilemap").getBoundingClientRect();
@@ -538,6 +538,86 @@ function renderAcademic() {
     + `<p>${esc(sh.summary)}</p><p class="hint">${esc(sh.caveat)} 完整評分見「民調追蹤」中的機構排名。</p>`;
 }
 
+// ---------- 鄉鎮市區選民結構 ----------
+const DS = D.districts?.county || {};
+let dLayer = "age65";
+const DLAYERS = {
+  age65: { name: "高齡（65+）", val: d => d.age65, lo: 10, hi: 32, unit: "%", legend: ["10%", "32%+"] },
+  young: { name: "青年（20–39 歲）", val: d => d.young, lo: 20, hi: 40, unit: "%", legend: ["20%", "40%+"], help: "20–39 歲佔 20 歲以上人口的比例，約等於年輕選民的比重。" },
+  ind: { name: "原住民", val: d => d.ind, lo: 0, hi: 90, sqrt: true, unit: "%", legend: ["0%", "90%"] },
+  pop: { name: "人口", val: d => d.pop, sqrt: true, legend: ["人少", "人多"] },
+  pres: { name: "2024 總統領先", val: d => d.pres2024, party: true },
+};
+const dColor = (L, v, mx) => {
+  if (L.party) { const k = Object.entries(v).sort((a, b) => b[1] - a[1]); return mix(DARK ? "#1a1a19" : "#ffffff", PC[k[0][0]], Math.min(1, .35 + (k[0][1] - k[1][1]) / 35)); }
+  const lo = L.lo ?? 0, hi = L.hi ?? mx;
+  let t = Math.max(0, Math.min(1, (v - lo) / (hi - lo)));
+  return seq(L.sqrt ? Math.sqrt(t) : t);
+};
+const dLab = (L, v) => {
+  if (L.party) { const k = Object.entries(v).sort((a, b) => b[1] - a[1])[0]; return `${PN[k[0]].slice(0, 1)} ${fmt(k[1], 0)}%`; }
+  if (!L.unit) return v >= 1e4 ? `${fmt(v / 1e4, 1)} 萬` : v.toLocaleString();
+  return `${fmt(v, 1)}%`;
+};
+function loadTowns(cb) {
+  if (window.TW_TOWNS) return cb();
+  const v = (document.querySelector('script[src*="data.js"]')?.src.match(/v=(\d+)/) || [])[1] || "";
+  const s = document.createElement("script");
+  s.src = `geo/towns.js?v=${v}`; s.onload = cb;
+  s.onerror = () => { $("#district").innerHTML = `<p class="hint">鄉鎮市區地圖載入失敗，請重新整理。</p>`; };
+  document.head.appendChild(s);
+}
+function renderDistrict() {
+  const host = $("#district"); if (!host || !selCounty) return;
+  loadTowns(() => {
+    const c = byId[selCounty], G = window.TW_TOWNS[selCounty], data = DS[selCounty] || {};
+    const L = DLAYERS[dLayer], names = Object.keys(G.paths);
+    const mx = Math.max(...names.map(n => data[n]?.pop || 0));
+    const cells = names.map(n => { const d = data[n]; const v = d ? L.val(d) : null; return { n, d, v, bg: v == null ? "#cccccc" : dColor(L, v, mx) }; });
+    const lum = h => { const [r, g, b] = hex(h); return (0.299 * r + 0.587 * g + 0.114 * b) / 255; };
+    const showLab = true;
+    const [, , vw, vh] = G.viewBox;
+    const tot = cells.reduce((a, x) => a + (x.d?.pop || 0), 0);
+    let side;
+    if (L.party) {
+      const w = {};
+      cells.forEach(x => { if (!x.v) return; const k = Object.entries(x.v).sort((a, b) => b[1] - a[1])[0][0]; w[k] = (w[k] || 0) + 1; });
+      side = `<p>${names.length} 個鄉鎮市區中，2024 總統得票領先：</p><p>${Object.entries(w).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<span class="pill" style="background:${PC[k]}">${PN[k]}</span> ${n} 區`).join("　")}</p><p class="hint">顏色越深代表領先幅度越大。</p>`;
+    } else {
+      const r = cells.filter(x => x.v != null).sort((a, b) => b.v - a.v);
+      const lo = L.lo ?? 0, hi = L.hi ?? mx;
+      side = `<div class="legend d-leg"><span>${L.legend[0]}</span><i style="background:linear-gradient(90deg,${dColor(L, lo, mx)},${dColor(L, (lo + hi) / 2, mx)},${dColor(L, hi, mx)})"></i><span>${L.legend[1]}</span></div>
+        ${L.help ? `<p class="hint">${L.help}</p>` : ""}
+        <div class="d-rank"><div><b>最高</b>${r.slice(0, 5).map(x => `<span>${esc(x.n)}　${dLab(L, x.v)}</span>`).join("")}</div><div><b>最低</b>${r.slice(-5).reverse().map(x => `<span>${esc(x.n)}　${dLab(L, x.v)}</span>`).join("")}</div></div>`;
+    }
+    host.innerHTML = `<h3>${esc(c.name)}：鄉鎮市區選民結構</h3>
+      <div class="d-tabs">${Object.entries(DLAYERS).map(([k, x]) => `<button class="${k === dLayer ? "on" : ""}" data-k="${k}">${x.name}</button>`).join("")}</div>
+      <div class="d-grid">
+        <svg viewBox="0 0 ${vw} ${vh}" class="twmap dmap" role="img" aria-label="${esc(c.name)}各鄉鎮市區${L.name}">
+          ${cells.map((x, i) => `<path class="cty dt" data-i="${i}" d="${G.paths[x.n]}" fill="${x.bg}"><title>${esc(x.n)}</title></path>`).join("")}
+          ${showLab ? cells.filter(x => (G.label[x.n][2] || 0) > 260).map(x => { const [lx, ly] = G.label[x.n]; return `<text class="lab dl" x="${lx}" y="${ly + 3}" fill="${lum(x.bg) < .55 ? "#fff" : "#111"}">${esc(x.n.length > 2 ? x.n.slice(0, -1) : x.n)}</text>`; }).join("") : ""}
+        </svg>
+        <div>${side}
+          <p class="hint">${names.length} 個鄉鎮市區、戶籍人口 ${tot.toLocaleString()} 人。資料：內政部戶政司 2025 年 12 月底村里資料加總；2024 總統得票：中選會。滑過或點選地圖可看各區完整數字；點選上方台灣地圖可切換縣市。</p>
+        </div>
+      </div>`;
+    host.querySelectorAll(".d-tabs button").forEach(b => b.onclick = () => { dLayer = b.dataset.k; renderDistrict(); });
+    const tipHtml = i => {
+      const x = cells[+i], d = x.d; if (!d) return `<b>${esc(x.n)}</b><br>無資料`;
+      const p = d.pres2024 ? Object.entries(d.pres2024).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${PN[k].slice(0, 1)} ${fmt(v, 1)}%`).join("、") : "—";
+      return `<b>${esc(x.n)}</b><br>人口 ${d.pop.toLocaleString()}<br>65 歲以上 ${fmt(d.age65, 1)}%　青年 ${fmt(d.young, 1)}%<br>原住民 ${fmt(d.ind, 1)}%<br>2024 總統：${p}`;
+    };
+    const box = host.querySelector(".d-grid"); box.style.position = "relative";
+    const t = document.createElement("div"); t.className = "ctip"; t.hidden = true; box.appendChild(t);
+    const show = (el, e) => { const r = box.getBoundingClientRect(); t.innerHTML = tipHtml(el.dataset.i); t.hidden = false; t.style.left = Math.max(0, Math.min(e.clientX - r.left + 12, r.width - 210)) + "px"; t.style.top = (e.clientY - r.top + 12) + "px"; };
+    host.querySelectorAll(".dt").forEach(el => {
+      el.addEventListener("mousemove", e => show(el, e));
+      el.addEventListener("click", e => show(el, e));
+      el.addEventListener("mouseleave", () => { t.hidden = true; });
+    });
+  });
+}
+
 renderMatchups(); renderTabs(); renderMap(); whatif();
-selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble(); renderLevels(); renderCandidates(); renderLegis(); renderAcademic();
+selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble(); renderLevels(); renderCandidates(); renderLegis(); renderAcademic(); renderDistrict();
 })();
