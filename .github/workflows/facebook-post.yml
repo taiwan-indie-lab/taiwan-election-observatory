@@ -1,0 +1,45 @@
+name: Post to Facebook
+
+# 人工確認才發文：到 GitHub → Actions → 「Post to Facebook」→ Run workflow。
+# 貼文內容＝ data/outbox/fb_post.txt（每日更新流程產生的草稿，可先在 GitHub 上檢視或修改）。
+# 需要的加密設定（Settings → Secrets and variables → Actions）：
+#   FB_PAGE_ID     粉絲專頁 ID
+#   FB_PAGE_TOKEN  粉絲專頁權杖（只需 pages_manage_posts、pages_read_engagement）
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "我已看過 data/outbox/fb_post.txt，確認要發到粉絲專頁（輸入 yes）"
+        required: true
+        default: "no"
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    if: ${{ github.event.inputs.confirm == 'yes' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Show draft
+        run: cat data/outbox/fb_post.txt
+      - name: Publish to Page
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.parse, urllib.request, sys
+          pid, tok = os.environ.get("FB_PAGE_ID"), os.environ.get("FB_PAGE_TOKEN")
+          if not pid or not tok:
+              sys.exit("缺少 FB_PAGE_ID 或 FB_PAGE_TOKEN（請在 repo Secrets 設定）")
+          msg = open("data/outbox/fb_post.txt", encoding="utf-8").read().strip()
+          data = urllib.parse.urlencode({"message": msg, "link": "https://taiwan-indie-lab.github.io/taiwan-election-observatory/", "access_token": tok}).encode()
+          try:
+              with urllib.request.urlopen(urllib.request.Request(f"https://graph.facebook.com/{pid}/feed", data=data), timeout=30) as r:
+                  print("posted:", json.loads(r.read()).get("id"))
+          except urllib.error.HTTPError as e:
+              body = e.read().decode("utf-8", "replace")
+              sys.exit(f"Facebook 回應錯誤 {e.code}: {body[:500]}")
+          PY
