@@ -449,7 +449,7 @@ function renderPolicy() {
   // 2) 各縣市縣市長候選人政見
   const M = PO.mayors2026 || {}, cands = M[polCty] || [];
   $("#policy-county").innerHTML = `<h3>2026 縣市長候選人政見與結果</h3>
-    <div class="pol-sel"><select id="pol-sel" aria-label="選擇縣市">${C.map(c => `<option value="${c.id}" ${c.id === polCty ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select><span class="hint" style="margin:0">政見取自主要媒體報導與依中選會選舉公報彙整的懶人包，40 位有兩個以上獨立出處交叉核對（點出處可查原文）；得票為中選會開票結果。</span></div>
+    <div class="pol-sel"><select id="pol-sel" aria-label="選擇縣市">${C.map(c => `<option value="${c.id}" ${c.id === polCty ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select><span class="hint" style="margin:0">政見取自主要媒體報導與依中選會選舉公報彙整的懶人包，多數有兩個以上獨立出處交叉核對，未能完全證實的會寫在「查證備註」（點出處可查原文）；得票為中選會開票結果。</span></div>
     ${cands.length ? `<div class="pol-grid">${cands.map(x => `<div class="pol-card" style="border-top:4px solid ${PC[x.party] || PC.IND}"><h4>${pillP(PC[x.party] ? x.party : "IND")}${esc(x.name)} ${x.elected ? '<span class="won">當選</span>' : ""}</h4>
       <div class="pol-share">${PN[x.party] || esc(x.party_name || x.party || "無黨籍")}・得票 <b>${fmt(x.share, 2)}%</b></div>
       ${(x.points || []).length ? `<ul>${x.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul>${x.note ? `<details class="vnote"><summary>查證備註</summary>${esc(x.note)}</details>` : ""}` : `<p class="hint">${esc(x.note || "未找到可靠來源")}</p>`}${srcLinks(x.sources)}</div>`).join("")}</div>` : '<p class="hint">此縣市資料整理中。</p>'}
