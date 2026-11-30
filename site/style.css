@@ -419,3 +419,5 @@ main{min-width:0}
 .faq dt{font-weight:700;margin-top:14px}.faq dd{margin:4px 0 0;color:var(--muted)}
 .guide-link{color:var(--accent);font-weight:600;text-decoration:none}
 @media (max-width:560px){.guide-btn .long{display:none}}
+
+@media (max-width:430px){.top-right .updated{display:none}}

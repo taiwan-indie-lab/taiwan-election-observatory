@@ -79,7 +79,7 @@ window.Charts = (() => {
       <text x="${(L + W - R) / 2}" y="${H - 6}" class="axt">${esc(xName)}</text>
       <text x="14" y="${(T + H - B) / 2}" class="axt" transform="rotate(-90 14 ${(T + H - B) / 2})">${esc(yName)}</text>
       ${pts.map(p => `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.r || 6}" fill="${p.color}" class="pt bub"/>`).join("")}
-      ${pts.filter(labelIf).map(p => `<text x="${X(p.x) + (p.r || 6) + 3}" y="${Y(p.y) + 4}" class="pl">${esc(p.label)}</text>`).join("")}
+      ${pts.filter(labelIf).map(p => { const right = X(p.x) > W * 0.78, off = (p.r || 6) + 3; return `<text x="${X(p.x) + (right ? -off : off)}" y="${Y(p.y) + 4}" class="pl" ${right ? 'text-anchor="end"' : ""}>${esc(p.label)}</text>`; }).join("")}
     </svg>${note ? `<p class="hint">${note}</p>` : ""}`;
     bindTips(host, ".bub", i => `<b>${esc(pts[i].label)}</b><br>${esc(xName)}：${f1(pts[i].x)}%<br>${esc(yName)}：${f1(pts[i].y)}${pts[i].extra ? `<br><span class="muted">${esc(pts[i].extra)}</span>` : ""}`);
   }
@@ -218,7 +218,7 @@ window.Charts = (() => {
       <text x="${(L + W - R) / 2}" y="${H - 8}" class="axt">系統性偏差（綠營二黨得票，百分點）</text>
       <text x="13" y="${(T + H - B) / 2}" class="axt" transform="rotate(-90 13 ${(T + H - B) / 2})">平均誤差（越下方越準）</text>
       ${pts.map(p => `<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${(4 + Math.sqrt(p.n) * 2.6).toFixed(1)}" fill="${p.color}" class="pt bub"/>`).join("")}
-      ${pts.filter(p => p.label && (p.n >= 2 || p.y > 9 || p.y < 1.5)).map(p => `<text x="${(X(p.x) + 6 + Math.sqrt(p.n) * 2.6).toFixed(1)}" y="${(Y(p.y) + 4).toFixed(1)}" class="pl">${esc(p.label)}</text>`).join("")}
+      ${pts.filter(p => p.label && (p.n >= 2 || p.y > 9 || p.y < 1.5)).map(p => { const off = 6 + Math.sqrt(p.n) * 2.6, right = X(p.x) > W * 0.72; return `<text x="${(X(p.x) + (right ? -off : off)).toFixed(1)}" y="${(Y(p.y) + 4).toFixed(1)}" class="pl" ${right ? 'text-anchor="end"' : ""}>${esc(p.label)}</text>`; }).join("")}
     </svg>${note ? `<p class="hint">${note}</p>` : ""}`;
     bindTips(host, ".bub", i => pts[i].tip || esc(pts[i].label));
   }
