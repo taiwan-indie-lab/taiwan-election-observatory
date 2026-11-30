@@ -409,3 +409,5 @@ main{min-width:0}
 
 @media (min-width:901px){.k3{grid-template-columns:repeat(3,1fr);gap:24px}.k3c{border-bottom:0;border-right:1px solid var(--line);padding:0 20px 0 0}.k3c:last-child{border-right:0}}
 .tut-panel video{max-width:820px;display:block;margin:0 auto}.tut-panel .hint{text-align:center}
+
+.tut-ctl{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:8px}

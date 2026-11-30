@@ -1099,6 +1099,7 @@ function renderKeys3() {
   </div>`;
 }
 
+
 renderMatchups(); renderTabs(); renderMap(); whatif();
 selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble(); renderLevels(); renderCandidates(); renderLegis(); renderAcademic(); renderDistrict(); renderDistrictTable(); renderLegisMap(); renderCouncilMap(); renderIndigenous(); renderPartyList(); renderKeys3();
 })();
