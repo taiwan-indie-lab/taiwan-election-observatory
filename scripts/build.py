@@ -22,8 +22,10 @@ print(f"wrote {out} ({out.stat().st_size // 1024} KB)")
 
 # 快取破壞：index.html 引用的 css/js 加上版本號，部署後訪客會立刻載入新版
 import re
-idx = ROOT / "site" / "index.html"
 ver = datetime.datetime.now().strftime("%Y%m%d%H%M%S")
-html = idx.read_text(encoding="utf-8")
-html = re.sub(r'(src|href)="((?:geo/)?[\w.-]+\.(?:js|css))(?:\?v=\d+)?"', lambda m: f'{m.group(1)}="{m.group(2)}?v={ver}"', html)
-idx.write_text(html, encoding="utf-8")
+for idx in (ROOT / "site" / "index.html", ROOT / "site" / "guide.html"):
+    if not idx.exists():
+        continue
+    html = idx.read_text(encoding="utf-8")
+    html = re.sub(r'(src|href)="((?:geo/)?[\w.-]+\.(?:js|css))(?:\?v=\d+)?"', lambda m: f'{m.group(1)}="{m.group(2)}?v={ver}"', html)
+    idx.write_text(html, encoding="utf-8")

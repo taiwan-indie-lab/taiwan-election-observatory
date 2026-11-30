@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使用說明｜台灣選舉觀測站</title>
+<script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";</script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#18191d">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=20261130102058">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><a href="./" style="text-decoration:none">台灣選舉觀測站</a> <span class="tag">使用說明</span></div>
+    <div class="top-right"><a class="theme-btn" href="./" style="text-decoration:none">← 回到網站</a></div>
+  </div>
+</header>
+<main class="guide">
+  <h1>一分鐘看懂這個網站</h1>
+  <p class="lede">有中文語音旁白，請開聲音。手機可橫放觀看。</p>
+  <video id="tutorial" class="tutorial" controls playsinline preload="metadata" poster="media/tutorial-poster.jpg"><source src="media/tutorial.mp4" type="video/mp4"></video>
+
+  <h2>五個步驟</h2>
+  <ol class="guide-steps">
+    <li><b>看總覽</b>：最上面是賴清德的連任機率，下面「勝負三關鍵」告訴你目前最影響勝負的三件事：藍白合不合、在野推誰、執政評價。</li>
+    <li><b>看對決情境</b>（01 總統）：八種可能的對決，各有勝率。點任一張卡片，下方的縣市地圖與戰場圖會切換成那個情境。</li>
+    <li><b>看地方版圖</b>（03 地方版圖）：用「選擇縣市」選單或直接點地圖，上方按鈕可切換圖層（勝率、人口結構、議員、村里長）。</li>
+    <li><b>點鄉鎮市區</b>：會打開詳細卡，列出縣市長、鄉鎮市長、議員、代表、總統的得票與候選人姓名；最下面的村里地圖可切換「里長、各里得票、政黨票、代表選區」。</li>
+    <li><b>選區地圖</b>（02 立委、04 九合一）：立委、議員、政黨票、原住民選區都有地圖，點選區看各里得票。</li>
+  </ol>
+
+  <h2>常見問題</h2>
+  <dl class="faq">
+    <dt>資料多久更新一次？</dt><dd>每天早上 7:30 自動檢查新民調、候選人與選舉資料；網站右上角與左側目錄會顯示最後更新時間。</dd>
+    <dt>勝率是怎麼算的？</dt><dd>綜合五個訊號（結構基本盤、對決民調、執政評價、2026 地方選舉、學術政黨認同），每種對決情境模擬 20,000 次。民調會先依各機構在 2026 選舉的準確度加權。詳見網站「08 方法與更新」。</dd>
+    <dt>資料從哪裡來？</dt><dd>選舉結果來自中央選舉委員會（2026 開票網站、選舉資料庫），人口來自內政部戶政司，政黨認同來自政大選舉研究中心。各頁下方都有標示來源。</dd>
+    <dt>可以裝在手機上嗎？</dt><dd>可以。網站右上角「下載 App」：iPhone 用 Safari「分享 → 加入主畫面」，Android 用 Chrome「安裝應用程式」。免費、不需要帳號。</dd>
+    <dt>為什麼有些村里顯示「—」？</dt><dd>少數村里在 2022 年後整併或改名，地圖還是舊邊界，對不到新的開票資料。</dd>
+  </dl>
+  <p><a class="theme-btn" href="./" style="text-decoration:none">← 回到網站</a></p>
+</main>
+<script>
+  // 主題按鈕不在此頁；只沿用使用者的主題設定
+</script>
+</body>
+</html>

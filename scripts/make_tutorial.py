@@ -17,8 +17,8 @@ LINES = [
     "在地方版圖，可以用選單選縣市，或直接點地圖，再切換不同圖層。",
     "點任一個鄉鎮市區，就能看到各級選舉的政黨比例和候選人姓名。",
     "切換分頁，可以看里長、各里得票和政黨票。點任一個里，就能看所有候選人在這個里的得票。",
-    "立委和議員選區地圖也一樣，點選區就能看各里得票。",
-    "右上角可以切換深色模式，或把網站下載成App；左側目錄可以快速跳到各章節。",
+    "立委、議員、政黨票和原住民選區都有地圖，點選區就能看各里得票。",
+    "右上角可以看使用說明、切換深色模式，或把網站下載成App；左側目錄可以快速跳到各章節。",
     "資料每天自動更新，歡迎多加利用。",
 ]
 def tts(text, path):
@@ -95,11 +95,12 @@ with sync_playwright() as p:
     scroll_to(page, "#vblock", -90); step(page, "⑤ 切換分頁：里長、各里得票、政黨票…")
     point(page, "#vblock [data-mode='pres']", pause=1.4)
     point(page, "#vblock .vrow >> nth=2", pause=1.8)
-    scroll_to(page, "#legis-map"); step(page, "⑥ 立委、議員選區地圖：點選區看各里得票")
+    scroll_to(page, "#legis-map"); step(page, "⑥ 立委、議員、政黨票、原住民選區：點選區看各里得票")
     point(page, "#legis-map .lgzoom path[data-k] >> nth=1", pause=2.2)
-    scroll_to(page, "#leg-vill", -90); time.sleep(1.6)
+    scroll_to(page, "#leg-vill", -90); time.sleep(1.2)
+    scroll_to(page, "#partylist"); time.sleep(1.4)
     page.evaluate("window.scrollTo({top: 0, behavior: 'smooth'})"); time.sleep(1.2)
-    step(page, "⑦ 右上角可切換深色模式、下載成 App；左側目錄可快速跳章節")
+    step(page, "⑦ 右上角：使用說明、深色模式、下載 App；左側目錄可跳章節")
     point(page, "#theme-btn", click=False, pause=2.4)
     step(page, "資料每天自動更新　台灣選舉觀測站"); time.sleep(CLIPS[-1][1] + 0.8)
     vid = page.video.path()

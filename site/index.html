@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="選舉觀測站">
-<link rel="stylesheet" href="style.css?v=20261130101344">
+<link rel="stylesheet" href="style.css?v=20261130102058">
 </head>
 <body>
 <header class="top">
@@ -23,6 +23,7 @@
     <div class="top-right">
       <span class="updated" id="updated-top" title="網站最後一次重新計算與發布的時間"></span>
       <button class="theme-btn" id="theme-btn" type="button"></button>
+      <a class="theme-btn guide-btn" href="guide.html" style="text-decoration:none">▶ <span class="long">使用</span>說明</a>
       <button class="theme-btn install-btn" id="install-btn" type="button" hidden>⬇ <span class="long">下載 </span>App</button>
     </div>
   </div>
@@ -43,7 +44,7 @@
       <div class="blocks">
         <div class="hero span2">
           <div>
-            <p class="eyebrow">資料截至 <span id="asof"></span>　·　最後更新 <span id="built"></span></p>
+            <p class="eyebrow">資料截至 <span id="asof"></span>　·　最後更新 <span id="built"></span>　·　<a href="guide.html" class="guide-link">第一次來？看一分鐘教學 ▶</a></p>
             <h1>2028 總統大選：<span id="hero-line"></span></h1>
             <p class="lede" id="hero-sub"></p>
           </div>
@@ -51,10 +52,6 @@
         </div>
         <div class="kpis kpis4 span2" id="kpis"></div>
         <div class="panel span2"><h3>勝負三關鍵</h3><div id="keys3"></div></div>
-        <div class="panel span2 tut-panel"><h3>一分鐘看懂這個網站</h3>
-          <video id="tutorial" class="tutorial" controls playsinline preload="metadata" poster="media/tutorial-poster.jpg"><source src="media/tutorial.mp4" type="video/mp4"></video>
-          <p class="hint">有中文語音旁白（請開聲音）。示範：看結論、切換情境、點縣市與鄉鎮、看各里得票。手機可橫放觀看。</p>
-        </div>
       </div>
     </section>
 
@@ -205,10 +202,10 @@
   <p class="hint">裝好後會像一般 App 一樣有圖示、全螢幕開啟，沒有網路時也能看最後一次載入的內容；資料每天自動更新。免費、不需要帳號，也不會收集個人資料。</p>
   <form method="dialog"><button class="theme-btn">知道了</button></form>
 </dialog>
-<script src="pwa.js?v=20261130101344"></script>
-<script src="geo/taiwan.js?v=20261130101344"></script>
-<script src="charts.js?v=20261130101344"></script>
-<script src="data.js?v=20261130101344"></script>
-<script src="app.js?v=20261130101344"></script>
+<script src="pwa.js?v=20261130102058"></script>
+<script src="geo/taiwan.js?v=20261130102058"></script>
+<script src="charts.js?v=20261130102058"></script>
+<script src="data.js?v=20261130102058"></script>
+<script src="app.js?v=20261130102058"></script>
 </body>
 </html>
