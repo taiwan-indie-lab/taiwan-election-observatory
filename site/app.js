@@ -152,7 +152,7 @@ function renderMap() {
   const G = window.TW_GEO;
   const SHORT = { HSC: "竹市", HSZ: "竹縣", CYI: "嘉市", CYQ: "嘉縣" };
   const SMALL = new Set(["TPE", "HSC", "CYI", "KEE"]);
-  const LABEL_OFF = { TPE: [-2, 2], NTPC: [14, 20], KEE: [8, -4], HSC: [-10, 0], CYI: [-12, 0], CHA: [-4, 0], YUN: [-6, 0], TNN: [-6, 4], KHH: [-14, -10], PEN: [8, 0] };
+  const LABEL_OFF = { TPE: [-2, -2], NTPC: [-16, 44], KEE: [8, -4], HSC: [-10, 0], CYI: [-12, 0], CHA: [-4, 0], YUN: [-6, 0], TNN: [-6, 4], KHH: [-14, -10], PEN: [8, 0] };
   const cells = C.map(c => {
     const v = L.val(c), bg = v == null ? NEUTRAL : L.color(v, c), b = G.bbox[c.id];
     const [ox, oy] = LABEL_OFF[c.id] || [0, 0];
@@ -162,7 +162,7 @@ function renderMap() {
   $("#tilemap").innerHTML = `<svg class="twmap" viewBox="${G.viewBox.join(" ")}" role="img" aria-label="台灣縣市地圖：${esc(L.name())}">
     ${G.insets.map(i => `<rect class="inset" x="${i.box[0]}" y="${i.box[1]}" width="${i.box[2]}" height="${i.box[3]}" rx="6"/><text class="inset-t" x="${i.box[0] + 6}" y="${i.box[1] + 12}">${byId[i.id].name}</text>`).join("")}
     ${cells.map(x => `<path class="cty ${x.c.id === selCounty ? "sel" : ""}" data-id="${x.c.id}" d="${G.paths[x.c.id]}" fill="${x.bg}" tabindex="0"><title>${x.c.name}：${esc(L.lab(x.v, x.c))}</title></path>`).join("")}
-    ${cells.filter(x => !["KIN", "LIE"].includes(x.c.id)).map(x => `<text class="lab ${SMALL.has(x.c.id) ? "sm" : ""}" x="${x.cx.toFixed(1)}" y="${x.cy.toFixed(1)}" fill="${x.txt}">${SHORT[x.c.id] || x.c.name.slice(0, 2)}${SMALL.has(x.c.id) ? "" : `<tspan x="${x.cx.toFixed(1)}" dy="12">${esc(L.lab(x.v, x.c))}</tspan>`}</text>`).join("")}
+    ${cells.filter(x => !["KIN", "LIE"].includes(x.c.id)).map(x => `<text class="lab ${SMALL.has(x.c.id) ? "sm" : ""}" x="${x.cx.toFixed(1)}" y="${x.cy.toFixed(1)}" fill="${x.txt}">${SHORT[x.c.id] || x.c.name.slice(0, 2)}${SMALL.has(x.c.id) && x.c.id !== "TPE" ? "" : `<tspan x="${x.cx.toFixed(1)}" dy="${x.c.id === "TPE" ? 10 : 12}" ${x.c.id === "TPE" ? 'style="font-size:9px"' : ""}>${esc(L.lab(x.v, x.c))}</tspan>`}</text>`).join("")}
   </svg><div class="maptip" id="maptip" hidden></div><p class="hint" style="margin:4px 0 0">地圖：${esc(G.attribution)}；金門、連江以小框放大顯示（金門小框不含烏坵）。</p>`;
   const tip = $("#maptip");
   document.querySelectorAll("#tilemap .twmap .cty[data-id]").forEach(el => {

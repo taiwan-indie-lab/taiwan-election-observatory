@@ -389,3 +389,6 @@ main{min-width:0}
 
 .cty-sel{font:inherit;font-size:14px;font-weight:600;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
 .lg-title .cty-sel{font-size:15px}
+
+/* 被包圍的小縣市加深邊框，避免和外圍縣市混淆 */
+#tilemap .cty[data-id="TPE"],#tilemap .cty[data-id="CYI"],#tilemap .cty[data-id="HSC"]{stroke:var(--ink);stroke-width:1.1}
