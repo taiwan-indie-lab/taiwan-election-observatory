@@ -374,3 +374,9 @@ main{min-width:0}
 .vdetail{margin-top:8px}
 
 @media (min-width:761px){.d-grid>svg.dmap{position:sticky;top:76px}}
+
+.twmap .rpo{fill:none;stroke:var(--ink);stroke-width:1.6;pointer-events:none;stroke-linejoin:round}
+.rmap .lgl{fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.rrow{padding:6px 8px;border-bottom:1px solid var(--line);font-size:13px}
+.rrow:last-child{border-bottom:0}
+.rrow .small{font-size:12px;margin:2px 0}

@@ -571,7 +571,8 @@ function districtCard(cid, n, d) {
 const pillP = p => `<span class="pill" style="background:${PC[p] || PC.IND}" title="${esc(PN[p] || (p === "IND" ? "無黨籍" : p))}">${esc((PN[p] || (p === "IND" ? "無" : String(p))).slice(0, 1))}</span>`;
 
 // ---------- 村里長（點鄉鎮市區後，在詳細卡內顯示） ----------
-let vPick = null;
+let vPick = null, vMode = "chief";
+const RDC = DARK ? ["#3987e5", "#d95926", "#199e70", "#c98500", "#d55181", "#9085e9", "#e66767", "#0ca30c"] : ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#6250d6", "#e34948", "#008300"];
 function villageBlock(cid, town) {
   const host = document.getElementById("vblock"); if (!host) return;
   if (!window.TW_VILL || !window.TW_VILL[cid]) {
@@ -581,13 +582,15 @@ function villageBlock(cid, town) {
   const T = window.TW_VILL[cid][town];
   if (!T) { host.innerHTML = '<p class="hint">沒有這個區的村里資料。</p>'; return; }
   const R = T.r || {}, names = Object.keys(T.v);
+  const dd = (DS[cid] || {})[town] || {}, reps = (dd.rep2026 || []).filter(x => !x.ind), hasRp = !!T.rp && reps.length > 0;
+  if (vMode === "rep" && hasRp) return repBlock(cid, town, T, reps, host, names);
   const unit = town.endsWith("鄉") ? "村" : "里";
   const win = n => (R[n] || []).find(x => x[3]) || null;
   const col = n => { const w = win(n); if (!w) return DARK ? "#2a2a2e" : "#ecebe6"; const c = PC[w[1]] || PC.IND; return w[1] === "IND" ? mix(DARK ? "#1a1a19" : "#ffffff", c, .55) : c; };
   const cnt = {}; names.forEach(n => { const w = win(n); const k = w ? (PC[w[1]] && w[1] !== "IND" ? w[1] : "IND") : "none"; cnt[k] = (cnt[k] || 0) + 1; });
   const [x0, y0, x1, y1] = T.bbox, pad = Math.max(x1 - x0, y1 - y0) * .03 + 1;
   const order = names.slice().sort((a, b) => a.localeCompare(b, "zh-Hant"));
-  host.innerHTML = `<h5>2026 ${unit}長（${names.length} 個${unit}）　${["KMT", "DPP", "TPP", "IND"].filter(k => cnt[k]).map(k => `${pillP(k)}${cnt[k]}`).join(" ")}${cnt.none ? `　<span class="muted">無人登記／待補 ${cnt.none}</span>` : ""}</h5>
+  host.innerHTML = `${hasRp ? `<div class="d-tabs"><button class="on">${unit}長</button><button data-mode="rep">代表選區</button></div>` : ""}<h5>2026 ${unit}長（${names.length} 個${unit}）　${["KMT", "DPP", "TPP", "IND"].filter(k => cnt[k]).map(k => `${pillP(k)}${cnt[k]}`).join(" ")}${cnt.none ? `　<span class="muted">無人登記／待補 ${cnt.none}</span>` : ""}</h5>
     <div class="vgrid">
       <svg viewBox="${x0 - pad} ${y0 - pad} ${x1 - x0 + 2 * pad} ${y1 - y0 + 2 * pad}" class="twmap vmap" role="img" aria-label="${esc(town)}各${unit}${unit}長政黨">
         ${names.map(n => `<path class="cty vv ${n === vPick ? "picked" : ""}" data-v="${esc(n)}" d="${T.v[n]}" fill="${col(n)}"><title>${esc(n)}</title></path>`).join("")}
@@ -597,6 +600,33 @@ function villageBlock(cid, town) {
     </div>
     ${vPick && R[vPick] ? `<div class="vdetail"><h5>${esc(vPick)}：全部候選人</h5>${voteBars(R[vPick].map(r => [r[0], r[1], r[2], r[3]]), { scale: 100 })}</div>` : `<p class="hint">點地圖或名單上的${unit}，看全部候選人得票。灰白色：無黨籍當選（大多數村里長未掛政黨）；「—」為 2022 年後整併或改名的村里，地圖仍是舊邊界。</p>`}`;
   host.querySelectorAll("[data-v]").forEach(el => el.addEventListener("click", () => { vPick = el.dataset.v; villageBlock(cid, town); }));
+  host.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { vMode = b.dataset.mode; villageBlock(cid, town); });
+}
+function repBlock(cid, town, T, reps, host, names) {
+  const unit = town.endsWith("鄉") ? "村" : "里";
+  const nos = [...new Set(Object.values(T.rd))].sort((a, b) => a - b);
+  const col = n => { const d = T.rd[n]; return d ? mix(DARK ? "#1a1a19" : "#ffffff", RDC[(d - 1) % RDC.length], .45) : (DARK ? "#2a2a2e" : "#ecebe6"); };
+  const [x0, y0, x1, y1] = T.bbox, pad = Math.max(x1 - x0, y1 - y0) * .03 + 1;
+  const fs = Math.max(x1 - x0, y1 - y0) / 14;
+  host.innerHTML = `<div class="d-tabs"><button data-mode="chief">${unit}長</button><button class="on">代表選區</button></div>
+    <h5>2026 ${esc(town)}民代表：${reps.length} 個選區、${reps.reduce((a, x) => a + (x.seats || 0), 0)} 席</h5>
+    <div class="vgrid">
+      <svg viewBox="${x0 - pad} ${y0 - pad} ${x1 - x0 + 2 * pad} ${y1 - y0 + 2 * pad}" class="twmap vmap rmap" role="img" aria-label="${esc(town)}代表選區">
+        ${names.map(n => `<path class="vv" d="${T.v[n]}" fill="${col(n)}" style="stroke:${col(n)}"><title>${esc(n)}：第 ${T.rd[n] || "?"} 選區</title></path>`).join("")}
+        ${nos.map(d => `<path class="rpo" data-d="${d}" d="${T.rp[d] || ""}"/>`).join("")}
+        <g class="rpl"></g>
+      </svg>
+      <div class="vlist">${reps.map(x => { const vs = names.filter(n => T.rd[n] === x.no);
+        return `<div class="rrow"><b><i class="dot" style="background:${RDC[(x.no - 1) % RDC.length]}"></i>第 ${x.no} 選區・${x.seats} 席</b>
+          <div class="muted small">${vs.map(esc).join("、")}</div>
+          <div>${x.c.filter(r => r[3]).map(r => `<span class="nm">${pillP(r[1])}${esc(r[0])}</span>`).join(" ")}</div></div>`; }).join("")}</div>
+    </div>
+    <p class="hint">代表選區範圍依中選會選舉資料庫 2022 年各村里開票整理（2026 選區數相同者沿用）；顏色只用來區分選區，不代表政黨。各代表得票見上方「代表」欄。</p>`;
+  const svg = host.querySelector(".rmap"), g = svg.querySelector(".rpl");
+  svg.querySelectorAll(".rpo").forEach(el => { const b = el.getBBox(); if (!b.width) return;
+    const t = document.createElementNS("http://www.w3.org/2000/svg", "text"); t.setAttribute("x", b.x + b.width / 2); t.setAttribute("y", b.y + b.height / 2 + fs * .35);
+    t.setAttribute("class", "lgl"); t.style.fontSize = fs + "px"; t.textContent = el.dataset.d; g.appendChild(t); });
+  host.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { vMode = b.dataset.mode; villageBlock(cid, town); });
 }
 
 // ---------- 議員選區地圖 ----------

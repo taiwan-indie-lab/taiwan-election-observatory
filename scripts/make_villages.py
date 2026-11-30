@@ -26,11 +26,70 @@ def rings(g):
                 pts.extend(p if not pts else p[1:])
             yield pts
 by = collections.defaultdict(list)
+garcs = {}
 for g in topo["objects"]["villages"]["geometries"]:
     p = g["properties"]
     if p["TOWNNAME"] == "烏坵鄉" or not p.get("VILLNAME"):
         continue
     by[CID[N(p["COUNTYNAME"])]].append((N(p["TOWNNAME"]), N(p["VILLNAME"]), list(rings(g))))
+    garcs.setdefault(CID[N(p["COUNTYNAME"])], []).append((N(p["TOWNNAME"]), N(p["VILLNAME"]), g))
+RD = {}
+_rd = ROOT / "data/rep_district_villages.json"
+if _rd.exists():
+    RD = json.load(open(_rd, encoding="utf-8"))["county"]
+SKIP_RD = {("CHA", "田尾鄉"), ("PIF", "南州鄉"), ("TTT", "金峰鄉")}  # 2022→2026 代表選區數改變，邊界可能不同
+
+def ring_arcs(g):
+    polys = g["arcs"] if g["type"] == "MultiPolygon" else [g["arcs"]] if g["type"] == "Polygon" else []
+    return [ring for poly in polys for ring in poly]
+
+def rep_outlines(cid, town, proj):
+    """把同一鄉鎮內同一代表選區的村里合併，回傳 {選區號: path}。"""
+    rd = RD.get(cid, {}).get(town)
+    if not rd or (cid, town) in SKIP_RD:
+        return None, None
+    items = [(v, g) for (t_, v, g) in garcs[cid] if t_ == town]
+    look = lambda v: rd.get(v) or rd.get(v.replace("[", "").replace("]", ""))
+    owner = {}
+    for v, g in items:
+        for ring in ring_arcs(g):
+            for a in ring:
+                owner.setdefault(a if a >= 0 else ~a, []).append(look(v))
+    segs = collections.defaultdict(list)
+    for v, g in items:
+        d = look(v)
+        if d is None:
+            continue
+        for ring in ring_arcs(g):
+            for a in ring:
+                if owner[a if a >= 0 else ~a].count(d) == 1:
+                    segs[d].append(arcs[a] if a >= 0 else arcs[~a][::-1])
+    out = {}
+    for d, ss in segs.items():
+        start = collections.defaultdict(list)
+        for s in ss:
+            start[s[0]].append(s)
+        used, parts = set(), []
+        for s in ss:
+            if id(s) in used:
+                continue
+            ring = list(s); used.add(id(s))
+            while ring[-1] != ring[0]:
+                nxt = next((c for c in start.get(ring[-1], []) if id(c) not in used), None)
+                if nxt is None:
+                    break
+                used.add(id(nxt)); ring.extend(nxt[1:])
+            pts = [proj(lo, la) for lo, la in ring]
+            simp = [pts[0]]
+            for q in pts[1:]:
+                if abs(q[0] - simp[-1][0]) + abs(q[1] - simp[-1][1]) > 0.6:
+                    simp.append(q)
+            if len(simp) >= 3:
+                parts.append("M" + "L".join(f"{x:.1f},{y:.1f}" for x, y in simp) + "Z")
+        out[str(d)] = "".join(parts)
+    vmap = {v: look(v) for v, _ in items}
+    return out, vmap
+
 VC = {}
 _vc = ROOT / "data/village_chiefs.json"
 if _vc.exists():
@@ -72,6 +131,9 @@ for cid, items in by.items():
             cand = [k for k in res if len(k) == len(vv) and sum(a != b for a, b in zip(k, vv)) == 1 and k[-1] == vv[-1]]
             return res[cand[0]] if len(cand) == 1 else []
         T["r"] = {v: look(v) for v in T["v"]}
+        rp, vmap = rep_outlines(cid, town, lambda lo, la: ((lo - min(lons)) * cl * k, (max(lats) - la) * k))
+        if rp:
+            T["rp"], T["rd"] = rp, {v: n for v, n in vmap.items() if n}
         unmatched.extend(f"{town}{v}" for v in T["v"] if not T["r"][v])
     f = dst / f"{cid}.js"
     f.write_text(f"(window.TW_VILL=window.TW_VILL||{{}})[{json.dumps(cid)}]=" + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
