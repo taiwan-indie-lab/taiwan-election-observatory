@@ -16,9 +16,14 @@ for name in ("counties", "polls", "scenarios", "forecast", "ai_views", "sources"
     p = D / f"{name}.json"
     bundle[name] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 bundle["built"] = datetime.datetime.now().isoformat(timespec="minutes")
+# 點選後才需要的大型資料另存 data-detail.js（首頁先顯示，背景再載入）
+DETAIL = ("districts", "council_districts", "indigenous_2024", "partylist_2024")
+detail = {k: bundle.pop(k) for k in DETAIL}
 out = ROOT / "site" / "data.js"
 out.write_text("window.DATA = " + json.dumps(bundle, ensure_ascii=False) + ";\n", encoding="utf-8")
-print(f"wrote {out} ({out.stat().st_size // 1024} KB)")
+out2 = ROOT / "site" / "data-detail.js"
+out2.write_text("window.DATA_DETAIL = " + json.dumps(detail, ensure_ascii=False) + ";\n", encoding="utf-8")
+print(f"wrote {out} ({out.stat().st_size // 1024} KB) + {out2.name} ({out2.stat().st_size // 1024} KB)")
 
 # 快取破壞：index.html 引用的 css/js 加上版本號，部署後訪客會立刻載入新版
 import re

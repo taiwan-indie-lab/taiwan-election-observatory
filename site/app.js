@@ -761,7 +761,7 @@ function councilVillages(cid, dists) {
 }
 
 // ---------- 鄉鎮市區選民結構 ----------
-const DS = D.districts?.county || {};
+let DS = D.districts?.county || {};
 let dLayer = "age65", dSel = null;
 const DLAYERS = {
   age65: { name: "高齡（65+）", val: d => d.age65, lo: 10, hi: 32, unit: "%", legend: ["10%", "32%+"] },
@@ -1101,5 +1101,7 @@ function renderKeys3() {
 
 
 renderMatchups(); renderTabs(); renderMap(); whatif();
-selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble(); renderLevels(); renderCandidates(); renderLegis(); renderAcademic(); renderDistrict(); renderDistrictTable(); renderLegisMap(); renderCouncilMap(); renderIndigenous(); renderPartyList(); renderKeys3();
+selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble(); renderLevels(); renderCandidates(); renderLegis(); renderAcademic(); renderLegisMap(); renderKeys3();
+// 大型細節資料（各區得票、議員選區、原住民、政黨票）背景載入後再畫
+loadScript("data-detail.js", () => { Object.assign(D, window.DATA_DETAIL || {}); DS = D.districts?.county || {}; renderDistrict(); renderDistrictTable(); renderCouncilMap(); renderIndigenous(); renderPartyList(); });
 })();
