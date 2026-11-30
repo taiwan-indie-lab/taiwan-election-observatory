@@ -1,6 +1,6 @@
 // 離線快取：網頁本體「先連網、失敗才用快取」（每日更新能立刻看到）；
 // 帶 ?v= 版本號的 js/css 與圖示「先用快取」（版本號變了就是新檔）。
-const CACHE = "tw-election-v1";
+const CACHE = "tw-election-v2";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", e => {
@@ -12,6 +12,7 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
+  if (req.headers.has("range") || new URL(req.url).pathname.includes("/media/")) return;  // 影片分段請求交給瀏覽器
   const url = new URL(req.url);
   const versioned = url.searchParams.has("v") || url.pathname.includes("/icons/");
   if (versioned) {
