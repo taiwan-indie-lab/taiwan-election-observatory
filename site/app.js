@@ -1073,6 +1073,32 @@ function renderPartyList() {
   const bk = host.querySelector("#pl-back"); if (bk) bk.onclick = () => { plCty = null; renderPartyList(); };
 }
 
+// ---------- 總覽：勝負三關鍵 ----------
+function renderKeys3() {
+  const host = $("#keys3"); if (!host) return;
+  const wavg = arr => { const w = arr.reduce((a, m) => a + m.likelihood, 0) || 1; return arr.reduce((a, m) => a + m.dpp_win_prob * m.likelihood, 0) / w; };
+  const U = F.matchups.filter(m => m.type === "藍白合"), T3 = F.matchups.filter(m => m.type === "三腳督");
+  const co = D.candidates?.coalition || {}, up = Math.round((co.unified_prob ?? 0.65) * 100);
+  const sd = D.scenarios.national_sd, core = F.signals.core_dpp_two_party, wA = F.signals.weights.appr, slope = D.scenarios.approval_slope;
+  const dlt = d => (Phi((core + slope * d * wA - 50) / sd) - Phi((core - 50) / sd)) * 100;
+  const ap = P.approval[0];
+  const opp = U.slice().sort((a, b) => a.dpp_win_prob - b.dpp_win_prob);
+  const bar = (v, c) => `<div class="k3bar"><i style="width:${v}%;background:${c}"></i></div>`;
+  host.innerHTML = `<div class="k3">
+    <div class="k3c"><div class="k3t">① 藍白合不合</div><div class="k3v">${up}%<span>整合機率估計</span></div>
+      <div class="k3r"><span>合：賴勝率</span><b>${fmt(wavg(U), 0)}%</b></div>${bar(wavg(U), PC.DPP)}
+      <div class="k3r"><span>破局三腳督：賴勝率</span><b>${fmt(wavg(T3), 0)}%</b></div>${bar(wavg(T3), PC.DPP)}
+      <p class="hint">最大變數：整合與否讓勝率相差約 ${fmt(wavg(T3) - wavg(U), 0)} 個百分點。目前狀態：${esc(co.status || "—")}。</p></div>
+    <div class="k3c"><div class="k3t">② 在野推誰（藍白合下）</div>
+      ${opp.map(m => `<div class="k3r"><span>${esc(m.label.replace(/賴清德 vs /, "").replace("（藍白合）", ""))}</span><b>賴 ${fmt(m.dpp_win_prob, 0)}%</b></div>${bar(m.dpp_win_prob, PC.DPP)}`).join("")}
+      <p class="hint">在野人選越強，賴的勝率越低；蔣萬安是賴最難對付的對手。</p></div>
+    <div class="k3c"><div class="k3t">③ 執政評價</div><div class="k3v">${fmt(ap.value, 1)}%<span>${esc(ap.pollster)}（${esc(ap.field_end)}）滿意度</span></div>
+      <div class="k3r"><span>滿意度 +5 點</span><b class="up">勝率 +${fmt(dlt(5), 0)}</b></div>
+      <div class="k3r"><span>滿意度 −5 點</span><b class="dn">勝率 ${fmt(dlt(-5), 0)}</b></div>
+      <p class="hint">滿意度是模型五個訊號中變動最快的一個；不同民調機構差距可達 6 點（美麗島 5 月 45.7%）。</p></div>
+  </div>`;
+}
+
 renderMatchups(); renderTabs(); renderMap(); whatif();
-selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble(); renderLevels(); renderCandidates(); renderLegis(); renderAcademic(); renderDistrict(); renderDistrictTable(); renderLegisMap(); renderCouncilMap(); renderIndigenous(); renderPartyList();
+selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble(); renderLevels(); renderCandidates(); renderLegis(); renderAcademic(); renderDistrict(); renderDistrictTable(); renderLegisMap(); renderCouncilMap(); renderIndigenous(); renderPartyList(); renderKeys3();
 })();

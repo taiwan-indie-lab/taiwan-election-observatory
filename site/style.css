@@ -397,3 +397,15 @@ main{min-width:0}
 
 .indtown{width:100%;max-height:340px;margin-bottom:8px}
 #indig .lgmap .cty{cursor:pointer}
+
+.k3{display:grid;grid-template-columns:1fr;gap:14px}
+.k3c{border-bottom:1px solid var(--line);padding-bottom:10px}.k3c:last-child{border-bottom:0}
+.k3t{font-weight:700;margin-bottom:4px}
+.k3v{font-size:26px;font-weight:800;line-height:1.1;margin-bottom:6px}.k3v span{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.k3r{display:flex;justify-content:space-between;font-size:14px;margin-top:4px}
+.k3r .up{color:var(--dpp)}.k3r .dn{color:var(--kmt)}
+.k3bar{height:8px;background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:4px;overflow:hidden;margin:2px 0 4px}.k3bar i{display:block;height:100%;border-radius:4px}
+.tutorial{width:100%;border-radius:10px;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
+
+@media (min-width:901px){.k3{grid-template-columns:repeat(3,1fr);gap:24px}.k3c{border-bottom:0;border-right:1px solid var(--line);padding:0 20px 0 0}.k3c:last-child{border-right:0}}
+.tut-panel video{max-width:820px;display:block;margin:0 auto}.tut-panel .hint{text-align:center}
