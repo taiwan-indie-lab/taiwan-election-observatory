@@ -15,7 +15,7 @@ _reg = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_reg); _
 _sp = importlib.util.spec_from_file_location("policy_analysis", pathlib.Path(__file__).with_name("policy_analysis.py"))
 _pa = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(_pa); _pa.build(ROOT / "data")
 bundle = {}
-for name in ("counties", "polls", "scenarios", "forecast", "ai_views", "sources", "schedule", "pollster_track", "demographics", "candidates", "forecast_registry", "academic", "districts", "changelog", "legis_composition", "legislative", "council_districts", "indigenous_2024", "partylist_2024", "policies"):
+for name in ("counties", "polls", "scenarios", "forecast", "ai_views", "sources", "schedule", "pollster_track", "demographics", "candidates", "forecast_registry", "academic", "districts", "changelog", "legis_composition", "legislative", "council_districts", "indigenous_2024", "partylist_2024", "policies", "legis_2026mayor"):
     p = D / f"{name}.json"
     bundle[name] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 bundle["built"] = datetime.datetime.now().isoformat(timespec="minutes")

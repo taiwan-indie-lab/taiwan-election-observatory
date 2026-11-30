@@ -11,6 +11,7 @@ const DARK = document.documentElement.dataset.theme === "dark";
 const PC = DARK ? { DPP: "#6a9a1a", KMT: "#4a74e6", TPP: "#16a5a5", IND: "#8a8a8f" } : { DPP: "#2e8b2e", KMT: "#2547a8", TPP: "#1ba3c6", IND: "#8a8a8f" };
 const NEUTRAL = DARK ? "#3a3a3e" : "#e9e7e1";
 const PN = { DPP: "民進黨", KMT: "國民黨", TPP: "民眾黨", IND: "無黨籍" };
+const PILL1 = { DPP: "民", KMT: "國", TPP: "眾", IND: "無" };  // 政黨小標籤（民進黨／民眾黨避免同字）
 const fmt = (v, d = 1) => (v == null ? "—" : Number(v).toFixed(d));
 const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
 
@@ -111,7 +112,7 @@ const LAYERS = {
     tip: c => { const v = c.council_vote2026?.share || {}; return `議員政黨得票：民進黨 ${v.DPP ?? 0}%、國民黨 ${v.KMT ?? 0}%、民眾黨 ${v.TPP ?? 0}%、無黨籍 ${v.IND ?? 0}%`; } },
   cseat: { name: () => "議會最大黨", group: "議員",
     val: c => { const s = c.council2026 || {}; const e = ["KMT", "DPP", "TPP", "IND"].map(k => [k, s[k] || 0]).sort((a, b) => b[1] - a[1])[0]; return { party: e[0], n: e[1], share: e[1] / s.total, s }; },
-    color: v => mix(NEUTRAL, PC[v.party], Math.min(1, 0.35 + v.share * 1.3)), lab: v => `${PN[v.party].slice(0, 1)}${v.n}/${v.s.total}`,
+    color: v => mix(NEUTRAL, PC[v.party], Math.min(1, 0.35 + v.share * 1.3)), lab: v => `${PILL1[v.party]}${v.n}/${v.s.total}`,
     tip: c => { const s = c.council2026 || {}; return `議員席次（共 ${s.total}）：國民黨 ${s.KMT ?? "未列"}、民進黨 ${s.DPP ?? "未列"}、民眾黨 ${s.TPP ?? "未列"}、無黨籍 ${s.IND ?? "未列"}`; } },
   cchg: { name: () => "議員席次變化 2022→26", group: "議員",
     val: c => { const a = c.council2022, b = c.council2026; if (!a || !b) return null; return ((b.DPP || 0) - (b.KMT || 0)) - ((a.DPP || 0) - (a.KMT || 0)); },
@@ -135,7 +136,7 @@ const LAYERS = {
     tip: c => { const v = c.village2026 || {}; return `無黨籍村里長 ${v.IND ?? 0} / ${v.total}` ; } },
   twn: { name: () => "鄉鎮市長最大黨", group: "村里長",
     val: c => { const t = c.township2026; if (!t) return null; const e = ["KMT", "DPP", "IND"].map(k => [k, t[k] || 0]).sort((a, b) => b[1] - a[1])[0]; return { party: e[0], n: e[1], share: e[1] / t.total, t }; },
-    color: v => mix(NEUTRAL, PC[v.party], Math.min(1, 0.35 + v.share * 1.1)), lab: v => v == null ? "無鄉鎮" : `${PN[v.party].slice(0, 1)}${v.n}/${v.t.total}`,
+    color: v => mix(NEUTRAL, PC[v.party], Math.min(1, 0.35 + v.share * 1.1)), lab: v => v == null ? "無鄉鎮" : `${PILL1[v.party]}${v.n}/${v.t.total}`,
     tip: c => { const t = c.township2026; return t ? `鄉鎮市長共 ${t.total} 席：國民黨 ${t.KMT}、民進黨 ${t.DPP}、無黨籍 ${t.IND}` : "此縣市沒有鄉鎮市長選舉（直轄市與省轄市的區長為官派）"; } },
   resid: { group: "預測與基本盤", name: () => "超額表現", val: c => F.demography?.county[c.id]?.residual, color: v => diverge(.5 + Math.max(-.5, Math.min(.5, v / 12))), lab: v => `${v > 0 ? "綠+" : "藍+"}${fmt(Math.abs(v), 1)}`, legend: ["藍營超出結構", "綠營超出結構"], grad: [0, 1] },
 };
@@ -184,7 +185,7 @@ function renderMap() {
   }
 }
 function stack(obj) {
-  return `<div class="stack">${Object.entries(obj).map(([k, v]) => `<span style="width:${v}%;background:${PC[k]}">${PN[k].slice(0, 1)} ${fmt(v, 1)}</span>`).join("")}</div>`;
+  return `<div class="stack">${Object.entries(obj).map(([k, v]) => `<span style="width:${v}%;background:${PC[k]}">${PILL1[k]} ${fmt(v, 1)}</span>`).join("")}</div>`;
 }
 function renderDetail() {
   if (!selCounty) return;
@@ -197,7 +198,7 @@ function renderDetail() {
       <dt>2026 縣市長</dt><dd><span class="pill" style="background:${PC[m.party]}">${PN[m.party]}</span>${esc(m.winner)} ${fmt(m.share, 2)}% vs ${esc(m.opp)}（${PN[m.opp_party]}）${fmt(m.opp_share, 2)}%
         ${m.flip ? `<span class="flip">　翻轉</span>` : ""}${m.pending ? `<div class="pend">⚠ 差距在驗票門檻內，結果可能變動</div>` : ""}</dd>
       <dt>投票率</dt><dd>${fmt(m.turnout, 2)}%</dd>
-      <dt>議會席次</dt><dd>${["KMT", "DPP", "TPP", "IND"].filter(k => c.council2026?.[k]).map(k => `${PN[k].slice(0, 1)} ${c.council2026[k]}`).join("、")}（共 ${c.council2026?.total ?? "—"} 席）<br><span class="hint" style="margin:0">2022：${["KMT", "DPP", "TPP", "IND"].filter(k => c.council2022?.[k]).map(k => `${PN[k].slice(0, 1)} ${c.council2022[k]}`).join("、")}</span></dd>
+      <dt>議會席次</dt><dd>${["KMT", "DPP", "TPP", "IND"].filter(k => c.council2026?.[k]).map(k => `${PILL1[k]} ${c.council2026[k]}`).join("、")}（共 ${c.council2026?.total ?? "—"} 席）<br><span class="hint" style="margin:0">2022：${["KMT", "DPP", "TPP", "IND"].filter(k => c.council2022?.[k]).map(k => `${PILL1[k]} ${c.council2022[k]}`).join("、")}</span></dd>
       <dt>村里長</dt><dd>${c.village2026 ? `共 ${c.village2026.total}：國 ${c.village2026.KMT ?? "未列"}、民 ${c.village2026.DPP ?? "未列"}、無 ${c.village2026.IND ?? "未列"}` : "—"}${c.township2026 ? `<br><span class="hint" style="margin:0">鄉鎮市長 ${c.township2026.total}：國 ${c.township2026.KMT}、民 ${c.township2026.DPP}、無 ${c.township2026.IND}</span>` : ""}</dd>
       <dt>議員得票</dt><dd>${c.council_vote2026 ? stack(Object.fromEntries(["DPP", "KMT", "TPP", "IND"].map(k => [k, c.council_vote2026.share[k] || 0]))) : "—"}</dd>
       <dt>2028 預測</dt><dd>${esc(mu().label)}：賴清德在此縣市勝出機率 <b>${fmt(prob, 0)}%</b></dd>
@@ -224,7 +225,7 @@ function hbar(obj, order) {
   return `<div class="hbar">${order.filter(k => obj[k]).map(k => `<span style="width:${obj[k] / tot * 100}%;background:${PC[k] || "#8a8a8f"}">${obj[k]}</span>`).join("")}</div>`;
 }
 $("#seat-bar").innerHTML = `<div class="hint">2022：國民黨 14、民進黨 5、民眾黨 1、無黨籍 2 → 2026：國民黨 ${seats.KMT}、民進黨 ${seats.DPP}、無黨籍 ${seats.IND}</div>`;
-$("#flip-list").innerHTML = `<h3 style="margin-top:14px">翻轉縣市（7）</h3><div class="flips">${C.filter(c => c.mayor2026.flip).map(c => `<span><span class="pill" style="background:${PC[c.mayor2026.party]}">${PN[c.mayor2026.party].slice(0, 1)}</span>${c.name}</span>`).join("")}</div>`;
+$("#flip-list").innerHTML = `<h3 style="margin-top:14px">翻轉縣市（7）</h3><div class="flips">${C.filter(c => c.mayor2026.flip).map(c => `<span><span class="pill" style="background:${PC[c.mayor2026.party]}">${PILL1[c.mayor2026.party]}</span>${c.name}</span>`).join("")}</div>`;
 const cc = D.counties.councils2026;
 const maxc = Math.max(...Object.values(cc.by_party));
 $("#council-bar").innerHTML = Object.entries(cc.by_party).map(([k, v]) => {
@@ -235,8 +236,8 @@ $("#grassroots").textContent = D.counties.grassroots_note;
 $("#mayor-table").innerHTML = `<tr><th>縣市</th><th>當選人</th><th>得票率</th><th>主要對手</th><th>得票率</th><th>差距</th><th>投票率</th><th></th></tr>` +
   [...C].sort((a, b) => (a.mayor2026.share - a.mayor2026.opp_share) - (b.mayor2026.share - b.mayor2026.opp_share)).map(c => {
     const m = c.mayor2026;
-    return `<tr><td>${c.name}</td><td><span class="pill" style="background:${PC[m.party]}">${PN[m.party].slice(0, 1)}</span>${esc(m.winner)}</td><td>${fmt(m.share, 2)}%</td>
-      <td><span class="pill" style="background:${PC[m.opp_party]}">${PN[m.opp_party].slice(0, 1)}</span>${esc(m.opp)}</td><td>${fmt(m.opp_share, 2)}%</td><td>${fmt(m.share - m.opp_share, 2)}</td><td>${fmt(m.turnout, 1)}%</td>
+    return `<tr><td>${c.name}</td><td><span class="pill" style="background:${PC[m.party]}">${PILL1[m.party]}</span>${esc(m.winner)}</td><td>${fmt(m.share, 2)}%</td>
+      <td><span class="pill" style="background:${PC[m.opp_party]}">${PILL1[m.opp_party]}</span>${esc(m.opp)}</td><td>${fmt(m.opp_share, 2)}%</td><td>${fmt(m.share - m.opp_share, 2)}</td><td>${fmt(m.turnout, 1)}%</td>
       <td>${m.flip ? '<span class="flip">翻轉</span>' : ""} ${m.pending ? '<span class="pend">待驗票</span>' : ""}</td></tr>`;
   }).join("");
 
@@ -280,7 +281,7 @@ function renderStructure() {
   $("#structure").innerHTML = `<h3>縣市結構模擬（${esc(mu().label)}）</h3>
     <p class="hint">縣市傾向 = 2024 總統 PVI ×60% + 2026 縣市長二黨得票差 ×25%（收縮 0.5）+ 2026 議會綠藍席次比 ×15%（收縮 0.3）；選舉人數依 2026 投票率調整。戰場指數 = 勝負接近程度 × 選舉人數。</p>
     <div class="table-scroll"><table><tr><th>戰場排名</th><th>縣市</th><th>選舉人（萬，投票率調整）</th><th>2026 勝負差</th><th>${COMPN.pvi24}</th><th>${COMPN.mayor26}</th><th>${COMPN.council26}</th><th>綜合傾向</th><th>綠勝機率</th><th>戰場指數</th></tr>
-    ${rows.map((x, i) => `<tr><td>${i + 1}</td><td>${x.c.name}</td><td>${fmt(x.d.electorate_10k, 1)}</td><td>${fmt(x.d.margin2026, 1)}（${PN[x.c.mayor2026.party].slice(0, 1)}）</td>
+    ${rows.map((x, i) => `<tr><td>${i + 1}</td><td>${x.c.name}</td><td>${fmt(x.d.electorate_10k, 1)}</td><td>${fmt(x.d.margin2026, 1)}（${PILL1[x.c.mayor2026.party]}）</td>
       <td>${signed(x.d.components.pvi24)}</td><td>${signed(x.d.components.mayor26)}</td><td>${signed(x.d.components.council26)}</td><td><b>${signed(x.d.lean)}</b></td>
       <td>${fmt(mu().county_dpp_prob[x.c.id], 0)}%</td><td>${fmt(x.d.battleground, 0)}</td></tr>`).join("")}</table></div>
     <p class="hint">「—」表示該縣市沒有綠 vs 在野的直接對決（例如花蓮、金門、連江為藍 vs 無黨），改由其他指標推估。議會席次為非官方彙整、僅含前三大黨。</p>`;
@@ -396,10 +397,10 @@ function renderLegis() {
   const counts = { 穩綠: 0, 傾綠: 0, 激戰: 0, 傾藍: 0, 穩藍: 0 };
   ds.forEach(d => { counts[tag(d.dpp_win_prob).replace(/<\/?b>/g, "")]++; });
   $("#legis-districts").innerHTML = `<div class="chart-legend">${Object.entries(counts).map(([k, v]) => `<span><b style="color:var(--ink)">${k} ${v}</b></span>`).join("")}</div>
-    <div class="table-scroll" style="max-height:440px;overflow-y:auto"><table><tr><th>選區</th><th>2024 當選</th><th>2024 綠營二黨得票（整合口徑）</th><th>2028 預測綠營二黨得票</th><th>2028 綠營勝率</th><th>分類</th></tr>
+    <div class="table-scroll" style="max-height:440px;overflow-y:auto"><table><tr><th>選區</th><th>2024 當選</th><th>2024 綠營二黨得票（整合口徑）</th><th>2026 縣市長 綠／藍（本選區）</th><th>2028 預測綠營二黨得票</th><th>2028 綠營勝率</th><th>分類</th></tr>
     ${ds.map(d => `<tr><td>${byId[d.county].name}${D.counties.counties.find(c => c.id === d.county) && LGN[d.county] > 1 ? `第${d.no}選區` : ""}</td>
-      <td><span class="pill" style="background:${PC[d.party2024] || PC.IND}">${(PN[d.party2024] || "無").slice(0, 1)}</span>${esc(d.winner2024)}</td>
-      <td>${fmt(d.d2p, 1)}%</td><td>${d.proj2028 != null ? fmt(d.proj2028, 1) + "%" : "—"}</td><td><div class="cbar2" style="width:120px;display:inline-block;vertical-align:middle"><i style="width:${d.dpp_win_prob}%;background:${diverge(d.dpp_win_prob / 100)}"></i></div> ${fmt(d.dpp_win_prob, 0)}%</td><td>${tag(d.dpp_win_prob)}</td></tr>`).join("")}</table></div>
+      <td><span class="pill" style="background:${PC[d.party2024] || PC.IND}">${(PILL1[d.party2024] || "無")}</span>${esc(d.winner2024)}</td>
+      <td>${fmt(d.d2p, 1)}%</td><td>${(() => { const m = D.legis_2026mayor?.districts?.[d.key]; return m ? `${fmt(m.DPP, 1)}／${fmt(m.KMT, 1)}${m.coverage < 99.9 ? `<span class="rng">（涵蓋 ${fmt(m.coverage, 0)}% 村里）</span>` : ""}` : "—"; })()}</td><td>${d.proj2028 != null ? fmt(d.proj2028, 1) + "%" : "—"}</td><td><div class="cbar2" style="width:120px;display:inline-block;vertical-align:middle"><i style="width:${d.dpp_win_prob}%;background:${diverge(d.dpp_win_prob / 100)}"></i></div> ${fmt(d.dpp_win_prob, 0)}%</td><td>${tag(d.dpp_win_prob)}</td></tr>`).join("")}</table></div>
     <p class="hint">「整合口徑」＝把第三人選票依陣營分配（同陣營 70%、跨陣營 15%）、民眾黨票依藍白合流向分配後的綠營比例；以 2024 實際結果校準，重現區域綠 37 席（實際 36）。2028 選區可能因重劃調整；基隆至雲林第 1 選區的 2024 數字待中選會覆核。</p>`;
 }
 function renderLegisShares(LG) {
@@ -422,7 +423,7 @@ function renderLegisShares(LG) {
         <div class="chart-legend">${Object.entries(seat).map(([k, v]) => `<span><i class="dot" style="background:${PC[k]}"></i>${PN[k]} <b style="color:var(--ink)">${v} 席・${fmt(v / 113 * 100, 0)}%</b></span>`).join("")}</div></div>
     </div>
     <div class="table-scroll"><table class="share-table"><tr><th>政黨</th><th>政黨票 %（80% 區間）</th><th>區域 73 席</th><th>不分區 34 席</th><th>原住民 6 席</th><th>總席次</th><th>席次比例</th></tr>
-    ${rows.map(([k, n, pv, d, l, i, t]) => `<tr><td><span class="pill" style="background:${PC[k] || PC.IND}">${n.slice(0, 1)}</span>${n}</td><td>${r(pv)}</td><td>${d ? r(d) : "—"}</td><td>${l ? r(l) : "0"}</td><td>${i ? r(i) : "—"}</td>
+    ${rows.map(([k, n, pv, d, l, i, t]) => `<tr><td><span class="pill" style="background:${PC[k] || PC.IND}">${k === "IND" ? "其" : PILL1[k]}</span>${n}</td><td>${r(pv)}</td><td>${d ? r(d) : "—"}</td><td>${l ? r(l) : "0"}</td><td>${i ? r(i) : "—"}</td>
       <td>${t ? `<b>${fmt(t.median, 0)}</b><span class="rng">（${t.p10}–${t.p90}）</span>` : "0"}</td><td>${t ? fmt(t.median / 113 * 100, 0) + "%" : "0%"}</td></tr>`).join("")}</table></div>
     <p class="hint">括號內是 80% 區間（20,000 次模擬中第 10–90 百分位）。各欄中位數相加不一定等於總席次。政黨票：以 2024 不分區為基準，依全國擺盪調整；民眾黨約 ${fmt(P.pv_TPP.median, 0)}%（2024 為 22.1%；政大政黨認同由 2023 年高峰 14.3% 降到 2026 年 8.8%，考量年輕選民補進，取中心值 17%），三腳督時略升。不分區 34 席依 5% 門檻與最大餘數法分配；其他小黨合計約 ${fmt(P.pv_OTH.median, 1)}%，單一政黨難以跨過 5% 門檻。區域選區以「綠營 vs 在野整合」計算，在野席次列在國民黨（2024 民眾黨區域 0 席）。原住民 6 席以 2024 為基準（藍 3＋藍營無黨 1、綠 2）。</p>`;
 }
@@ -467,12 +468,34 @@ function renderPolicy() {
     <p class="hint">${esc(L.redistricting?.status || "")}${L.party_timelines ? " 提名時程：" + Object.entries(L.party_timelines).map(([k, v]) => `${PN[k] || k} ${v}`).map(esc).join("；") : ""}　名單每天自動更新（截至 ${esc(L.as_of || "")}）。</p>`;
 }
 
+// ---------- 2027 立委補選 ----------
+function renderByelection() {
+  const host = $("#byelection"), B = D.policies?.byelection2027; if (!host || !B) return;
+  const LD = Object.fromEntries((F.legislative?.districts || []).map(d => [d.key, d]));
+  const cid = n => (C.find(c => c.name === String(n).replace("臺", "台")) || {}).id;
+  const ST = { nominee: "正式提名", declared: "表態參選", reported: "媒體報導" };
+  const seats = B.seats || [];
+  host.innerHTML = `<h3>2027 立委補選：${seats.length} 席出缺</h3>
+    <p class="hint">${esc(B.timing?.text || "")}${srcLinks(B.timing?.sources).replace("<div", "<span").replace("</div>", "</span>")}</p>
+    <div class="pol-grid">${seats.map(s => { const k = `${cid(s.county)}-${s.no}`, d = LD[k], m = D.legis_2026mayor?.districts?.[k];
+      return `<div class="pol-card" style="border-top:4px solid ${PC[s.outgoing_party] || PC.IND}"><h4>${esc(s.county)}${LGN[cid(s.county)] > 1 ? `第${s.no}選區` : ""}</h4>
+        <div class="pol-share">原任：${pillP(PC[s.outgoing_party] ? s.outgoing_party : "IND")}${esc(s.outgoing)}（${esc(s.reason || "")}）</div>
+        <table class="bytab"><tr><td>2024 立委（綠營二黨）</td><td>${d ? fmt(d.d2p, 1) + "%" : "—"}</td></tr>
+          <tr><td>2026 縣市長 綠／藍</td><td>${m ? `${fmt(m.DPP, 1)}／${fmt(m.KMT, 1)}` : "—"}</td></tr>
+          <tr><td>2028 模型：綠營勝率</td><td>${d ? fmt(d.dpp_win_prob, 0) + "%" : "—"}</td></tr></table>
+        ${(s.candidates || []).length ? `<ul>${s.candidates.map(c => `<li>${pillP(PC[c.party] ? c.party : "IND")}<b>${esc(c.name)}</b>　<span class="rng">${ST[c.status] || esc(c.status || "")}</span>${c.background ? `<br><span class="rng">${esc(c.background)}</span>` : ""}${(c.points || []).length ? `<br>${c.points.map(esc).join("；")}` : ""}${srcLinks(c.sources)}</li>`).join("")}</ul>` : '<p class="hint">尚無提名或表態人選。</p>'}
+        ${srcLinks(s.sources)}</div>`; }).join("")}</div>
+    ${(B.strategy || []).length ? `<h5>各黨布局</h5><ul class="pol-notes">${B.strategy.map(x => `<li>${esc(x.text)}${srcLinks(x.sources)}</li>`).join("")}</ul>` : ""}
+    <div class="aibox"><b>AI 分析</b><p>補選通常投票率低、組織動員比重高，不能直接套用大選模型；表中「2026 縣市長」是兩天前的最新真實投票，最能反映選區當下氣氛，「2028 模型勝率」則是以全國民意推估的大選情境，兩者方向一致的選區較能預判，不一致的選區值得觀察。這 ${seats.length} 席的結果也會改變現有國會席次與 2028 前的朝野力量。</p></div>
+    <p class="hint">名單與時程每天自動更新（截至 ${esc(B.as_of || "")}）。</p>`;
+}
+
 // ---------- 候選人動態 ----------
 const STATUS = { potential: ["可能人選", "#8a8a8f"], declared: ["表態參選", "#b4572b"], primary: ["初選中", "#c98a12"], nominee: ["正式提名", "#2e7d5b"], withdrawn: ["退出／不選", "#b0b0b5"] };
 function renderCandidates() {
   const CJ = D.candidates; if (!CJ) return;
   const share = {}; F.matchups.forEach(m => { share[m.opp] = (share[m.opp] || 0) + m.likelihood; });
-  $("#cand-board").innerHTML = Object.entries(CJ.parties).map(([k, p]) => `<div class="cand-col"><h4><span class="pill" style="background:${PC[k]}">${p.name.slice(0, 1)}</span>${p.name}</h4>
+  $("#cand-board").innerHTML = Object.entries(CJ.parties).map(([k, p]) => `<div class="cand-col"><h4><span class="pill" style="background:${PC[k]}">${PILL1[k] || p.name.slice(0, 1)}</span>${p.name}</h4>
     ${p.candidates.map(c => { const [sl, sc] = STATUS[c.status] || [c.status, "#888"]; const pr = k === "KMT" ? share[c.name] : null;
       return `<div class="cand ${c.status === "withdrawn" ? "out" : ""}"><div class="cn">${esc(c.name)}<span class="st" style="border-color:${sc};color:${sc}">${sl}</span></div>
         ${pr != null ? `<div class="cbar2"><i style="width:${pr * 100}%;background:${PC[k]}"></i></div><div class="hint" style="margin:2px 0 4px">成為在野主要對手的機率 ${fmt(pr * 100, 0)}%</div>` : ""}
@@ -638,7 +661,7 @@ function districtCard(cid, n, d) {
     <div id="vblock"></div>
   </div>`;
 }
-const pillP = p => `<span class="pill" style="background:${PC[p] || PC.IND}" title="${esc(PN[p] || (p === "IND" ? "無黨籍" : p))}">${esc((PN[p] || (p === "IND" ? "無" : String(p))).slice(0, 1))}</span>`;
+const pillP = p => `<span class="pill" style="background:${PC[p] || PC.IND}" title="${esc(PN[p] || (p === "IND" ? "無黨籍" : p))}">${esc(PILL1[p] || String(p).slice(0, 1))}</span>`;
 
 // ---------- 村里長（點鄉鎮市區後，在詳細卡內顯示） ----------
 let vPick = null, vMode = "chief";
@@ -917,7 +940,7 @@ function renderDistrict() {
     if (dSel && data[dSel]) villageBlock(selCounty, dSel);
     const tipHtml = i => {
       const x = cells[+i], d = x.d; if (!d) return `<b>${esc(x.n)}</b><br>無資料`;
-      const p = d.pres2024 ? Object.entries(d.pres2024).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${PN[k].slice(0, 1)} ${fmt(v, 1)}%`).join("、") : "—";
+      const p = d.pres2024 ? Object.entries(d.pres2024).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${PILL1[k]} ${fmt(v, 1)}%`).join("、") : "—";
       const cs = a => a ? a.slice(0, 2).map(([n, pt, v]) => `${esc(n)}（${PN[pt]?.slice(0, 1) || "無"}）${fmt(v, 1)}%`).join("、") : "—";
       return `<b>${esc(x.n)}</b>${d.legis?.length ? `　立委第 ${d.legis.join("、")} 選區` : ""}<br>人口 ${d.pop.toLocaleString()}・65+ ${fmt(d.age65, 1)}%・青年 ${fmt(d.young, 1)}%・原住民 ${fmt(d.ind, 1)}%<br>2026 縣市長：${cs(d.mayor2026)}${d.township2026 ? `<br>2026 鄉鎮市長：${cs(d.township2026)}` : ""}${councilFor(selCounty, x.n).map(c => `<br>議員第 ${c.no} 選區：${c.cands.filter(r => r[4]).map(r => `${esc(r[0])}（${(PN[r[1]] || r[1]).slice(0, 1)}）`).join("、")}`).join("")}<br>2024 總統：${p}`;
     };
@@ -1045,7 +1068,7 @@ function renderDistrictTable() {
   const rows = Object.entries(data).sort((a, b) => b[1].pop - a[1].pop);
   const hasTown = rows.some(([, d]) => d.township2026);
   const multiLeg = new Set(rows.flatMap(([, d]) => d.legis || [])).size > 1;
-  const pp = p => PC[p] ? `<span class="pill" style="background:${PC[p]}">${PN[p].slice(0, 1)}</span>` : `<span class="pill" style="background:${PC.IND}">${esc(String(p).slice(0, 1))}</span>`;
+  const pp = p => PC[p] ? `<span class="pill" style="background:${PC[p]}">${PILL1[p]}</span>` : `<span class="pill" style="background:${PC.IND}">${esc(String(p).slice(0, 1))}</span>`;
   const cand = (arr, n) => (arr || []).slice(0, n).map(([name, p, pct, el]) => `<div class="cn ${el ? "won" : ""}">${pp(p)}${esc(name)} <b>${fmt(pct, 1)}%</b></div>`).join("") || '<span class="muted">—</span>';
   const pres = v => v ? ["DPP", "KMT", "TPP"].map(k => `<div class="cn">${pp(k)}${{ DPP: "賴清德", KMT: "侯友宜", TPP: "柯文哲" }[k]} <b>${fmt(v[k], 1)}%</b></div>`).join("") : "—";
   // 縣市長各區領先統計
@@ -1167,5 +1190,5 @@ function renderKeys3() {
 renderMatchups(); renderTabs(); renderMap(); whatif();
 selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble(); renderLevels(); renderCandidates(); renderLegis(); renderAcademic(); renderLegisMap(); renderKeys3();
 // 大型細節資料（各區得票、議員選區、原住民、政黨票）背景載入後再畫
-loadScript("data-detail.js", () => { Object.assign(D, window.DATA_DETAIL || {}); DS = D.districts?.county || {}; renderDistrict(); renderDistrictTable(); renderCouncilMap(); renderIndigenous(); renderPartyList(); renderPolicy(); });
+loadScript("data-detail.js", () => { Object.assign(D, window.DATA_DETAIL || {}); DS = D.districts?.county || {}; renderDistrict(); renderDistrictTable(); renderCouncilMap(); renderIndigenous(); renderPartyList(); renderPolicy(); renderByelection(); });
 })();

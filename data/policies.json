@@ -2304,5 +2304,715 @@
   "9合一選舉與第22案公投在2026-11-28舉行。中選會預計12-04審定公告，下面的公投票數是開票當晚的結果。",
   "下列事項沒有查到2026年的最新結果：台美對等貿易協定(ART)在立法院的審議結果、財劃法與停砍年金兩件釋憲案的判決、第二波國防特別條例的進度。",
   "大部分URL都打開核對過標題和日期。CNA 202604100097（鄭習會）、CNA 202602120126（4不變）、CNA 202603220042（綠能）、CNA 202511260013（1.25兆）、CNA 202512150250、CNA 202605190104、PTS 784479這幾則只從搜尋結果核對，原文沒有打開。"
- ]
+ ],
+ "byelection2027": {
+  "as_of": "2026-11-30",
+  "notes": "截至2026-11-30，無任何政黨正式提名或候選人正式宣布參選；以下候選人皆為媒體報導或地方黨部推薦（status=reported）。雲林第2選區是否補選取決於縣長選舉驗票結果。",
+  "timing": {
+   "text": "依《公職人員選舉罷免法》第73條，立委出缺應於3個月內完成補選投票；新任縣市長2026-12-25就職，各報推算最晚約2027-03-24前須完成投票。中選會主委游盈隆表示投票日尚未決定（農曆年前或年後未定），將於本週召集相關單位研議補選作業。中選會尚未發布補選公告、登記期間或投票日（尚未公布）。第11屆立委任期至2028-01-31。",
+   "sources": [
+    {
+     "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
+     "publisher": "今周刊",
+     "date": "2026-11-29",
+     "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
+    },
+    {
+     "title": "九合一選舉落幕8席立委待補選 游盈隆：本週研議補選作業",
+     "publisher": "中央廣播電臺（LINE TODAY轉載）",
+     "date": "2026-11-30",
+     "url": "https://today.line.me/tw/v3/article/yzOJWKk"
+    },
+    {
+     "title": "8席立委明年3月前補選 綠守7席、藍守金門 嘉義市與彰化4差距最小",
+     "publisher": "報新聞（蕃新聞轉載）",
+     "date": "2026-11-30",
+     "url": "https://n.yam.com/Article/20261130899330"
+    }
+   ]
+  },
+  "strategy": [
+   {
+    "text": "國民黨立委王鴻薇表示，8席中金門縣（陳玉珍原席）較確定已有人選，其餘選區須先與民眾黨協調，避免重蹈覆轍；國民黨若贏得4席即可在立法院單獨過半。",
+    "sources": [
+     {
+      "title": "立委補選8席 王鴻薇：1席藍已有人選 其餘待與民眾黨協調",
+      "publisher": "聯合報",
+      "date": "2026-11-30",
+      "url": "https://udn.com/news/story/124652/9910719"
+     },
+     {
+      "title": "九合一延長賽！立委補選8席次牽動國會版圖 綠委：藍白合是場硬戰",
+      "publisher": "台視新聞",
+      "date": "2026-11-30",
+      "url": "https://news.ttv.com.tw/news/11511300030500N"
+     }
+    ]
+   },
+   {
+    "text": "民進黨團幹事長莊瑞雄表示，補選一定又是藍白合議題、將是一場硬戰，黨中央將立即展開作業並提出最優秀人選。民進黨暫時減少7席，黨團由51席降至44席至補選完成。",
+    "sources": [
+     {
+      "title": "九合一延長賽！立委補選8席次牽動國會版圖 綠委：藍白合是場硬戰",
+      "publisher": "台視新聞",
+      "date": "2026-11-30",
+      "url": "https://news.ttv.com.tw/news/11511300030500N"
+     },
+     {
+      "title": "8席立委明年3月前補選 綠守7席、藍守金門 嘉義市與彰化4差距最小",
+      "publisher": "報新聞（蕃新聞轉載）",
+      "date": "2026-11-30",
+      "url": "https://n.yam.com/Article/20261130899330"
+     }
+    ]
+   },
+   {
+    "text": "台中第7選區：國民黨立委黃健豪表示將朝藍白合作、在野整合推進；民眾黨台中市黨部主委陳清龍將向黨中央推薦議員江和樹；國民黨台中市黨部主委蘇柏興表示將推薦最適合人選給黨中央，民進黨台中市黨部主委許木桂稱已有3人表達意願，提名由黨中央決定。",
+    "sources": [
+     {
+      "title": "開嗆鄭麗文「有輔選都輸」 盧系子弟兵：立委補選藍白合才有機會贏",
+      "publisher": "TVBS新聞網",
+      "date": "2026-11-30",
+      "url": "https://news.tvbs.com.tw/politics/4058465"
+     },
+     {
+      "title": "台中立委補選藍綠白都有人表態 何欣純：尊重黨內提名機制",
+      "publisher": "中廣新聞網（LINE TODAY轉載）",
+      "date": "2026-11-30",
+      "url": "https://today.line.me/tw/v3/article/5yOm1nV"
+     }
+    ]
+   },
+   {
+    "text": "嘉義市：落選的民眾黨嘉義市長候選人張啓楷表示，立委補選人選應由藍白兩黨坐下來共同協調，稱「嘉義市是藍白合作的示範區」。",
+    "sources": [
+     {
+      "title": "立委補選誰出戰？張啓楷談藍白布局「嘉義市是合作示範區」",
+      "publisher": "民視新聞網（Yahoo新聞轉載）",
+      "date": "2026-11-30",
+      "url": "https://tw.news.yahoo.com/%E7%AB%8B%E5%A7%94%E8%A3%9C%E9%81%B8%E8%AA%B0%E5%87%BA%E6%88%B0-%E5%BC%B5%E5%95%93%E6%A5%B7%E8%AB%87%E8%97%8D%E7%99%BD%E5%B8%83%E5%B1%80-%E5%98%89%E7%BE%A9%E5%B8%82%E6%98%AF%E5%90%88%E4%BD%9C%E7%A4%BA%E7%AF%84%E5%8D%80-091310980.html"
+     }
+    ]
+   },
+   {
+    "text": "媒體報導民進黨人選考量派系平衡：彰化第4選區傳由新系魏明谷或新潮流吳音寧接棒，嘉義縣第1選區英系有意爭取。均屬報導，尚未經黨中央確認。",
+    "sources": [
+     {
+      "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
+      "publisher": "今周刊",
+      "date": "2026-11-29",
+      "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
+     },
+     {
+      "title": "民進黨7席、國民黨1席立委補選戰開打！藍綠白潛在接班人選一次看",
+      "publisher": "NOWnews今日新聞",
+      "date": "2026-11-29",
+      "url": "https://www.nownews.com/news/6896699"
+     }
+    ]
+   }
+  ],
+  "seats": [
+   {
+    "county": "臺中市",
+    "no": 7,
+    "area": "太平區、大里區（部分）",
+    "outgoing": "何欣純",
+    "outgoing_party": "DPP",
+    "reason": "當選臺中市長",
+    "candidates": [
+     {
+      "name": "張玉嬿",
+      "party": "DPP",
+      "status": "reported",
+      "background": "臺中市議員（太平區），中時報導呼聲最高",
+      "points": [],
+      "sources": [
+       {
+        "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
+        "publisher": "今周刊",
+        "date": "2026-11-29",
+        "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
+       }
+      ]
+     },
+     {
+      "name": "林德宇",
+      "party": "DPP",
+      "status": "reported",
+      "background": "臺中市議員，自由時報報導傳出被民進黨點名",
+      "points": [],
+      "sources": [
+       {
+        "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
+        "publisher": "今周刊",
+        "date": "2026-11-29",
+        "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
+       }
+      ]
+     },
+     {
+      "name": "林家興",
+      "party": "KMT",
+      "status": "reported",
+      "background": "2024年本選區國民黨候選人；臉書表示思考未來何去何從",
+      "points": [],
+      "sources": [
+       {
+        "title": "民進黨7席、國民黨1席立委補選戰開打！藍綠白潛在接班人選一次看",
+        "publisher": "NOWnews今日新聞",
+        "date": "2026-11-29",
+        "url": "https://www.nownews.com/news/6896699"
+       },
+       {
+        "title": "8席立委明年3月前補選 綠守7席、藍守金門 嘉義市與彰化4差距最小",
+        "publisher": "報新聞（蕃新聞轉載）",
+        "date": "2026-11-30",
+        "url": "https://n.yam.com/Article/20261130899330"
+       }
+      ]
+     },
+     {
+      "name": "江和樹",
+      "party": "TPP",
+      "status": "reported",
+      "background": "臺中市議員，獲民眾黨台中市黨部主委陳清龍推薦；表示尊重黨中央",
+      "points": [],
+      "sources": [
+       {
+        "title": "台中立委補選藍綠白都有人表態 何欣純：尊重黨內提名機制",
+        "publisher": "中廣新聞網（LINE TODAY轉載）",
+        "date": "2026-11-30",
+        "url": "https://today.line.me/tw/v3/article/5yOm1nV"
+       },
+       {
+        "title": "民進黨7席、國民黨1席立委補選戰開打！藍綠白潛在接班人選一次看",
+        "publisher": "NOWnews今日新聞",
+        "date": "2026-11-29",
+        "url": "https://www.nownews.com/news/6896699"
+       }
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
+      "publisher": "今周刊",
+      "date": "2026-11-29",
+      "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
+     },
+     {
+      "title": "8席立委明年3月前補選 綠守7席、藍守金門 嘉義市與彰化4差距最小",
+      "publisher": "報新聞（蕃新聞轉載）",
+      "date": "2026-11-30",
+      "url": "https://n.yam.com/Article/20261130899330"
+     }
+    ]
+   },
+   {
+    "county": "彰化縣",
+    "no": 4,
+    "area": "員林、大村、永靖、社頭、田尾、田中、二水",
+    "outgoing": "陳素月",
+    "outgoing_party": "DPP",
+    "reason": "當選彰化縣長",
+    "candidates": [
+     {
+      "name": "魏明谷",
+      "party": "DPP",
+      "status": "reported",
+      "background": "前彰化縣長（新系）",
+      "points": [],
+      "sources": [
+       {
+        "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
+        "publisher": "今周刊",
+        "date": "2026-11-29",
+        "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
+       },
+       {
+        "title": "立院8席出缺 民進黨7席保衛戰",
+        "publisher": "蕃新聞",
+        "date": "2026-11-29",
+        "url": "https://n.yam.com/Article/20261129737951"
+       }
+      ]
+     },
+     {
+      "name": "吳音寧",
+      "party": "DPP",
+      "status": "reported",
+      "background": "行政院中部聯合服務中心執行長；上報稱新潮流規劃轉換選區",
+      "points": [],
+      "sources": [
+       {
+        "title": "民進黨7席、國民黨1席立委補選戰開打！藍綠白潛在接班人選一次看",
+        "publisher": "NOWnews今日新聞",
+        "date": "2026-11-29",
+        "url": "https://www.nownews.com/news/6896699"
+       }
+      ]
+     },
+     {
+      "name": "魏平政",
+      "party": "KMT",
+      "status": "reported",
+      "background": "本屆彰化縣長落選；是否轉戰立委受關注",
+      "points": [],
+      "sources": [
+       {
+        "title": "民進黨7席、國民黨1席立委補選戰開打！藍綠白潛在接班人選一次看",
+        "publisher": "NOWnews今日新聞",
+        "date": "2026-11-29",
+        "url": "https://www.nownews.com/news/6896699"
+       }
+      ]
+     },
+     {
+      "name": "張錦昆",
+      "party": "KMT",
+      "status": "reported",
+      "background": "前員林市長",
+      "points": [],
+      "sources": [
+       {
+        "title": "8席立委明年3月前補選 綠守7席、藍守金門 嘉義市與彰化4差距最小",
+        "publisher": "報新聞（蕃新聞轉載）",
+        "date": "2026-11-30",
+        "url": "https://n.yam.com/Article/20261130899330"
+       }
+      ]
+     },
+     {
+      "name": "張建豐",
+      "party": "KMT",
+      "status": "reported",
+      "background": "前彰化縣農會總幹事",
+      "points": [],
+      "sources": [
+       {
+        "title": "8席立委明年3月前補選 綠守7席、藍守金門 嘉義市與彰化4差距最小",
+        "publisher": "報新聞（蕃新聞轉載）",
+        "date": "2026-11-30",
+        "url": "https://n.yam.com/Article/20261130899330"
+       }
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
+      "publisher": "今周刊",
+      "date": "2026-11-29",
+      "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
+     }
+    ]
+   },
+   {
+    "county": "雲林縣",
+    "no": 2,
+    "area": "斗六、斗南、西螺、崙背、二崙、莿桐、林內、大埤、古坑",
+    "outgoing": "劉建國",
+    "outgoing_party": "DPP",
+    "reason": "當選雲林縣長（差距173票，國民黨張嘉郡已聲請驗票；若結果翻轉則無須補選）",
+    "candidates": [
+     {
+      "name": "李泓儀",
+      "party": "DPP",
+      "status": "reported",
+      "background": "前崙背鄉長",
+      "points": [],
+      "sources": [
+       {
+        "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
+        "publisher": "今周刊",
+        "date": "2026-11-29",
+        "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
+       }
+      ]
+     },
+     {
+      "name": "張燕容",
+      "party": "DPP",
+      "status": "reported",
+      "background": "現任斗南農會（今周刊報導）",
+      "points": [],
+      "sources": [
+       {
+        "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
+        "publisher": "今周刊",
+        "date": "2026-11-29",
+        "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
+       }
+      ]
+     },
+     {
+      "name": "陳璧君",
+      "party": "KMT",
+      "status": "reported",
+      "background": "國民黨人士（今周刊報導列名）",
+      "points": [],
+      "sources": [
+       {
+        "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
+        "publisher": "今周刊",
+        "date": "2026-11-29",
+        "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
+       }
+      ]
+     },
+     {
+      "name": "謝淑亞",
+      "party": "KMT",
+      "status": "reported",
+      "background": "現任雲林縣副縣長，曾任古坑鄉長、斗六市長，2020年曾與劉建國競選立委",
+      "points": [],
+      "sources": [
+       {
+        "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
+        "publisher": "今周刊",
+        "date": "2026-11-29",
+        "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
+       }
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "title": "民進黨7席、國民黨1席立委補選戰開打！藍綠白潛在接班人選一次看",
+      "publisher": "NOWnews今日新聞",
+      "date": "2026-11-29",
+      "url": "https://www.nownews.com/news/6896699"
+     },
+     {
+      "title": "立院8席出缺 民進黨7席保衛戰",
+      "publisher": "蕃新聞",
+      "date": "2026-11-29",
+      "url": "https://n.yam.com/Article/20261129737951"
+     }
+    ]
+   },
+   {
+    "county": "嘉義縣",
+    "no": 1,
+    "area": "太保、朴子、布袋、六腳、東石、義竹、鹿草、水上",
+    "outgoing": "蔡易餘",
+    "outgoing_party": "DPP",
+    "reason": "當選嘉義縣長",
+    "candidates": [
+     {
+      "name": "翁章梁",
+      "party": "DPP",
+      "status": "reported",
+      "background": "卸任嘉義縣長（英系）；轉戰立委或入中央未定",
+      "points": [],
+      "sources": [
+       {
+        "title": "民進黨7席、國民黨1席立委補選戰開打！藍綠白潛在接班人選一次看",
+        "publisher": "NOWnews今日新聞",
+        "date": "2026-11-29",
+        "url": "https://www.nownews.com/news/6896699"
+       },
+       {
+        "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
+        "publisher": "今周刊",
+        "date": "2026-11-29",
+        "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
+       }
+      ]
+     },
+     {
+      "name": "黃貞瑜",
+      "party": "DPP",
+      "status": "reported",
+      "background": "嘉義縣農會總幹事，地方點名（NOWnews列於綠營討論）",
+      "points": [],
+      "sources": [
+       {
+        "title": "民進黨7席、國民黨1席立委補選戰開打！藍綠白潛在接班人選一次看",
+        "publisher": "NOWnews今日新聞",
+        "date": "2026-11-29",
+        "url": "https://www.nownews.com/news/6896699"
+       }
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
+      "publisher": "今周刊",
+      "date": "2026-11-29",
+      "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
+     }
+    ]
+   },
+   {
+    "county": "嘉義市",
+    "no": 1,
+    "area": "全市（單一選區）",
+    "outgoing": "王美惠",
+    "outgoing_party": "DPP",
+    "reason": "當選嘉義市長",
+    "candidates": [
+     {
+      "name": "黃敏惠",
+      "party": "KMT",
+      "status": "reported",
+      "background": "卸任嘉義市長、前立委；中時報導國民黨有意徵召",
+      "points": [],
+      "sources": [
+       {
+        "title": "民進黨7席、國民黨1席立委補選戰開打！藍綠白潛在接班人選一次看",
+        "publisher": "NOWnews今日新聞",
+        "date": "2026-11-29",
+        "url": "https://www.nownews.com/news/6896699"
+       },
+       {
+        "title": "8席立委明年3月前補選 綠守7席、藍守金門 嘉義市與彰化4差距最小",
+        "publisher": "報新聞（蕃新聞轉載）",
+        "date": "2026-11-30",
+        "url": "https://n.yam.com/Article/20261130899330"
+       }
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "title": "8席立委明年3月前補選 綠守7席、藍守金門 嘉義市與彰化4差距最小",
+      "publisher": "報新聞（蕃新聞轉載）",
+      "date": "2026-11-30",
+      "url": "https://n.yam.com/Article/20261130899330"
+     },
+     {
+      "title": "立委補選誰出戰？張啓楷談藍白布局「嘉義市是合作示範區」",
+      "publisher": "民視新聞網（Yahoo新聞轉載）",
+      "date": "2026-11-30",
+      "url": "https://tw.news.yahoo.com/%E7%AB%8B%E5%A7%94%E8%A3%9C%E9%81%B8%E8%AA%B0%E5%87%BA%E6%88%B0-%E5%BC%B5%E5%95%93%E6%A5%B7%E8%AB%87%E8%97%8D%E7%99%BD%E5%B8%83%E5%B1%80-%E5%98%89%E7%BE%A9%E5%B8%82%E6%98%AF%E5%90%88%E4%BD%9C%E7%A4%BA%E7%AF%84%E5%8D%80-091310980.html"
+     }
+    ]
+   },
+   {
+    "county": "臺南市",
+    "no": 3,
+    "area": "安南區、北區",
+    "outgoing": "陳亭妃",
+    "outgoing_party": "DPP",
+    "reason": "當選臺南市長",
+    "candidates": [
+     {
+      "name": "陳怡珍",
+      "party": "DPP",
+      "status": "reported",
+      "background": "臺南市議員、陳亭妃胞妹，未爭取議員連任；稱尊重黨中央",
+      "points": [],
+      "sources": [
+       {
+        "title": "民進黨7席、國民黨1席立委補選戰開打！藍綠白潛在接班人選一次看",
+        "publisher": "NOWnews今日新聞",
+        "date": "2026-11-29",
+        "url": "https://www.nownews.com/news/6896699"
+       },
+       {
+        "title": "九合一延長賽！立委補選8席次牽動國會版圖 綠委：藍白合是場硬戰",
+        "publisher": "台視新聞",
+        "date": "2026-11-30",
+        "url": "https://news.ttv.com.tw/news/11511300030500N"
+       }
+      ]
+     },
+     {
+      "name": "林飛帆",
+      "party": "DPP",
+      "status": "reported",
+      "background": "國安會副秘書長",
+      "points": [],
+      "sources": [
+       {
+        "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
+        "publisher": "今周刊",
+        "date": "2026-11-29",
+        "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
+       }
+      ]
+     },
+     {
+      "name": "陳柏惟",
+      "party": "DPP",
+      "status": "reported",
+      "background": "前立委（今周刊列為綠營人選）",
+      "points": [],
+      "sources": [
+       {
+        "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
+        "publisher": "今周刊",
+        "date": "2026-11-29",
+        "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
+       }
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
+      "publisher": "今周刊",
+      "date": "2026-11-29",
+      "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
+     }
+    ]
+   },
+   {
+    "county": "高雄市",
+    "no": 8,
+    "area": "旗津、前鎮、小港",
+    "outgoing": "賴瑞隆",
+    "outgoing_party": "DPP",
+    "reason": "當選高雄市長",
+    "candidates": [
+     {
+      "name": "鄭光峰",
+      "party": "DPP",
+      "status": "reported",
+      "background": "高雄市議員",
+      "points": [],
+      "sources": [
+       {
+        "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
+        "publisher": "今周刊",
+        "date": "2026-11-29",
+        "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
+       }
+      ]
+     },
+     {
+      "name": "簡煥宗",
+      "party": "DPP",
+      "status": "reported",
+      "background": "高雄市議員",
+      "points": [],
+      "sources": [
+       {
+        "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
+        "publisher": "今周刊",
+        "date": "2026-11-29",
+        "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
+       }
+      ]
+     },
+     {
+      "name": "林智鴻",
+      "party": "DPP",
+      "status": "reported",
+      "background": "高雄市議員",
+      "points": [],
+      "sources": [
+       {
+        "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
+        "publisher": "今周刊",
+        "date": "2026-11-29",
+        "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
+       }
+      ]
+     },
+     {
+      "name": "林浤澤",
+      "party": "DPP",
+      "status": "reported",
+      "background": "市議員，議員初選落選，傳有意爭取",
+      "points": [],
+      "sources": [
+       {
+        "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
+        "publisher": "今周刊",
+        "date": "2026-11-29",
+        "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
+       }
+      ]
+     },
+     {
+      "name": "高閔琳",
+      "party": "DPP",
+      "status": "reported",
+      "background": "高雄市觀光局長（NOWnews列於綠營人選）",
+      "points": [],
+      "sources": [
+       {
+        "title": "民進黨7席、國民黨1席立委補選戰開打！藍綠白潛在接班人選一次看",
+        "publisher": "NOWnews今日新聞",
+        "date": "2026-11-29",
+        "url": "https://www.nownews.com/news/6896699"
+       }
+      ]
+     },
+     {
+      "name": "黃彥毓",
+      "party": "DPP",
+      "status": "reported",
+      "background": "前民進黨高雄市黨部主委，前鎮小港議員初選落選",
+      "points": [],
+      "sources": [
+       {
+        "title": "民進黨7席、國民黨1席立委補選戰開打！藍綠白潛在接班人選一次看",
+        "publisher": "NOWnews今日新聞",
+        "date": "2026-11-29",
+        "url": "https://www.nownews.com/news/6896699"
+       }
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
+      "publisher": "今周刊",
+      "date": "2026-11-29",
+      "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
+     }
+    ]
+   },
+   {
+    "county": "金門縣",
+    "no": 1,
+    "area": "全縣（單一選區）",
+    "outgoing": "陳玉珍",
+    "outgoing_party": "KMT",
+    "reason": "當選金門縣長",
+    "candidates": [
+     {
+      "name": "楊鎮浯",
+      "party": "KMT",
+      "status": "reported",
+      "background": "前金門縣長、國民黨金門縣黨部主委；縣長選舉經黨中央勸退",
+      "points": [],
+      "sources": [
+       {
+        "title": "民進黨7席、國民黨1席立委補選戰開打！藍綠白潛在接班人選一次看",
+        "publisher": "NOWnews今日新聞",
+        "date": "2026-11-29",
+        "url": "https://www.nownews.com/news/6896699"
+       },
+       {
+        "title": "8席立委明年3月前補選 綠守7席、藍守金門 嘉義市與彰化4差距最小",
+        "publisher": "報新聞（蕃新聞轉載）",
+        "date": "2026-11-30",
+        "url": "https://n.yam.com/Article/20261130899330"
+       }
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "title": "立委補選8席 王鴻薇：1席藍已有人選 其餘待與民眾黨協調",
+      "publisher": "聯合報",
+      "date": "2026-11-30",
+      "url": "https://udn.com/news/story/124652/9910719"
+     },
+     {
+      "title": "8席立委明年3月前補選 綠守7席、藍守金門 嘉義市與彰化4差距最小",
+      "publisher": "報新聞（蕃新聞轉載）",
+      "date": "2026-11-30",
+      "url": "https://n.yam.com/Article/20261130899330"
+     }
+    ]
+   }
+  ]
+ }
 }
