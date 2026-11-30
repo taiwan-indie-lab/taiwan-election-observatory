@@ -383,3 +383,9 @@ main{min-width:0}
 
 .legv{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .legvmap{max-height:380px}
+
+/* 被包圍的縣市（台北市在新北市內、嘉義市在嘉義縣內）：外圍縣市的內環要當成洞 */
+.twmap path{fill-rule:evenodd}
+
+.cty-sel{font:inherit;font-size:14px;font-weight:600;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+.lg-title .cty-sel{font-size:15px}
