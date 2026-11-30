@@ -380,3 +380,6 @@ main{min-width:0}
 .rrow{padding:6px 8px;border-bottom:1px solid var(--line);font-size:13px}
 .rrow:last-child{border-bottom:0}
 .rrow .small{font-size:12px;margin:2px 0}
+
+.legv{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.legvmap{max-height:380px}

@@ -90,6 +90,14 @@ def rep_outlines(cid, town, proj):
     vmap = {v: look(v) for v, _ in items}
     return out, vmap
 
+VV = {}
+_vv = ROOT / "data/village_votes.json"
+if _vv.exists():
+    VV = json.load(open(_vv, encoding="utf-8"))["county"]
+V24 = {}
+_v24 = ROOT / "data/village_2024.json"
+if _v24.exists():
+    V24 = json.load(open(_v24, encoding="utf-8"))["county"]
 VC = {}
 _vc = ROOT / "data/village_chiefs.json"
 if _vc.exists():
@@ -131,6 +139,16 @@ for cid, items in by.items():
             cand = [k for k in res if len(k) == len(vv) and sum(a != b for a, b in zip(k, vv)) == 1 and k[-1] == vv[-1]]
             return res[cand[0]] if len(cand) == 1 else []
         T["r"] = {v: look(v) for v in T["v"]}
+        v24 = V24.get(cid, {}).get(town, {})
+        if v24:
+            T["v24"] = {}
+            for v in T["v"]:
+                r = v24.get(v) or v24.get(v.replace("[", "").replace("]", ""))
+                if r:
+                    T["v24"][v] = {"leg": r.get("leg"), "L": r.get("L", [])[:4], "P": r.get("P", {})}
+        vv = VV.get(cid, {}).get(town)
+        if vv:
+            T["vv"] = {v: vv[v] for v in T["v"] if v in vv}
         rp, vmap = rep_outlines(cid, town, lambda lo, la: ((lo - min(lons)) * cl * k, (max(lats) - la) * k))
         if rp:
             T["rp"], T["rd"] = rp, {v: n for v, n in vmap.items() if n}
