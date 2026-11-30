@@ -52,5 +52,6 @@ for cn, towns in allv.items():
         if not checks or not all(ok(vils, r, ref) for r, ref in checks): drop.append(f"{cn}{tn}"); continue
         out.setdefault(cn, {})[tn] = vils
 json.dump(out, open(D / "village_votes_VERIFIED.json", "w", encoding="utf-8"), ensure_ascii=False)
+print("dropped:", drop)
 print("verified towns", sum(len(t) for t in out.values()), "/", len(town_st), "dropped", len(drop))
 print({c: len(t) for c, t in out.items()})

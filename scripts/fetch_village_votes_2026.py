@@ -56,7 +56,7 @@ def get_count(u, tries=6):
         time.sleep(1.5 * (i + 1))
     return None
 
-POOL = 4
+POOL = 2
 m24 = collections.defaultdict(dict)
 for k, v in json.load(open(D / "station_village_2024.json", encoding="utf-8")).items():
     c, tw, b = k.split("|"); m24[(c, tw)][int(b)] = v[0]
@@ -137,10 +137,14 @@ if RAW.exists():
         done.add(json.loads(line)["u"])
 todo = [j for j in jobs if j[5] not in done]
 print("station pages", len(jobs), "todo", len(todo), flush=True)
-fail = 0
+fail = 0; streak = 0
 with open(RAW, "a", encoding="utf-8") as fo, cf.ThreadPoolExecutor(POOL) as ex:
     for i, (j, rows) in enumerate(ex.map(lambda j: (j, get_rows(j[5])), todo)):
-        if rows == "FAIL" or rows is None: fail += 1; continue
+        if rows == "FAIL" or rows is None:
+            fail += 1; streak += 1
+            if streak >= 100: print("site keeps failing (rate limit?) — stop; rerun later to resume", flush=True); ex.shutdown(cancel_futures=True); break
+            continue
+        streak = 0
         fo.write(json.dumps({"u": j[5], "race": j[0], "no": j[1], "c": j[2], "t": j[3], "s": j[4], "rows": rows}, ensure_ascii=False) + "\n")
         if i % 2000 == 0: fo.flush(); print("pages", i, "/", len(todo), "fail", fail, flush=True)
 
