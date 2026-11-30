@@ -542,7 +542,7 @@ function renderAcademic() {
 
 // ---------- 縣市下拉選單（小縣市如台北市在地圖上不好點） ----------
 const ctySelect = (cur, id) => `<select class="cty-sel" id="${id}" aria-label="選擇縣市">${C.map(c => `<option value="${c.id}" ${c.id === cur ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select>`;
-function pickCounty(id) { selCounty = id; legSel = null; cSel = null; cPick = null; dSel = null; legPick = null; renderMap(); renderDetail(); renderDistrict(); renderDistrictTable(); renderLegisMap(); renderCouncilMap(); }
+function pickCounty(id) { selCounty = id; legSel = null; cSel = null; cPick = null; dSel = null; legPick = null; renderMap(); renderDetail(); renderDistrict(); renderDistrictTable(); renderLegisMap(); renderCouncilMap(); renderIndigenous(); }
 // ---------- 共用：得票長條（含人名） ----------
 const voteBars = (rows, opt = {}) => {
   if (!rows || !rows.length) return '<p class="hint">—</p>';
@@ -991,6 +991,47 @@ function renderDistrictTable() {
     <p class="hint">點區名可在上方地圖看該區詳細卡。資料：中選會 2026 地方選舉開票（各區得票）、中選會 2024 總統開票、內政部戶政司人口。◎ 粗體為該選舉當選人。</p>`;
 }
 
+// ---------- 原住民選區：2024 平地／山地原住民立委（各縣市→各鄉鎮得票）＋ 2026 議員原住民選區 ----------
+let indKind = "plain", indCty = null;
+function renderIndigenous() {
+  const host = $("#indig"); const ID = D.indigenous_2024; if (!host || !ID) return;
+  const K = ID[indKind], byNo = Object.fromEntries(K.cands.map(c => [String(c.no), c]));
+  const leadOf = votes => { const e = Object.entries(votes || {}).sort((a, b) => b[1] - a[1]); if (!e.length) return null; const tot = e.reduce((a, x) => a + x[1], 0);
+    return { c: byNo[e[0][0]], v: e[0][1], tot, m: (e[0][1] - (e[1] ? e[1][1] : 0)) / (tot || 1) * 100 }; };
+  const col = votes => { const l = leadOf(votes); if (!l || !l.tot) return DARK ? "#2a2a2e" : "#ecebe6"; return mix(DARK ? "#1a1a19" : "#ffffff", PC[l.c.party] || PC.IND, Math.min(1, .3 + l.m / 40)); };
+  const G = window.TW_GEO, cty = indCty;
+  const maxTot = Math.max(...Object.values(K.county).map(v => Object.values(v).reduce((a, b) => a + b, 0)));
+  const label = indKind === "plain" ? "平地原住民" : "山地原住民";
+  const cds = cty ? (D.council_districts?.county?.[cty] || []).filter(x => x.kind === indKind) : [];
+  let right = `<h4 class="lg-title">2024 ${label}立委（全國 3 席，共 ${K.total_votes.toLocaleString()} 票）</h4>${voteBars(K.cands.slice(0, 8).map(c => [c.name, c.party, c.pct, c.elected ? 1 : 0]))}`;
+  if (cty) {
+    const T = K.town[cty] || {}, TW = window.TW_TOWNS?.[cty];
+    const towns = Object.entries(T).map(([t, v]) => ({ t, v, l: leadOf(v) })).filter(x => x.l && x.l.tot).sort((a, b) => b.l.tot - a.l.tot);
+    right = `<h4 class="lg-title">${esc(byId[cty].name)}：2024 ${label}立委各鄉鎮市區得票　<button class="theme-btn" id="ind-back">← 全國</button></h4>
+      ${TW ? `<svg viewBox="${TW.viewBox.join(" ")}" class="twmap indtown" role="img" aria-label="${esc(byId[cty].name)}各鄉鎮${label}立委得票">${Object.keys(TW.paths).map(t => `<path class="cty" d="${TW.paths[t]}" fill="${col(T[t])}"><title>${esc(t)}${leadOf(T[t])?.tot ? `：${esc(leadOf(T[t]).c.name)} 領先（${label}選票 ${leadOf(T[t]).tot.toLocaleString()} 張）` : ""}</title></path>`).join("")}</svg>` : '<p class="hint">載入鄉鎮地圖中…</p>'}
+      <div class="table-scroll"><table class="lg-table"><tr><th>鄉鎮市區</th><th>${label}選票</th><th>第一名</th><th>第二名</th></tr>
+      ${towns.slice(0, 40).map(x => { const e = Object.entries(x.v).sort((a, b) => b[1] - a[1]); const c2 = e[1] ? byNo[e[1][0]] : null;
+        return `<tr><td>${esc(x.t)}</td><td>${x.l.tot.toLocaleString()}</td><td>${pillP(x.l.c.party)}${esc(x.l.c.name)} ${fmt(x.l.v / x.l.tot * 100, 0)}%</td><td>${c2 ? `${pillP(c2.party)}${esc(c2.name)} ${fmt(e[1][1] / x.l.tot * 100, 0)}%` : "—"}</td></tr>`; }).join("")}</table></div>
+      ${cds.length ? cds.map(x => `<h5>2026 議員：${label}選區（應選 ${x.seats} 席，全${esc(byId[cty].name.slice(-1))}）</h5>${voteBars(x.cands.map(r => [r[0], r[1], r[2], r[4]]))}`).join("") : `<p class="hint">${esc(byId[cty].name)} 2026 沒有${label}議員選區。</p>`}`;
+  }
+  host.innerHTML = `<h3>原住民選區：平地原住民、山地原住民</h3>
+    <div class="d-tabs"><button data-k="plain" class="${indKind === "plain" ? "on" : ""}">平地原住民</button><button data-k="mountain" class="${indKind === "mountain" ? "on" : ""}">山地原住民</button></div>
+    <div class="lg-grid">
+      <div><svg viewBox="${G.viewBox.join(" ")}" class="twmap lgmap" role="img" aria-label="${label}立委各縣市得票">
+        ${C.map(c => `<path class="cty ind-c ${c.id === cty ? "sel" : ""}" data-c="${c.id}" d="${G.paths[c.id]}" fill="${col(K.county[c.id])}"/>`).join("")}
+      </svg><p class="hint">顏色＝各縣市 ${label}立委得票第一名的政黨，越深代表領先越多。原住民選區不分地理範圍，由全國原住民選民投票；地圖呈現的是選票來自哪裡、誰在哪裡領先。點縣市看各鄉鎮市區與 2026 議員${label}選區。</p></div>
+      <div>${right}</div>
+    </div>
+    <p class="hint">資料：中選會選舉資料庫 2024 第 11 屆立委（投開票所加總到鄉鎮市區）；2026 議員：中選會 2026 開票網站。2026 議員與代表的原住民選區，中選會只公布選區總票數，沒有各鄉鎮細分。</p>`;
+  host.querySelectorAll(".d-tabs button").forEach(b => b.onclick = () => { indKind = b.dataset.k; renderIndigenous(); });
+  host.querySelectorAll(".ind-c").forEach(el => {
+    const l = leadOf(K.county[el.dataset.c]);
+    el.innerHTML = `<title>${esc(byId[el.dataset.c].name)}${l ? `：${esc(l.c.name)} 領先，${label}選票 ${l.tot.toLocaleString()} 張` : ""}</title>`;
+    el.addEventListener("click", () => { indCty = el.dataset.c; if (!window.TW_TOWNS) loadTowns(renderIndigenous); renderIndigenous(); });
+  });
+  const bk = host.querySelector("#ind-back"); if (bk) bk.onclick = () => { indCty = null; renderIndigenous(); };
+}
+
 renderMatchups(); renderTabs(); renderMap(); whatif();
-selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble(); renderLevels(); renderCandidates(); renderLegis(); renderAcademic(); renderDistrict(); renderDistrictTable(); renderLegisMap(); renderCouncilMap();
+selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble(); renderLevels(); renderCandidates(); renderLegis(); renderAcademic(); renderDistrict(); renderDistrictTable(); renderLegisMap(); renderCouncilMap(); renderIndigenous();
 })();
