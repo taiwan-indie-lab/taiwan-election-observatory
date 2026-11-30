@@ -98,6 +98,10 @@ V24 = {}
 _v24 = ROOT / "data/village_2024.json"
 if _v24.exists():
     V24 = json.load(open(_v24, encoding="utf-8"))["county"]
+PLV = {}
+_plv = ROOT / "data/partylist_village_2024.json"
+if _plv.exists():
+    PLV = json.load(open(_plv, encoding="utf-8"))["county"]
 VC = {}
 _vc = ROOT / "data/village_chiefs.json"
 if _vc.exists():
@@ -146,6 +150,9 @@ for cid, items in by.items():
                 r = v24.get(v) or v24.get(v.replace("[", "").replace("]", ""))
                 if r:
                     T["v24"][v] = {"leg": r.get("leg"), "L": r.get("L", [])[:4], "P": r.get("P", {})}
+        pl = PLV.get(cid, {}).get(town)
+        if pl:
+            T["pl"] = {v: pl[v] for v in T["v"] if v in pl}
         vv = VV.get(cid, {}).get(town)
         if vv:
             T["vv"] = {v: vv[v] for v in T["v"] if v in vv}
