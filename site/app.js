@@ -428,6 +428,44 @@ function renderLegisShares(LG) {
 }
 const LGN = {}; (F.legislative?.districts || []).forEach(d => { LGN[d.county] = (LGN[d.county] || 0) + 1; });
 
+// ---------- 政策與政見 ----------
+let polIssue = null, polCty = "TPE";
+const srcLinks = ss => (ss || []).length ? `<div class="srcs">出處：${ss.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.publisher || "")}${x.date ? " " + esc(x.date) : ""}</a>`).join("、")}</div>` : "";
+const aiBox = t => t ? `<div class="aibox"><b>AI 分析</b><p>${esc(t)}</p></div>` : "";
+function renderPolicy() {
+  const PO = D.policies; if (!PO) { $("#policy-issues").innerHTML = '<p class="hint">政策資料整理中，近期上線。</p>'; return; }
+  // 1) 各黨議題立場
+  const IS = PO.issues || []; if (!polIssue && IS.length) polIssue = IS[0].key;
+  const it = IS.find(x => x.key === polIssue);
+  if (!IS.length) $("#policy-issues").innerHTML = '<h3>2028 各黨政策立場</h3><p class="hint">兩岸、國防、能源、經濟、財政、年金、司法、外交 8 個議題的各黨立場正在查證出處，近期上線。</p>';
+  else $("#policy-issues").innerHTML = `<h3>2028 各黨政策立場：${IS.length} 個議題</h3>
+    <div class="d-tabs">${IS.map(x => `<button data-k="${x.key}" class="${x.key === polIssue ? "on" : ""}">${esc(x.name)}</button>`).join("")}</div>
+    ${it ? `<div class="pol-grid">${["DPP", "KMT", "TPP"].map(k => { const v = (it.parties || {})[k] || {}; return `<div class="pol-card" style="border-top:4px solid ${PC[k]}"><h4>${pillP(k)}${PN[k]}</h4><p>${esc(v.position || "未找到可靠來源")}</p>${srcLinks(v.sources)}</div>`; }).join("")}</div>
+      ${(it.candidate_notes || []).length ? `<h5>可能參選人補充</h5><ul class="pol-notes">${it.candidate_notes.map(n => `<li><b>${esc(n.name)}</b>：${esc(n.note)}${srcLinks(n.sources)}</li>`).join("")}</ul>` : ""}
+      ${aiBox(it.analysis)}` : ""}
+    <p class="hint">資料更新：${esc(PO.updated || "")}。立場以各黨與人物公開說法、實際表決與預算為準；每天自動檢查是否有新發言或提名後的正式政見。</p>`;
+  $("#policy-issues").querySelectorAll(".d-tabs button").forEach(b => b.onclick = () => { polIssue = b.dataset.k; renderPolicy(); });
+  // 2) 各縣市縣市長候選人政見
+  const M = PO.mayors2026 || {}, cands = M[polCty] || [];
+  $("#policy-county").innerHTML = `<h3>2026 縣市長候選人政見與結果</h3>
+    <div class="pol-sel"><select id="pol-sel" aria-label="選擇縣市">${C.map(c => `<option value="${c.id}" ${c.id === polCty ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select><span class="hint" style="margin:0">政見取自風傳媒依中選會選舉公報彙整的懶人包與主要媒體報導（點出處可查原文）；得票為中選會開票結果。</span></div>
+    ${cands.length ? `<div class="pol-grid">${cands.map(x => `<div class="pol-card" style="border-top:4px solid ${PC[x.party] || PC.IND}"><h4>${pillP(PC[x.party] ? x.party : "IND")}${esc(x.name)} ${x.elected ? '<span class="won">當選</span>' : ""}</h4>
+      <div class="pol-share">${PN[x.party] || esc(x.party_name || x.party || "無黨籍")}・得票 <b>${fmt(x.share, 2)}%</b></div>
+      ${(x.points || []).length ? `<ul>${x.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : `<p class="hint">${esc(x.note || "未找到可靠來源")}</p>`}${srcLinks(x.sources)}</div>`).join("")}</div>` : '<p class="hint">此縣市資料整理中。</p>'}
+    ${aiBox((PO.mayor_analysis || {})[polCty])}`;
+  $("#pol-sel").onchange = e => { polCty = e.target.value; renderPolicy(); };
+  // 3) 2028 立委候選人
+  const L = PO.legis2028; if (!L) { $("#policy-legis").innerHTML = ""; return; }
+  const cs = [...(L.candidates || [])].sort((a, b) => C.findIndex(c => c.name === a.county.replace("臺", "台")) - C.findIndex(c => c.name === b.county.replace("臺", "台")) || (a.no || 0) - (b.no || 0));
+  const ST = { nominee: "正式提名", declared: "表態參選", reported: "媒體報導" };
+  $("#policy-legis").innerHTML = `<h3>2028 立委：已提名／表態的區域候選人（${cs.length} 人）</h3>
+    <div class="chart-legend">${["DPP", "KMT", "TPP"].map(k => `<span>${pillP(k)}${PN[k]} <b style="color:var(--ink)">${cs.filter(x => x.party === k).length}</b></span>`).join("")}<span>其他 <b style="color:var(--ink)">${cs.filter(x => !["DPP", "KMT", "TPP"].includes(x.party)).length}</b></span></div>
+    ${cs.length ? `<div class="table-scroll" style="max-height:460px;overflow-y:auto"><table><tr><th>選區</th><th>候選人</th><th>狀態</th><th>政見重點</th><th>出處</th></tr>
+      ${cs.map(x => `<tr><td>${esc(x.county)}${x.no ? `第${x.no}選區` : ""}</td><td>${pillP(PC[x.party] ? x.party : "IND")}${esc(x.name)}${x.incumbent ? '<span class="rng">（現任）</span>' : ""}</td><td>${ST[x.status] || esc(x.status || "")}</td>
+        <td>${(x.points || []).map(esc).join("；") || "—"}</td><td>${srcLinks(x.sources).replace('<div class="srcs">出處：', '<div class="srcs">')}</td></tr>`).join("")}</table></div>` : '<p class="hint">目前尚無正式提名或公開表態的人選。</p>'}
+    <p class="hint">${esc(L.redistricting?.status || "")}${L.party_timelines ? " 提名時程：" + Object.entries(L.party_timelines).map(([k, v]) => `${PN[k] || k} ${v}`).map(esc).join("；") : ""}　名單每天自動更新（截至 ${esc(L.as_of || "")}）。</p>`;
+}
+
 // ---------- 候選人動態 ----------
 const STATUS = { potential: ["可能人選", "#8a8a8f"], declared: ["表態參選", "#b4572b"], primary: ["初選中", "#c98a12"], nominee: ["正式提名", "#2e7d5b"], withdrawn: ["退出／不選", "#b0b0b5"] };
 function renderCandidates() {
@@ -1089,7 +1127,7 @@ function renderPartyList() {
     <div class="lg-grid">
       <div><svg viewBox="${G.viewBox.join(" ")}" class="twmap lgmap" role="img" aria-label="各縣市政黨票">
         ${C.map(c => `<path class="cty pl-c ${c.id === cty ? "sel" : ""}" data-c="${c.id}" d="${G.paths[c.id]}" fill="${fill(P.county[c.id])}"><title>${esc(c.name)}：${esc(tip(P.county[c.id]))}</title></path>`).join("")}
-      </svg><p class="hint">${plParty === "lead" ? "顏色＝各縣市政黨票第一名，越深代表領先越多。" : `顏色越深＝${nm(plParty)}得票率越高。`}點縣市看各鄉鎮；點鄉鎮市區地圖（03 地方版圖）的詳細卡可看各里政黨票。</p></div>
+      </svg><p class="hint">${plParty === "lead" ? "顏色＝各縣市政黨票第一名，越深代表領先越多。" : `顏色越深＝${nm(plParty)}得票率越高。`}點縣市看各鄉鎮；點鄉鎮市區地圖（04 地方版圖）的詳細卡可看各里政黨票。</p></div>
       <div>${right}</div>
     </div>
     <p class="hint">資料：中選會選舉資料庫 2024 第 11 屆立委不分區政黨票（投開票所加總）。</p>`;
@@ -1128,5 +1166,5 @@ function renderKeys3() {
 renderMatchups(); renderTabs(); renderMap(); whatif();
 selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble(); renderLevels(); renderCandidates(); renderLegis(); renderAcademic(); renderLegisMap(); renderKeys3();
 // 大型細節資料（各區得票、議員選區、原住民、政黨票）背景載入後再畫
-loadScript("data-detail.js", () => { Object.assign(D, window.DATA_DETAIL || {}); DS = D.districts?.county || {}; renderDistrict(); renderDistrictTable(); renderCouncilMap(); renderIndigenous(); renderPartyList(); });
+loadScript("data-detail.js", () => { Object.assign(D, window.DATA_DETAIL || {}); DS = D.districts?.county || {}; renderDistrict(); renderDistrictTable(); renderCouncilMap(); renderIndigenous(); renderPartyList(); renderPolicy(); });
 })();

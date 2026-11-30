@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="選舉觀測站">
-<link rel="stylesheet" href="style.css?v=20261130203432">
+<link rel="stylesheet" href="style.css?v=20261130204451">
 </head>
 <body>
 <header class="top">
@@ -95,9 +95,19 @@
       </div>
     </section>
 
-    <!-- 03 地方版圖 -->
+    <!-- 03 政策 -->
+    <section class="chapter" id="policy" data-ch="政策">
+      <header class="ch-head"><span class="ch-no">03</span><div><h2>政策與政見：各黨立場、各縣市候選人</h2><p class="hint">政策立場與政見都附出處（中選會選舉公報、政黨與政府官方發布、主要媒體）；「AI 分析」另外標示，與事實分開。找不到可靠來源的欄位會直接寫明。</p></div></header>
+      <div class="blocks">
+        <div class="panel span2" id="policy-issues"><p class="hint">載入政策資料中…</p></div>
+        <div class="panel span2" id="policy-county"></div>
+        <div class="panel span2" id="policy-legis"></div>
+      </div>
+    </section>
+
+    <!-- 04 地方版圖 -->
     <section class="chapter" id="map" data-ch="地方版圖">
-      <header class="ch-head"><span class="ch-no">03</span><div><h2>地方政治版圖：縣市 → 鄉鎮市區</h2><p class="hint">左邊選圖層、點縣市；下方會展開該縣市每個鄉鎮市區的人口結構與各級選舉得票（含候選人姓名）。</p></div></header>
+      <header class="ch-head"><span class="ch-no">04</span><div><h2>地方政治版圖：縣市 → 鄉鎮市區</h2><p class="hint">左邊選圖層、點縣市；下方會展開該縣市每個鄉鎮市區的人口結構與各級選舉得票（含候選人姓名）。</p></div></header>
       <div class="blocks">
         <div class="panel span2">
           <div class="layer-tabs" id="layer-tabs"></div>
@@ -114,9 +124,9 @@
       </div>
     </section>
 
-    <!-- 04 九合一 -->
+    <!-- 05 九合一 -->
     <section class="chapter" id="local" data-ch="九合一">
-      <header class="ch-head"><span class="ch-no">04</span><div><h2>2026 九合一結果</h2><p class="hint">從縣市長到村里長的全層級結果，是 2028 前最新的一次「真實投票」。</p></div></header>
+      <header class="ch-head"><span class="ch-no">05</span><div><h2>2026 九合一結果</h2><p class="hint">從縣市長到村里長的全層級結果，是 2028 前最新的一次「真實投票」。</p></div></header>
       <div class="blocks">
         <div class="panel span2"><h3>全層級政黨版圖：總統、縣市長、議員、鄉鎮市長、代表、村里長</h3><div id="levels"></div></div>
         <div class="panel span2" id="council-map"><p class="hint">載入議員選區地圖中…</p></div>
@@ -132,9 +142,9 @@
       </div>
     </section>
 
-    <!-- 05 選民結構 -->
+    <!-- 06 選民結構 -->
     <section class="chapter" id="voters" data-ch="選民結構">
-      <header class="ch-head"><span class="ch-no">05</span><div><h2>選民結構</h2><p class="hint">年齡、族群、地域如何形塑投票，以及 2028 年選民組成的變化。</p></div></header>
+      <header class="ch-head"><span class="ch-no">06</span><div><h2>選民結構</h2><p class="hint">年齡、族群、地域如何形塑投票，以及 2028 年選民組成的變化。</p></div></header>
       <div class="blocks">
         <div class="kpis kpis4 span2" id="voter-kpis"></div>
         <div class="panel"><h3>各年齡層投票傾向（2024 推估）</h3><div id="age-chart"></div></div>
@@ -144,9 +154,9 @@
       </div>
     </section>
 
-    <!-- 06 證據 -->
+    <!-- 07 證據 -->
     <section class="chapter" id="polls" data-ch="證據">
-      <header class="ch-head"><span class="ch-no">06</span><div><h2>證據：民調與學術</h2><p class="hint">民調看「現在投誰」，並先用 2026 開票檢驗機構準確度；學術長期追蹤看「選民是誰」（政大選研中心 1992 年起、世新大學民調中心）。</p></div></header>
+      <header class="ch-head"><span class="ch-no">07</span><div><h2>證據：民調與學術</h2><p class="hint">民調看「現在投誰」，並先用 2026 開票檢驗機構準確度；學術長期追蹤看「選民是誰」（政大選研中心 1992 年起、世新大學民調中心）。</p></div></header>
       <div class="blocks">
         <div class="panel"><h3>藍營 2028 人選民調</h3><div id="kmt-chart"></div></div>
         <div class="panel"><h3>總統施政評價與對決</h3><div id="appr-list"></div></div>
@@ -160,9 +170,9 @@
       </div>
     </section>
 
-    <!-- 07 AI -->
+    <!-- 08 AI -->
     <section class="chapter" id="ai" data-ch="AI 觀點">
-      <header class="ch-head"><span class="ch-no">07</span><div><h2>AI 觀點：Claude × Gemini</h2><p class="hint">兩個 AI 各自判讀同一批資料，再列出共識與分歧。</p></div></header>
+      <header class="ch-head"><span class="ch-no">08</span><div><h2>AI 觀點：Claude × Gemini</h2><p class="hint">兩個 AI 各自判讀同一批資料，再列出共識與分歧。</p></div></header>
       <div class="blocks">
         <div class="panel ai" id="ai-claude"></div>
         <div class="panel ai" id="ai-gemini"></div>
@@ -171,9 +181,9 @@
       </div>
     </section>
 
-    <!-- 08 方法 -->
+    <!-- 09 方法 -->
     <section class="chapter" id="method" data-ch="方法與更新">
-      <header class="ch-head"><span class="ch-no">08</span><div><h2>方法、更新頻率與資料來源</h2></div></header>
+      <header class="ch-head"><span class="ch-no">09</span><div><h2>方法、更新頻率與資料來源</h2></div></header>
       <div class="blocks">
         <div class="panel" id="schedule"></div>
         <div class="panel method-text">
@@ -203,10 +213,10 @@
   <p class="hint">裝好後會像一般 App 一樣有圖示、全螢幕開啟，沒有網路時也能看最後一次載入的內容；資料每天自動更新。免費、不需要帳號，也不會收集個人資料。</p>
   <form method="dialog"><button class="theme-btn">知道了</button></form>
 </dialog>
-<script src="pwa.js?v=20261130203432"></script>
-<script src="geo/taiwan.js?v=20261130203432"></script>
-<script src="charts.js?v=20261130203432"></script>
-<script src="data.js?v=20261130203432"></script>
-<script src="app.js?v=20261130203432"></script>
+<script src="pwa.js?v=20261130204451"></script>
+<script src="geo/taiwan.js?v=20261130204451"></script>
+<script src="charts.js?v=20261130204451"></script>
+<script src="data.js?v=20261130204451"></script>
+<script src="app.js?v=20261130204451"></script>
 </body>
 </html>

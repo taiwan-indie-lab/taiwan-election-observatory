@@ -430,3 +430,20 @@ main{min-width:0}
 .rng{color:var(--muted);font-size:12px;margin-left:2px}
 .share-table td,.share-table th{white-space:nowrap}
 @media (max-width:760px){.share-cmp{grid-template-columns:1fr}}
+
+/* 政策與政見 */
+.pol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:10px 0}
+.pol-card{background:var(--bg);border-radius:8px;padding:12px 14px}
+.pol-card h4{margin:0 0 6px;font-size:16px}
+.pol-card p,.pol-card li{font-size:14px;line-height:1.6}
+.pol-card ul{margin:6px 0;padding-left:18px}
+.pol-share{font-size:13px;color:var(--muted)}
+.won{font-size:11px;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-left:4px;color:var(--ink)}
+.srcs{font-size:12px;color:var(--muted);margin-top:6px}
+.srcs a{color:var(--muted)}
+.pol-notes{font-size:14px;line-height:1.6}
+.pol-sel{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.pol-sel select{font-size:15px;padding:4px 8px}
+.aibox{border-left:4px solid var(--accent,#b4572b);background:var(--bg);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.aibox b{font-size:13px}
+.aibox p{margin:4px 0 0;font-size:14px;line-height:1.7}

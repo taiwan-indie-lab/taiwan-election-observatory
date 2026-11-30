@@ -11,13 +11,16 @@ D = ROOT / "data"
 # 先更新預測登記簿
 _spec = importlib.util.spec_from_file_location("registry", pathlib.Path(__file__).with_name("registry.py"))
 _reg = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_reg); _reg.update(ROOT / "data")
+# 政策：由資料重算 AI 分析文字
+_sp = importlib.util.spec_from_file_location("policy_analysis", pathlib.Path(__file__).with_name("policy_analysis.py"))
+_pa = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(_pa); _pa.build(ROOT / "data")
 bundle = {}
-for name in ("counties", "polls", "scenarios", "forecast", "ai_views", "sources", "schedule", "pollster_track", "demographics", "candidates", "forecast_registry", "academic", "districts", "changelog", "legis_composition", "legislative", "council_districts", "indigenous_2024", "partylist_2024"):
+for name in ("counties", "polls", "scenarios", "forecast", "ai_views", "sources", "schedule", "pollster_track", "demographics", "candidates", "forecast_registry", "academic", "districts", "changelog", "legis_composition", "legislative", "council_districts", "indigenous_2024", "partylist_2024", "policies"):
     p = D / f"{name}.json"
     bundle[name] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 bundle["built"] = datetime.datetime.now().isoformat(timespec="minutes")
 # 點選後才需要的大型資料另存 data-detail.js（首頁先顯示，背景再載入）
-DETAIL = ("districts", "council_districts", "indigenous_2024", "partylist_2024")
+DETAIL = ("districts", "council_districts", "indigenous_2024", "partylist_2024", "policies")
 detail = {k: bundle.pop(k) for k in DETAIL}
 out = ROOT / "site" / "data.js"
 out.write_text("window.DATA = " + json.dumps(bundle, ensure_ascii=False) + ";\n", encoding="utf-8")
