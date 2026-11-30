@@ -442,16 +442,17 @@ function renderPolicy() {
     <div class="d-tabs">${IS.map(x => `<button data-k="${x.key}" class="${x.key === polIssue ? "on" : ""}">${esc(x.name)}</button>`).join("")}</div>
     ${it ? `<div class="pol-grid">${["DPP", "KMT", "TPP"].map(k => { const v = (it.parties || {})[k] || {}; return `<div class="pol-card" style="border-top:4px solid ${PC[k]}"><h4>${pillP(k)}${PN[k]}</h4><p>${esc(v.position || "未找到可靠來源")}</p>${srcLinks(v.sources)}</div>`; }).join("")}</div>
       ${(it.candidate_notes || []).length ? `<h5>可能參選人補充</h5><ul class="pol-notes">${it.candidate_notes.map(n => `<li><b>${esc(n.name)}</b>：${esc(n.note)}${srcLinks(n.sources)}</li>`).join("")}</ul>` : ""}
+      ${(it.latest || []).length ? `<h5>最新進展（截至 ${esc(PO.updated || "")}）</h5><ul class="pol-notes">${it.latest.map(n => `<li>${esc(n.text)}${srcLinks(n.sources)}</li>`).join("")}</ul>` : ""}
       ${aiBox(it.analysis)}` : ""}
     <p class="hint">資料更新：${esc(PO.updated || "")}。立場以各黨與人物公開說法、實際表決與預算為準；每天自動檢查是否有新發言或提名後的正式政見。</p>`;
   $("#policy-issues").querySelectorAll(".d-tabs button").forEach(b => b.onclick = () => { polIssue = b.dataset.k; renderPolicy(); });
   // 2) 各縣市縣市長候選人政見
   const M = PO.mayors2026 || {}, cands = M[polCty] || [];
   $("#policy-county").innerHTML = `<h3>2026 縣市長候選人政見與結果</h3>
-    <div class="pol-sel"><select id="pol-sel" aria-label="選擇縣市">${C.map(c => `<option value="${c.id}" ${c.id === polCty ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select><span class="hint" style="margin:0">政見取自風傳媒依中選會選舉公報彙整的懶人包與主要媒體報導（點出處可查原文）；得票為中選會開票結果。</span></div>
+    <div class="pol-sel"><select id="pol-sel" aria-label="選擇縣市">${C.map(c => `<option value="${c.id}" ${c.id === polCty ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select><span class="hint" style="margin:0">政見取自主要媒體報導與依中選會選舉公報彙整的懶人包，40 位有兩個以上獨立出處交叉核對（點出處可查原文）；得票為中選會開票結果。</span></div>
     ${cands.length ? `<div class="pol-grid">${cands.map(x => `<div class="pol-card" style="border-top:4px solid ${PC[x.party] || PC.IND}"><h4>${pillP(PC[x.party] ? x.party : "IND")}${esc(x.name)} ${x.elected ? '<span class="won">當選</span>' : ""}</h4>
       <div class="pol-share">${PN[x.party] || esc(x.party_name || x.party || "無黨籍")}・得票 <b>${fmt(x.share, 2)}%</b></div>
-      ${(x.points || []).length ? `<ul>${x.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : `<p class="hint">${esc(x.note || "未找到可靠來源")}</p>`}${srcLinks(x.sources)}</div>`).join("")}</div>` : '<p class="hint">此縣市資料整理中。</p>'}
+      ${(x.points || []).length ? `<ul>${x.points.map(t => `<li>${esc(t)}</li>`).join("")}</ul>${x.note ? `<details class="vnote"><summary>查證備註</summary>${esc(x.note)}</details>` : ""}` : `<p class="hint">${esc(x.note || "未找到可靠來源")}</p>`}${srcLinks(x.sources)}</div>`).join("")}</div>` : '<p class="hint">此縣市資料整理中。</p>'}
     ${aiBox((PO.mayor_analysis || {})[polCty])}`;
   $("#pol-sel").onchange = e => { polCty = e.target.value; renderPolicy(); };
   // 3) 2028 立委候選人

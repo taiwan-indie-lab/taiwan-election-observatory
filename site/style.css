@@ -447,3 +447,4 @@ main{min-width:0}
 .aibox{border-left:4px solid var(--accent,#b4572b);background:var(--bg);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
 .aibox b{font-size:13px}
 .aibox p{margin:4px 0 0;font-size:14px;line-height:1.7}
+.vnote{font-size:12px;color:var(--muted);margin-top:4px}.vnote summary{cursor:pointer}
