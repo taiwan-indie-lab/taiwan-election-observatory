@@ -163,7 +163,7 @@ function renderMap() {
     ${cells.filter(x => !["KIN", "LIE"].includes(x.c.id)).map(x => `<text class="lab ${SMALL.has(x.c.id) ? "sm" : ""}" x="${x.cx.toFixed(1)}" y="${x.cy.toFixed(1)}" fill="${x.txt}">${SHORT[x.c.id] || x.c.name.slice(0, 2)}${SMALL.has(x.c.id) ? "" : `<tspan x="${x.cx.toFixed(1)}" dy="12">${esc(L.lab(x.v, x.c))}</tspan>`}</text>`).join("")}
   </svg><div class="maptip" id="maptip" hidden></div><p class="hint" style="margin:4px 0 0">地圖：${esc(G.attribution)}；金門、連江以小框放大顯示（金門小框不含烏坵）。</p>`;
   const tip = $("#maptip");
-  document.querySelectorAll(".twmap .cty").forEach(el => {
+  document.querySelectorAll("#tilemap .twmap .cty[data-id]").forEach(el => {
     const c = byId[el.dataset.id], v = L.val(c);
     el.onclick = () => { selCounty = c.id; legSel = null; cSel = null; cPick = null; dSel = null; renderMap(); renderDetail(); renderDistrict(); renderDistrictTable(); renderCouncilMap(); };
     el.onkeydown = e => { if (e.key === "Enter") el.onclick(); };
@@ -561,6 +561,8 @@ function districtCard(cid, n, d) {
     ${d.township2026 ? `<h5>2026 ${esc(n.slice(-1))}長</h5>${voteBars(d.township2026, { scale: 100 })}` : ""}
     ${cds.map(x => `<h5>2026 議員：第 ${x.no} 選區（應選 ${x.seats} 席${x.towns.length > 1 ? `，含${x.towns.map(esc).join("、")}` : ""}）</h5>${voteBars(x.cands.filter(r => r[4]).map(r => [r[0], r[1], r[2], 1]))}
       <p class="hint" style="margin-top:2px">落選：${x.cands.filter(r => !r[4]).map(r => `${esc(r[0])}（${(PN[r[1]] || r[1]).slice(0, 1)} ${fmt(r[2], 1)}%）`).join("、") || "無"}</p>`).join("")}
+    ${(d.rep2026 || []).map(x => `<h5>2026 ${x.ind ? "原住民" : ""}代表：第 ${x.no} 選區（應選 ${x.seats} 席）</h5>${voteBars(x.c.filter(r => r[3]).map(r => [r[0], r[1], r[2], 1]))}
+      ${x.c.some(r => !r[3]) ? `<p class="hint" style="margin-top:2px">落選：${x.c.filter(r => !r[3]).map(r => `${esc(r[0])}（${(PN[r[1]] || r[1]).slice(0, 1)} ${fmt(r[2], 1)}%）`).join("、")}</p>` : ""}`).join("")}
     <h5>2024 總統（本區得票）</h5>${voteBars(pres, { scale: 100 })}
     ${leg ? `<h5>立委選區</h5>${leg}` : ""}
     <div id="vblock"></div>
@@ -663,9 +665,12 @@ const DLAYERS = {
   pop: { name: "人口", val: d => d.pop, sqrt: true, legend: ["人少", "人多"] },
   mayor: { name: "2026 縣市長", val: d => d.mayor2026, cand: true },
   town: { name: "2026 鄉鎮市長", val: d => d.township2026, cand: true },
+  rep: { name: "2026 鄉鎮市民代表", val: d => d.rep2026, repl: true },
   pres: { name: "2024 總統領先", val: d => d.pres2024, party: true },
 };
+const repSeats = v => { const s = {}; v.forEach(x => x.c.forEach(r => { if (r[3]) { const p = PC[r[1]] ? r[1] : "IND"; s[p] = (s[p] || 0) + 1; } })); return s; };
 const dColor = (L, v, mx) => {
+  if (L.repl) { const s = repSeats(v), tot = Object.values(s).reduce((a, b) => a + b, 0) || 1; const top = Object.entries(s).sort((a, b) => b[1] - a[1])[0]; return mix(DARK ? "#1a1a19" : "#ffffff", PC[top[0]] || PC.IND, top[0] === "IND" ? .25 + .5 * top[1] / tot : .3 + .7 * top[1] / tot); }
   if (L.cand) { const [a, b] = v; const pc = PC[a[1]] || PC.IND; return mix(DARK ? "#1a1a19" : "#ffffff", pc, Math.min(1, .35 + (a[2] - (b ? b[2] : 0)) / 35)); }
   if (L.party) { const k = Object.entries(v).sort((a, b) => b[1] - a[1]); return mix(DARK ? "#1a1a19" : "#ffffff", PC[k[0][0]], Math.min(1, .35 + (k[0][1] - k[1][1]) / 35)); }
   const lo = L.lo ?? 0, hi = L.hi ?? mx;
@@ -673,6 +678,7 @@ const dColor = (L, v, mx) => {
   return seq(L.sqrt ? Math.sqrt(t) : t);
 };
 const dLab = (L, v) => {
+  if (L.repl) { const s = repSeats(v); return Object.entries(s).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${(PN[k] || "無").slice(0, 1)}${n}`).join(" "); }
   if (L.cand) return `${v[0][0]} ${fmt(v[0][2], 0)}%`;
   if (L.party) { const k = Object.entries(v).sort((a, b) => b[1] - a[1])[0]; return `${PN[k[0]].slice(0, 1)} ${fmt(k[1], 0)}%`; }
   if (!L.unit) return v >= 1e4 ? `${fmt(v / 1e4, 1)} 萬` : v.toLocaleString();
@@ -698,7 +704,12 @@ function renderDistrict() {
     const [, , vw, vh] = G.viewBox;
     const tot = cells.reduce((a, x) => a + (x.d?.pop || 0), 0);
     let side;
-    if (L.cand) {
+    if (L.repl) {
+      const tot = {}; let seats = 0;
+      cells.forEach(x => { if (!x.v) return; const s = repSeats(x.v); Object.entries(s).forEach(([k, n]) => tot[k] = (tot[k] || 0) + n); seats += x.v.reduce((a, d) => a + (d.seats || 0), 0); });
+      const none = cells.filter(x => !x.v).length;
+      side = `<p>全縣代表當選人（${seats} 席）：</p><p>${Object.entries(tot).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${pillP(k)}${PN[k] || "無黨籍"} ${n}`).join("<br>")}</p><p class="hint">顏色＝各鄉鎮市代表會的最大黨，越深代表過半越多。無黨籍多為地方派系，未必中立。${none ? `${none} 區為直轄市一般區，沒有區民代表（灰色）。` : ""}點任一區看每位代表的姓名。</p>`;
+    } else if (L.cand) {
       const w = {}, pty = {};
       cells.forEach(x => { if (!x.v) return; const a = x.v[0]; w[a[0]] = (w[a[0]] || 0) + 1; pty[a[0]] = a[1]; });
       const none = cells.filter(x => !x.v).length;
@@ -768,8 +779,8 @@ function renderDistrict() {
   const stamp = D.built.replace("T", " ").slice(0, 16);
   $("#updated-top").innerHTML = `${fresh ? '<i class="fresh"></i>' : ""}<span class="lbl">最後更新 </span><b><span class="yr">${stamp.slice(0, 5)}</span>${stamp.slice(5)}</b>`;
   $("#updated-side").innerHTML = `${fresh ? '<i class="fresh" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#2e8b2e;margin-right:5px"></i>' : ""}最後更新（台灣時間）<b>${stamp}</b>${rel}・資料截至 ${esc(F.as_of)}<br>每日 07:30 自動檢查更新`;
-  const CL = D.changelog?.entries || [];
-  $("#changelog").innerHTML = CL.slice(0, 2).map(e => `<p class="chlog-date">${esc(e.date)}</p><ul class="chlog">${e.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>`).join("") || '<p class="hint">尚無紀錄</p>';
+  const WL = D.ai_views?.claude?.watchlist || [];
+  $("#changelog").innerHTML = WL.length ? `<ol class="chlog">${WL.map(i => `<li>${esc(i)}</li>`).join("")}</ol><p class="hint" style="margin-top:8px">這些事件發生時，模型與網站會在每日更新中反映。</p>` : '<p class="hint">—</p>';
 })();
 
 // ---------- 立委選區地圖 ----------
