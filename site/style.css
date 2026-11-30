@@ -421,3 +421,12 @@ main{min-width:0}
 @media (max-width:560px){.guide-btn .long{display:none}}
 
 @media (max-width:430px){.top-right .updated{display:none}}
+
+/* 2028 立委：政黨票 vs 席次比例 */
+.share-cmp{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:6px 0 14px}
+.sbl{font-size:13px;color:var(--muted);margin-bottom:6px}
+.sbar{display:flex;gap:2px;height:22px;border-radius:4px;overflow:hidden;background:var(--card)}
+.sbar i{display:block;height:100%}
+.rng{color:var(--muted);font-size:12px;margin-left:2px}
+.share-table td,.share-table th{white-space:nowrap}
+@media (max-width:760px){.share-cmp{grid-template-columns:1fr}}

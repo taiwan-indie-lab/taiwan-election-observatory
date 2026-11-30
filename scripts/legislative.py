@@ -44,6 +44,8 @@ def run(D, sc, matchups, national_core, T, P24, n_sims=20000, seed=2028):
     fd = T["to_dpp"] / (T["to_dpp"] + T["to_opp"])
     counties = sorted({d["county"] for d in dists})
     seat_rec = {"DPP": [], "OPP": [], "KMT": [], "TPP": []}
+    part = {k: [] for k in ("dist_DPP", "dist_OPP", "list_DPP", "list_KMT", "list_TPP", "ind_DPP", "ind_KMT", "pv_DPP", "pv_KMT", "pv_TPP", "pv_OTH")}
+    dsum = {d["key"]: 0.0 for d in dists}
     dwin = {d["key"]: 0 for d in dists}
     combo = {"綠總統＋綠過半": 0, "綠總統＋在野過半": 0, "藍總統＋在野過半": 0, "藍總統＋綠過半": 0, "其他（無人過半）": 0}
     dpp_maj = opp_maj = kmt_alone = 0
@@ -65,6 +67,7 @@ def run(D, sc, matchups, national_core, T, P24, n_sims=20000, seed=2028):
         d_seats = 0
         for d in dists:
             v = d["d2p"] + beta * swing + cn[d["county"]] + rng.gauss(0, sd_d) + (three_bonus if three else 0)
+            dsum[d["key"]] += v
             if v > 50:
                 d_seats += 1; dwin[d["key"]] += 1
         o_seats = len(dists) - d_seats
@@ -85,6 +88,9 @@ def run(D, sc, matchups, national_core, T, P24, n_sims=20000, seed=2028):
         tpp = alloc.get("TPP", 0)
         kmt = o_seats + alloc.get("KMT", 0) + (6 - ind_d)  # 含藍營黨團無黨籍
         opp = kmt + tpp
+        for k, v in (("dist_DPP", d_seats), ("dist_OPP", o_seats), ("list_DPP", alloc.get("DPP", 0)), ("list_KMT", alloc.get("KMT", 0)), ("list_TPP", alloc.get("TPP", 0)),
+                     ("ind_DPP", ind_d), ("ind_KMT", 6 - ind_d), ("pv_DPP", dpp_l), ("pv_KMT", kmt_l), ("pv_TPP", tpp_l), ("pv_OTH", oth_l)):
+            part[k].append(v)
         seat_rec["DPP"].append(dpp); seat_rec["KMT"].append(kmt); seat_rec["TPP"].append(tpp); seat_rec["OPP"].append(opp)
         if dpp >= MAJ: dpp_maj += 1
         if opp >= MAJ: opp_maj += 1
@@ -103,12 +109,14 @@ def run(D, sc, matchups, national_core, T, P24, n_sims=20000, seed=2028):
     for d in dists:
         d["dpp_win_prob"] = round(dwin[d["key"]] / N * 100, 1)
         d["d2p"] = round(d["d2p"], 2)
+        d["proj2028"] = round(dsum[d["key"]] / N, 1)
     return {
         "majority": MAJ,
         "seats": {k: summ(v) for k, v in seat_rec.items()},
         "prob": {"dpp_majority": round(dpp_maj / N * 100, 1), "opp_majority": round(opp_maj / N * 100, 1),
                  "kmt_alone_majority": round(kmt_alone / N * 100, 1),
                  "tpp_kingmaker": round(sum(1 for i in range(N) if seat_rec["DPP"][i] < MAJ and seat_rec["KMT"][i] < MAJ) / N * 100, 1)},
+        "parts": {k: {"median": round(statistics.median(v), 1), "p10": round(sorted(v)[int(N * .1)], 1), "p90": round(sorted(v)[int(N * .9)], 1)} for k, v in part.items()},
         "combo": {k: round(v / N * 100, 1) for k, v in combo.items()},
         "districts": dists,
         "assumptions": {"district_beta": beta, "district_sd": sd_d, "county_sd": sd_c, "threeway_district_bonus": three_bonus,

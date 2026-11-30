@@ -390,16 +390,41 @@ function renderLegis() {
   $("#combo").insertAdjacentHTML("beforeend", `<p class="hint">總統與國會由同一股全國民意帶動，結果高度連動：多數情境是「府會一致」。2024 年出現的朝小野大（綠總統＋在野國會）在 2028 約 ${fmt(cm["綠總統＋在野過半"], 0)}%。</p>`);
   CH.histogram($("#legis-hist"), { hist: S.DPP.hist, color: PC.DPP, threshold: MJ, xName: "民進黨席次",
     note: `中位數 ${S.DPP.median} 席，80% 區間 ${S.DPP.p10}–${S.DPP.p90} 席。分布很寬，反映總統選情（尤其藍白合與否）與選區誤差的不確定性。` });
+  renderLegisShares(LG);
   const ds = [...LG.districts].sort((a, b) => b.dpp_win_prob - a.dpp_win_prob);
   const tag = p => p >= 85 ? "穩綠" : p >= 60 ? "傾綠" : p > 40 ? "<b>激戰</b>" : p > 15 ? "傾藍" : "穩藍";
   const counts = { 穩綠: 0, 傾綠: 0, 激戰: 0, 傾藍: 0, 穩藍: 0 };
   ds.forEach(d => { counts[tag(d.dpp_win_prob).replace(/<\/?b>/g, "")]++; });
   $("#legis-districts").innerHTML = `<div class="chart-legend">${Object.entries(counts).map(([k, v]) => `<span><b style="color:var(--ink)">${k} ${v}</b></span>`).join("")}</div>
-    <div class="table-scroll" style="max-height:440px;overflow-y:auto"><table><tr><th>選區</th><th>2024 當選</th><th>2024 綠營二黨得票（整合口徑）</th><th>2028 綠營勝率</th><th>分類</th></tr>
+    <div class="table-scroll" style="max-height:440px;overflow-y:auto"><table><tr><th>選區</th><th>2024 當選</th><th>2024 綠營二黨得票（整合口徑）</th><th>2028 預測綠營二黨得票</th><th>2028 綠營勝率</th><th>分類</th></tr>
     ${ds.map(d => `<tr><td>${byId[d.county].name}${D.counties.counties.find(c => c.id === d.county) && LGN[d.county] > 1 ? `第${d.no}選區` : ""}</td>
       <td><span class="pill" style="background:${PC[d.party2024] || PC.IND}">${(PN[d.party2024] || "無").slice(0, 1)}</span>${esc(d.winner2024)}</td>
-      <td>${fmt(d.d2p, 1)}%</td><td><div class="cbar2" style="width:120px;display:inline-block;vertical-align:middle"><i style="width:${d.dpp_win_prob}%;background:${diverge(d.dpp_win_prob / 100)}"></i></div> ${fmt(d.dpp_win_prob, 0)}%</td><td>${tag(d.dpp_win_prob)}</td></tr>`).join("")}</table></div>
+      <td>${fmt(d.d2p, 1)}%</td><td>${d.proj2028 != null ? fmt(d.proj2028, 1) + "%" : "—"}</td><td><div class="cbar2" style="width:120px;display:inline-block;vertical-align:middle"><i style="width:${d.dpp_win_prob}%;background:${diverge(d.dpp_win_prob / 100)}"></i></div> ${fmt(d.dpp_win_prob, 0)}%</td><td>${tag(d.dpp_win_prob)}</td></tr>`).join("")}</table></div>
     <p class="hint">「整合口徑」＝把第三人選票依陣營分配（同陣營 70%、跨陣營 15%）、民眾黨票依藍白合流向分配後的綠營比例；以 2024 實際結果校準，重現區域綠 37 席（實際 36）。2028 選區可能因重劃調整；基隆至雲林第 1 選區的 2024 數字待中選會覆核。</p>`;
+}
+function renderLegisShares(LG) {
+  const host = $("#legis-shares"), P = LG.parts; if (!host || !P) return;
+  const r = x => `${fmt(x.median, x.median % 1 ? 1 : 0)}<span class="rng">（${fmt(x.p10, x.p10 % 1 ? 1 : 0)}–${fmt(x.p90, x.p90 % 1 ? 1 : 0)}）</span>`;
+  const seat = { DPP: LG.seats.DPP.median, KMT: LG.seats.KMT.median, TPP: LG.seats.TPP.median };
+  const rows = [
+    ["DPP", "民進黨", P.pv_DPP, P.dist_DPP, P.list_DPP, P.ind_DPP, LG.seats.DPP],
+    ["KMT", "國民黨（含藍營黨團）", P.pv_KMT, P.dist_OPP, P.list_KMT, P.ind_KMT, LG.seats.KMT],
+    ["TPP", "民眾黨", P.pv_TPP, null, P.list_TPP, null, LG.seats.TPP],
+    ["IND", "其他小黨", P.pv_OTH, null, null, null, null]];
+  const vs = { DPP: P.pv_DPP.median, KMT: P.pv_KMT.median, TPP: P.pv_TPP.median, IND: P.pv_OTH.median };
+  const seg = (obj, tot, unit) => `<div class="sbar">${Object.entries(obj).filter(([, v]) => v > 0).map(([k, v]) => `<i style="flex:${v};background:${PC[k] || PC.IND}" title="${PN[k] || "其他"} ${fmt(v, unit === "%" ? 1 : 0)}${unit}"></i>`).join("")}</div>`;
+  const sv = Object.values(seat).reduce((a, b) => a + b, 0);
+  host.innerHTML = `<h3>2028 立委預測：各黨政黨票與席次比例</h3>
+    <div class="share-cmp">
+      <div><div class="sbl">政黨票（不分區）預測</div>${seg(vs, 100, "%")}
+        <div class="chart-legend">${Object.entries(vs).map(([k, v]) => `<span><i class="dot" style="background:${PC[k] || PC.IND}"></i>${k === "IND" ? "其他" : PN[k]} <b style="color:var(--ink)">${fmt(v, 1)}%</b></span>`).join("")}</div></div>
+      <div><div class="sbl">席次比例預測（113 席，中位數）</div>${seg(seat, sv, " 席")}
+        <div class="chart-legend">${Object.entries(seat).map(([k, v]) => `<span><i class="dot" style="background:${PC[k]}"></i>${PN[k]} <b style="color:var(--ink)">${v} 席・${fmt(v / 113 * 100, 0)}%</b></span>`).join("")}</div></div>
+    </div>
+    <div class="table-scroll"><table class="share-table"><tr><th>政黨</th><th>政黨票 %（80% 區間）</th><th>區域 73 席</th><th>不分區 34 席</th><th>原住民 6 席</th><th>總席次</th><th>席次比例</th></tr>
+    ${rows.map(([k, n, pv, d, l, i, t]) => `<tr><td><span class="pill" style="background:${PC[k] || PC.IND}">${n.slice(0, 1)}</span>${n}</td><td>${r(pv)}</td><td>${d ? r(d) : "—"}</td><td>${l ? r(l) : "0"}</td><td>${i ? r(i) : "—"}</td>
+      <td>${t ? `<b>${fmt(t.median, 0)}</b><span class="rng">（${t.p10}–${t.p90}）</span>` : "0"}</td><td>${t ? fmt(t.median / 113 * 100, 0) + "%" : "0%"}</td></tr>`).join("")}</table></div>
+    <p class="hint">括號內是 80% 區間（20,000 次模擬中第 10–90 百分位）。各欄中位數相加不一定等於總席次。政黨票：以 2024 不分區為基準，依全國擺盪調整；民眾黨約 ${fmt(P.pv_TPP.median, 0)}%（2024 為 22.1%；政大政黨認同由 2023 年高峰 14.3% 降到 2026 年 8.8%，考量年輕選民補進，取中心值 17%），三腳督時略升。不分區 34 席依 5% 門檻與最大餘數法分配；其他小黨合計約 ${fmt(P.pv_OTH.median, 1)}%，單一政黨難以跨過 5% 門檻。區域選區以「綠營 vs 在野整合」計算，在野席次列在國民黨（2024 民眾黨區域 0 席）。原住民 6 席以 2024 為基準（藍 3＋藍營無黨 1、綠 2）。</p>`;
 }
 const LGN = {}; (F.legislative?.districts || []).forEach(d => { LGN[d.county] = (LGN[d.county] || 0) + 1; });
 
