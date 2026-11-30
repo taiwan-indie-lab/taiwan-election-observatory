@@ -5,7 +5,10 @@ import json, sys, pathlib
 for _s in (sys.stdout, sys.stderr):
     _s.reconfigure(encoding="utf-8", errors="replace")
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-N = lambda s: s.replace("台", "臺")
+import unicodedata
+# 中選會用相容字（如 U+2F8EB 檨）與造字（U+FB56F＝塭）→ 統一成標準字
+PUA = {"󻕯": "塭"}
+N = lambda s: "".join(PUA.get(ch, ch) for ch in unicodedata.normalize("NFC", s)).replace("台", "臺")
 CID = {N(c["name"]): c["id"] for c in json.load(open(ROOT / "data/counties.json", encoding="utf-8"))["counties"]}
 out = {}
 for f in sys.argv[1:]:

@@ -106,6 +106,9 @@ VC = {}
 _vc = ROOT / "data/village_chiefs.json"
 if _vc.exists():
     VC = json.load(open(_vc, encoding="utf-8"))["county"]
+    import unicodedata
+    _nm = lambda x: unicodedata.normalize("NFC", x).replace("󻕯", "塭")  # 中選會相容字／造字
+    VC = {c: {t: {_nm(v): r for v, r in vs.items()} for t, vs in ts.items()} for c, ts in VC.items()}
 dst = ROOT / "site/geo/villages"; dst.mkdir(parents=True, exist_ok=True)
 total = 0
 unmatched = []
