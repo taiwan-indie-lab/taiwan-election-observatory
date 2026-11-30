@@ -551,6 +551,7 @@ const voteBars = (rows, opt = {}) => {
     return `<div class="vb ${el ? "won" : ""}"><div class="vb-l"><span class="pill" style="background:${c}">${esc((PN[p] || p).slice(0, 1))}</span><b>${esc(name)}</b><span class="muted">${esc(pn)}</span>${el ? '<span class="won-tag">當選</span>' : ""}</div>
       <div class="vb-r"><div class="vb-t"><i style="width:${(pct / (opt.scale || mx) * 100).toFixed(1)}%;background:${c}"></i></div><span>${fmt(pct, 1)}%</span></div></div>`; }).join("")}</div>`;
 };
+const ABOR = new Set(["烏來區", "復興區", "和平區", "那瑪夏區", "桃源區", "茂林區"]);  // 直轄市山地原住民區：區長、區民代表由選舉產生
 const councilFor = (cid, town) => (D.council_districts?.county?.[cid] || []).filter(x => x.kind === "geo" && x.towns.includes(town));
 
 // ---------- 鄉鎮市區：點選後的詳細卡 ----------
@@ -560,13 +561,13 @@ function districtCard(cid, n, d) {
   const cds = councilFor(cid, n);
   const pres = d.pres2024 ? [["賴清德", "DPP", d.pres2024.DPP], ["侯友宜", "KMT", d.pres2024.KMT], ["柯文哲", "TPP", d.pres2024.TPP]].sort((a, b) => b[2] - a[2]) : null;
   return `<div class="dcard">
-    <div class="dcard-h"><h4>${esc(n)}</h4><button class="theme-btn" id="dcard-back">← 全縣</button></div>
+    <div class="dcard-h"><h4>${esc(n)}${ABOR.has(n) ? '<span class="abor-tag">直轄市山地原住民區</span>' : ""}</h4><button class="theme-btn" id="dcard-back">← 全縣</button></div>
     <div class="dstats"><div><b>${d.pop.toLocaleString()}</b><span>人口</span></div><div><b>${fmt(d.age65, 1)}%</b><span>65 歲以上</span></div><div><b>${fmt(d.young, 1)}%</b><span>青年 20–39</span></div><div><b>${fmt(d.ind, 1)}%</b><span>原住民</span></div></div>
     <h5>2026 ${esc(byId[cid].name.slice(-1) === "市" ? "市長" : "縣長")}（本區得票）</h5>${voteBars(d.mayor2026, { scale: 100 })}
-    ${d.township2026 ? `<h5>2026 ${esc(n.slice(-1))}長</h5>${voteBars(d.township2026, { scale: 100 })}` : ""}
+    ${d.township2026 ? `<h5>2026 ${ABOR.has(n) ? "原住民區長" : esc(n.slice(-1)) + "長"}</h5>${voteBars(d.township2026, { scale: 100 })}` : ""}
     ${cds.map(x => `<h5>2026 議員：第 ${x.no} 選區（應選 ${x.seats} 席${x.towns.length > 1 ? `，含${x.towns.map(esc).join("、")}` : ""}）</h5>${voteBars(x.cands.filter(r => r[4]).map(r => [r[0], r[1], r[2], 1]))}
       <p class="hint" style="margin-top:2px">落選：${x.cands.filter(r => !r[4]).map(r => `${esc(r[0])}（${(PN[r[1]] || r[1]).slice(0, 1)} ${fmt(r[2], 1)}%）`).join("、") || "無"}</p>`).join("")}
-    ${(d.rep2026 || []).map(x => `<h5>2026 ${x.ind ? "原住民" : ""}代表：第 ${x.no} 選區（應選 ${x.seats} 席）</h5>${voteBars(x.c.filter(r => r[3]).map(r => [r[0], r[1], r[2], 1]))}
+    ${(d.rep2026 || []).map(x => `<h5>2026 ${ABOR.has(n) ? "原住民區民" : x.ind ? "原住民" : ""}代表：第 ${x.no} 選區（應選 ${x.seats} 席）</h5>${voteBars(x.c.filter(r => r[3]).map(r => [r[0], r[1], r[2], 1]))}
       ${x.c.some(r => !r[3]) ? `<p class="hint" style="margin-top:2px">落選：${x.c.filter(r => !r[3]).map(r => `${esc(r[0])}（${(PN[r[1]] || r[1]).slice(0, 1)} ${fmt(r[2], 1)}%）`).join("、")}</p>` : ""}`).join("")}
     <h5>2024 總統（本區得票）</h5>${voteBars(pres, { scale: 100 })}
     ${leg ? `<h5>立委選區</h5>${leg}` : ""}
@@ -765,8 +766,8 @@ const DLAYERS = {
   ind: { name: "原住民", val: d => d.ind, lo: 0, hi: 90, sqrt: true, unit: "%", legend: ["0%", "90%"] },
   pop: { name: "人口", val: d => d.pop, sqrt: true, legend: ["人少", "人多"] },
   mayor: { name: "2026 縣市長", val: d => d.mayor2026, cand: true },
-  town: { name: "2026 鄉鎮市長", val: d => d.township2026, cand: true },
-  rep: { name: "2026 鄉鎮市民代表", val: d => d.rep2026, repl: true },
+  town: { name: "2026 鄉鎮市長／原住民區長", val: d => d.township2026, cand: true },
+  rep: { name: "2026 鄉鎮市民代表／原住民區民代表", val: d => d.rep2026, repl: true },
   pres: { name: "2024 總統領先", val: d => d.pres2024, party: true },
 };
 const repSeats = v => { const s = {}; v.forEach(x => x.c.forEach(r => { if (r[3]) { const p = PC[r[1]] ? r[1] : "IND"; s[p] = (s[p] || 0) + 1; } })); return s; };
