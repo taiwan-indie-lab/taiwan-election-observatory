@@ -22,7 +22,7 @@ _mod("export_csv").build(ROOT / "data", ROOT / "site")
 _mod("make_pages").build(ROOT / "data", ROOT / "site")
 print("share card:", _mod("make_card").build(ROOT / "data", ROOT / "site"))
 bundle = {}
-for name in ("counties", "polls", "scenarios", "forecast", "ai_views", "sources", "schedule", "pollster_track", "demographics", "candidates", "forecast_registry", "academic", "districts", "changelog", "legis_composition", "legislative", "council_districts", "indigenous_2024", "partylist_2024", "policies", "legis_2026mayor", "backtest", "opendata"):
+for name in ("counties", "polls", "scenarios", "forecast", "ai_views", "sources", "schedule", "pollster_track", "demographics", "candidates", "forecast_registry", "academic", "districts", "changelog", "legis_composition", "legislative", "council_districts", "indigenous_2024", "partylist_2024", "policies", "legis_2026mayor", "backtest", "opendata", "support"):
     p = D / f"{name}.json"
     bundle[name] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 bundle["built"] = datetime.datetime.now().isoformat(timespec="minutes")

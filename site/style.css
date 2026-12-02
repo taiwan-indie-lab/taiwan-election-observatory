@@ -476,3 +476,10 @@ tr.miss td{color:var(--kmt)}
 .my-leg .bytab{width:100%;table-layout:auto}
 .my-leg .bytab td{white-space:normal;vertical-align:top}
 .my-leg .bytab td:first-child{width:45%}
+/* 讀者贊助 */
+.support{border-top:4px solid var(--accent)}
+.sup-btns{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:.6rem 0}
+.sup-btn{display:inline-block;background:var(--accent);color:#fff;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:700}
+.sup-btn:hover{filter:brightness(1.08)}
+.sup-soon{background:color-mix(in srgb,var(--accent) 10%,transparent);padding:.6rem .8rem;border-radius:8px}
+.sup-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:.5rem}

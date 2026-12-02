@@ -1291,9 +1291,21 @@ function renderNextDate() {
     <p class="hint">完整時程見「總統」章節的「2028 選舉時程」。</p>`;
 }
 
+// ---------- 讀者贊助 ----------
+function renderSupport() {
+  const host = $("#support"), S = D.support; if (!host || !S) return;
+  const L = (S.links || []).filter(l => /^https:\/\//.test(l.url || ""));
+  host.innerHTML = `<h3>支持這個網站</h3>
+    <p>台灣選舉觀測站由獨立團隊經營，<b>免費、無廣告、不需要帳號</b>，每天更新並附上所有資料出處。如果這些資料對你有幫助，歡迎小額贊助，讓網站能持續運作。</p>
+    ${L.length ? `<div class="sup-btns">${L.map(l => `<a class="sup-btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a>${l.note ? `<span class="rng">${esc(l.note)}</span>` : ""}`).join("")}</div>`
+      : '<p class="sup-soon">贊助管道準備中，開放後會在這裡公布。現在最好的支持方式：<b>把網站分享給關心選舉的朋友</b>，或用「我的選區」查好後分享連結。</p>'}
+    <div class="sup-cols"><div><h5>贊助用在哪裡</h5><ul class="pol-notes">${(S.costs || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div><h5>維持中立的原則</h5><ul class="pol-notes">${(S.policy || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div>`;
+}
+
 
 renderMatchups(); renderTabs(); renderMap(); whatif();
-selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble(); renderLevels(); renderCandidates(); renderLegis(); renderAcademic(); renderLegisMap(); renderKeys3(); renderMyArea(); renderBacktest(); renderOpenData(); renderNextDate();
+selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble(); renderLevels(); renderCandidates(); renderLegis(); renderAcademic(); renderLegisMap(); renderKeys3(); renderMyArea(); renderBacktest(); renderOpenData(); renderNextDate(); renderSupport();
 // 大型細節資料（各區得票、議員選區、原住民、政黨票）背景載入後再畫
 loadScript("data-detail.js", () => { Object.assign(D, window.DATA_DETAIL || {}); DS = D.districts?.county || {}; renderDistrict(); renderDistrictTable(); renderCouncilMap(); renderIndigenous(); renderPartyList(); renderPolicy(); renderByelection(); renderMyArea(); });
 })();
