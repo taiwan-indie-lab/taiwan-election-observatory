@@ -3,39 +3,58 @@
   "approval": [
     {
       "pollster": "台灣民心調查（戴立安）",
-      "field_end": "2026-10",
+      "field_start": "2026-10-20",
+      "field_end": "2026-10-22",
+      "n": 1075,
+      "method": "CATI 市話＋手機 RDD，95% 信賴水準誤差 ±3.0%",
       "metric": "賴清德執政滿意度",
       "value": 52.2,
       "extra": {
-        "信任度": 53.0
+        "不滿意": 37.6,
+        "信任度": 53.0,
+        "不信任": 35.4
       },
-      "verified": false,
-      "url": "https://www.ettoday.net/news/20261027/3261325.htm"
+      "verified": true,
+      "verified_on": "2026-12-02",
+      "executed_by": "畢肯市場研究",
+      "commissioned_by": "台灣民心調查（戴立安主責問卷設計與分析）",
+      "url": "https://www.ettoday.net/news/20261027/3261356.htm",
+      "_note": "原 url（3261325）是外媒分析文、不含此民調，12/2 改為原始報導並覆核通過"
     },
     {
       "pollster": "美麗島電子報 國政民調",
-      "field_end": "2026-05",
+      "field_start": "2026-05-20",
+      "field_end": "2026-05-22",
+      "n": 1078,
+      "method": "CATI 市話 699＋手機 379，95% 信賴水準誤差 ±3.0%",
       "metric": "賴清德執政滿意度",
       "value": 45.7,
       "extra": {
         "不滿意": 44.9
       },
-      "verified": false,
-      "url": "https://udn.com/news/story/6656/9509920"
+      "verified": true,
+      "verified_on": "2026-12-02",
+      "executed_by": "畢肯市場研究",
+      "commissioned_by": "美麗島電子報",
+      "url": "https://newtalk.tw/news/view/2026-05-29/1038118",
+      "_note": "原 url（udn 9509920）報導的是民進黨民調中心數字（56.4%），與本筆不符，12/2 改為 Newtalk 報導並覆核通過"
     }
   ],
   "head_to_head": [
     {
       "pollster": "負數票協會／風傳媒",
-      "field_end": "2026-06",
-      "n": null,
+      "field_start": "2026-06-08",
+      "field_end": "2026-06-10",
+      "n": 1069,
+      "method": "CATI RDD 分層等比，95% 信心水準誤差 ±3.0",
       "type": "三腳督",
       "results": {
         "賴清德": 37.7,
         "盧秀燕": 31.0,
         "柯文哲": 7.5
       },
-      "verified": false,
+      "verified": true,
+      "verified_on": "2026-12-02",
       "url": "https://news.tvbs.com.tw/politics/3233044",
       "executed_by": "風傳媒",
       "commissioned_by": "負數票協會"
