@@ -14,8 +14,15 @@ _reg = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_reg); _
 # 政策：由資料重算 AI 分析文字
 _sp = importlib.util.spec_from_file_location("policy_analysis", pathlib.Path(__file__).with_name("policy_analysis.py"))
 _pa = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(_pa); _pa.build(ROOT / "data")
+def _mod(n):
+    sp = importlib.util.spec_from_file_location(n, pathlib.Path(__file__).with_name(f"{n}.py")); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+# 回測、開放資料 CSV、各縣市靜態頁／英文摘要／sitemap、每日分享圖卡
+_mod("backtest").build(ROOT / "data")
+_mod("export_csv").build(ROOT / "data", ROOT / "site")
+_mod("make_pages").build(ROOT / "data", ROOT / "site")
+print("share card:", _mod("make_card").build(ROOT / "data", ROOT / "site"))
 bundle = {}
-for name in ("counties", "polls", "scenarios", "forecast", "ai_views", "sources", "schedule", "pollster_track", "demographics", "candidates", "forecast_registry", "academic", "districts", "changelog", "legis_composition", "legislative", "council_districts", "indigenous_2024", "partylist_2024", "policies", "legis_2026mayor"):
+for name in ("counties", "polls", "scenarios", "forecast", "ai_views", "sources", "schedule", "pollster_track", "demographics", "candidates", "forecast_registry", "academic", "districts", "changelog", "legis_composition", "legislative", "council_districts", "indigenous_2024", "partylist_2024", "policies", "legis_2026mayor", "backtest", "opendata"):
     p = D / f"{name}.json"
     bundle[name] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 bundle["built"] = datetime.datetime.now().isoformat(timespec="minutes")

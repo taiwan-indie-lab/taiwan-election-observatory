@@ -4,7 +4,7 @@
 
 ## 運作方式
 
-1. 每天網站更新時，程式產生貼文草稿：`data/outbox/fb_post.txt`（在 GitHub 上可直接看、也可修改）。
+1. 每天網站更新時，程式產生貼文草稿 `data/outbox/fb_post.txt`（在 GitHub 上可直接看、也可修改）和分享圖卡 `site/og.png`（勝率與席次的圖片）。發文時會以「圖片＋文字」的形式發出，觸及率比純連結貼文高。
 2. 你看過草稿後，到 GitHub → **Actions** →「**Post to Facebook**」→ **Run workflow**，在確認欄輸入 `yes`，才會發到粉絲專頁。手機上的 GitHub App 也能操作。
 3. 試用一兩週、確認內容沒問題後，可以改成每天自動發（再跟 Claude 說即可）。
 
@@ -32,7 +32,7 @@
 
 ### 5. 測試
 - Actions →「Post to Facebook」→ Run workflow → 輸入 `yes`。
-- 若專頁看不到貼文：應用程式在「開發模式」時，貼文可能只有應用程式管理員看得到；需把應用程式切換為「上線（Live）」模式，Meta 會要求填一個隱私權政策網址（需要的話請 Claude 在網站加一頁隱私權政策）。
+- 若專頁看不到貼文：應用程式在「開發模式」時，貼文可能只有應用程式管理員看得到；需把應用程式切換為「上線（Live）」模式，Meta 會要求填一個隱私權政策網址，請填：<https://taiwan-indie-lab.github.io/taiwan-election-observatory/privacy.html>。
 
 ## 停用
 - Facebook →「設定與隱私」→「商業整合」移除應用程式，或在 Meta 開發者後台刪除應用程式；權杖立即失效。

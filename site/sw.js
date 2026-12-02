@@ -12,7 +12,7 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
-  if (req.headers.has("range") || new URL(req.url).pathname.includes("/media/")) return;  // 影片分段請求交給瀏覽器
+  if (req.headers.has("range") || /\/(media|opendata)\//.test(new URL(req.url).pathname)) return;  // 影片分段請求、CSV 下載交給瀏覽器
   const url = new URL(req.url);
   const versioned = url.searchParams.has("v") || url.pathname.includes("/icons/");
   if (versioned) {

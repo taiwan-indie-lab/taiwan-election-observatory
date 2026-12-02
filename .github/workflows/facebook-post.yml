@@ -1,7 +1,7 @@
 name: Post to Facebook
 
 # 人工確認才發文：到 GitHub → Actions → 「Post to Facebook」→ Run workflow。
-# 貼文內容＝ data/outbox/fb_post.txt（每日更新流程產生的草稿，可先在 GitHub 上檢視或修改）。
+# 貼文內容＝ data/outbox/fb_post.txt（每日更新流程產生的草稿，可先在 GitHub 上檢視或修改）＋每日分享圖卡 site/og.png。
 # 需要的加密設定（Settings → Secrets and variables → Actions）：
 #   FB_PAGE_ID     粉絲專頁 ID
 #   FB_PAGE_TOKEN  粉絲專頁權杖（只需 pages_manage_posts、pages_read_engagement）
@@ -35,10 +35,19 @@ jobs:
           if not pid or not tok:
               sys.exit("缺少 FB_PAGE_ID 或 FB_PAGE_TOKEN（請在 repo Secrets 設定）")
           msg = open("data/outbox/fb_post.txt", encoding="utf-8").read().strip()
-          data = urllib.parse.urlencode({"message": msg, "link": "https://taiwan-indie-lab.github.io/taiwan-election-observatory/", "access_token": tok}).encode()
+          import datetime
+          site = "https://taiwan-indie-lab.github.io/taiwan-election-observatory/"
+          # 圖片貼文（每日分享圖卡 og.png，觸及率比純連結貼文高）；圖片抓不到時改發連結貼文
+          img = f"{site}og.png?v={datetime.date.today():%Y%m%d}"
           try:
-              with urllib.request.urlopen(urllib.request.Request(f"https://graph.facebook.com/{pid}/feed", data=data), timeout=30) as r:
-                  print("posted:", json.loads(r.read()).get("id"))
+              urllib.request.urlopen(urllib.request.Request(img, method="HEAD"), timeout=20)
+              ep, payload = "photos", {"url": img, "caption": msg, "access_token": tok}
+          except Exception:
+              ep, payload = "feed", {"message": msg, "link": site, "access_token": tok}
+          data = urllib.parse.urlencode(payload).encode()
+          try:
+              with urllib.request.urlopen(urllib.request.Request(f"https://graph.facebook.com/{pid}/{ep}", data=data), timeout=60) as r:
+                  print("posted:", ep, json.loads(r.read()).get("id"))
           except urllib.error.HTTPError as e:
               body = e.read().decode("utf-8", "replace")
               sys.exit(f"Facebook 回應錯誤 {e.code}: {body[:500]}")

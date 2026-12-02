@@ -1,0 +1,171 @@
+{
+ "updated": "2026-12-02",
+ "license": "CC BY 4.0（請註明「台灣選舉觀測站」及中選會等原始來源）",
+ "files": [
+  {
+   "path": "opendata/counties_2028.csv",
+   "title": "22 縣市：歷次結果與 2028 預測",
+   "rows": 22,
+   "desc": "2024 總統、2026 縣市長與議員席次、政治傾向值、2028 最可能對決的縣市勝率"
+  },
+  {
+   "path": "opendata/legislative_districts_2028.csv",
+   "title": "73 個立委選區：2024、2026 與 2028 預測",
+   "rows": 73,
+   "desc": "第 11 屆選區；2026 縣市長得票依村里加總"
+  },
+  {
+   "path": "opendata/matchups_2028.csv",
+   "title": "2028 總統對決情境",
+   "rows": 8,
+   "desc": "各情境勝率與得票區間（20,000 次模擬）"
+  },
+  {
+   "path": "opendata/village_votes_2026_TPE.csv",
+   "title": "台北市",
+   "rows": 9176,
+   "desc": "",
+   "county": "TPE"
+  },
+  {
+   "path": "opendata/village_votes_2026_NTPC.csv",
+   "title": "新北市",
+   "rows": 13265,
+   "desc": "",
+   "county": "NTPC"
+  },
+  {
+   "path": "opendata/village_votes_2026_KEE.csv",
+   "title": "基隆市",
+   "rows": 1676,
+   "desc": "",
+   "county": "KEE"
+  },
+  {
+   "path": "opendata/village_votes_2026_TYN.csv",
+   "title": "桃園市",
+   "rows": 6031,
+   "desc": "",
+   "county": "TYN"
+  },
+  {
+   "path": "opendata/village_votes_2026_YIL.csv",
+   "title": "宜蘭縣",
+   "rows": 2161,
+   "desc": "",
+   "county": "YIL"
+  },
+  {
+   "path": "opendata/village_votes_2026_HSC.csv",
+   "title": "新竹市",
+   "rows": 1635,
+   "desc": "",
+   "county": "HSC"
+  },
+  {
+   "path": "opendata/village_votes_2026_HSZ.csv",
+   "title": "新竹縣",
+   "rows": 3305,
+   "desc": "",
+   "county": "HSZ"
+  },
+  {
+   "path": "opendata/village_votes_2026_MIA.csv",
+   "title": "苗栗縣",
+   "rows": 5302,
+   "desc": "",
+   "county": "MIA"
+  },
+  {
+   "path": "opendata/village_votes_2026_TXG.csv",
+   "title": "台中市",
+   "rows": 6148,
+   "desc": "",
+   "county": "TXG"
+  },
+  {
+   "path": "opendata/village_votes_2026_CHA.csv",
+   "title": "彰化縣",
+   "rows": 13247,
+   "desc": "",
+   "county": "CHA"
+  },
+  {
+   "path": "opendata/village_votes_2026_NAN.csv",
+   "title": "南投縣",
+   "rows": 5471,
+   "desc": "",
+   "county": "NAN"
+  },
+  {
+   "path": "opendata/village_votes_2026_YUN.csv",
+   "title": "雲林縣",
+   "rows": 8657,
+   "desc": "",
+   "county": "YUN"
+  },
+  {
+   "path": "opendata/village_votes_2026_CYI.csv",
+   "title": "嘉義市",
+   "rows": 1680,
+   "desc": "",
+   "county": "CYI"
+  },
+  {
+   "path": "opendata/village_votes_2026_CYQ.csv",
+   "title": "嘉義縣",
+   "rows": 6701,
+   "desc": "",
+   "county": "CYQ"
+  },
+  {
+   "path": "opendata/village_votes_2026_TNN.csv",
+   "title": "台南市",
+   "rows": 7407,
+   "desc": "",
+   "county": "TNN"
+  },
+  {
+   "path": "opendata/village_votes_2026_KHH.csv",
+   "title": "高雄市",
+   "rows": 12227,
+   "desc": "",
+   "county": "KHH"
+  },
+  {
+   "path": "opendata/village_votes_2026_PIF.csv",
+   "title": "屏東縣",
+   "rows": 8890,
+   "desc": "",
+   "county": "PIF"
+  },
+  {
+   "path": "opendata/village_votes_2026_HUA.csv",
+   "title": "花蓮縣",
+   "rows": 2297,
+   "desc": "",
+   "county": "HUA"
+  },
+  {
+   "path": "opendata/village_votes_2026_TTT.csv",
+   "title": "台東縣",
+   "rows": 2489,
+   "desc": "",
+   "county": "TTT"
+  },
+  {
+   "path": "opendata/village_votes_2026_PEN.csv",
+   "title": "澎湖縣",
+   "rows": 1996,
+   "desc": "",
+   "county": "PEN"
+  },
+  {
+   "path": "opendata/village_votes_2026_KIN.csv",
+   "title": "金門縣",
+   "rows": 1245,
+   "desc": "",
+   "county": "KIN"
+  }
+ ]
+}

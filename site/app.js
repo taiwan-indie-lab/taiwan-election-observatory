@@ -87,6 +87,7 @@ function whatif() {
   const p = Phi((core - 50) / D.scenarios.national_sd) * 100;
   $("#o-trans").textContent = `${S.trans}%`; $("#o-appr").textContent = `${S.appr}%`;
   $("#o-cand").textContent = `${S.cand > 0 ? "+" : ""}${S.cand.toFixed(1)}`; $("#o-local").textContent = S.local.toFixed(2);
+  clearTimeout(whatif.t); whatif.t = setTimeout(() => { const r = seatSim(core, false), el = $("#whatif-seats"); if (r && el) el.innerHTML = `同一情境下的 2028 立委：民進黨中位 <b>${r.med}</b> 席（80% 區間 ${r.p10}–${r.p90}），單獨過半（${F.legislative.majority} 席）機率 <b style="color:${r.maj >= 50 ? "var(--dpp)" : "var(--kmt)"}">${r.maj.toFixed(0)}%</b>、藍白合計過半 ${r.omaj.toFixed(0)}%`; }, 120);
   $("#whatif-out").innerHTML = `藍白合情境下，賴清德勝率 <b style="color:${p >= 50 ? "var(--dpp)" : "var(--kmt)"}">${p.toFixed(0)}%</b>　（綠營二黨得票 ${core.toFixed(1)}%；基本盤訊號 ${fund.toFixed(1)}%、滿意度訊號 ${appr.toFixed(1)}%）`;
 }
 [["trans", "#s-trans"], ["appr", "#s-appr"], ["cand", "#s-cand"], ["local", "#s-local"]].forEach(([k, id]) => {
@@ -1186,9 +1187,113 @@ function renderKeys3() {
   </div>`;
 }
 
+// ---------- 我的選區：選村里 → 一頁看完各層級得票與 2028 預測 ----------
+let MY = (() => { try { return JSON.parse(localStorage.getItem("myarea") || "null"); } catch (e) { return null; } })();
+{ const m = decodeURIComponent(location.hash).match(/^#my=([A-Z]{3})(?:\/([^/]*)\/([^/]*))?$/); if (m) { MY = { c: m[1], t: m[2] || "", v: m[3] || "" }; setTimeout(() => document.getElementById("myarea")?.scrollIntoView(), 400); } }
+const bar2 = rows => `<div class="my-rows">${rows.filter(r => r[2] > 0.5).slice(0, 4).map(r => `<div class="my-row"><span class="my-nm">${pillP(PC[r[1]] ? r[1] : "IND")}${esc(r[0])}</span><span class="sbar"><i style="width:${Math.min(100, r[2])}%;background:${PC[r[1]] || PC.IND}"></i></span><b>${fmt(r[2], 1)}%</b></div>`).join("")}</div>`;
+function renderMyArea() {
+  const host = $("#myarea"); if (!host) return;
+  const cid = MY?.c && byId[MY.c] ? MY.c : "";
+  const V = cid && window.TW_VILL?.[cid];
+  if (cid && !V) { host.innerHTML = '<h3>我的選區</h3><p class="hint">載入村里資料中…</p>'; return loadScript(`geo/villages/${cid}.js`, renderMyArea); }
+  const towns = V ? Object.keys(V).sort((a, b) => a.localeCompare(b, "zh-Hant")) : [];
+  const town = V && V[MY.t] ? MY.t : "";
+  const vills = town ? Object.keys(V[town].v).sort((a, b) => a.localeCompare(b, "zh-Hant")) : [];
+  const vil = town && vills.includes(MY.v) ? MY.v : "";
+  const opt = (arr, cur, ph, lab = x => x) => `<option value="">${ph}</option>` + arr.map(x => `<option value="${esc(x)}"${x === cur ? " selected" : ""}>${esc(lab(x))}</option>`).join("");
+  let body = '<p class="hint">選擇你戶籍所在的縣市、鄉鎮市區與村里，就能看到你那一里歷次選舉怎麼投、你屬於哪個立委選區，以及 2028 模型怎麼看你的選區。選擇會記在這台裝置上，不會上傳。</p>';
+  if (vil) {
+    const T = V[town], vv = T.vv?.[vil] || {}, v24 = T.v24?.[vil] || {}, pl = T.pl?.[vil], chief = (T.r?.[vil] || []).find(x => x[3]);
+    const c = byId[cid], m = c.mayor2026, key = v24.leg ? `${cid}-${v24.leg}` : null;
+    const LD = key && (F.legislative?.districts || []).find(d => d.key === key), LM = key && D.legis_2026mayor?.districts?.[key];
+    const by = key && (D.policies?.byelection2027?.seats || []).find(s => s.county.replace("臺", "台") === c.name && s.no === v24.leg);
+    const unit = vil.endsWith("村") ? "村" : "里", lgName = key ? `${c.name}${LGN[cid] > 1 ? `第 ${v24.leg} 選區` : "（全縣單一選區）"}` : "—";
+    const cards = [];
+    if (vv.mayor) cards.push(`<div class="my-card"><h4>2026 ${c.name.slice(-1) === "市" ? "市長" : "縣長"}（本${unit}）</h4>${bar2(vv.mayor)}<p class="rng">全${c.name.slice(-1)}：${esc(m.winner)} ${fmt(m.share, 1)}% 對 ${esc(m.opp)} ${fmt(m.opp_share, 1)}%</p></div>`);
+    if (vv.council) cards.push(`<div class="my-card"><h4>2026 議員（第 ${vv.council_no ?? "—"} 選區，本${unit}前四名）</h4>${bar2(vv.council)}</div>`);
+    if (vv.town) cards.push(`<div class="my-card"><h4>2026 ${town.slice(-1)}長（本${unit}）</h4>${bar2(vv.town)}</div>`);
+    if (vv.rep) cards.push(`<div class="my-card"><h4>2026 ${town.slice(-1)}民代表（第 ${vv.rep_no ?? "—"} 選區，本${unit}）</h4>${bar2(vv.rep)}</div>`);
+    if (v24.P) cards.push(`<div class="my-card"><h4>2024 總統（本${unit}）</h4>${bar2([["賴清德", "DPP", v24.P.DPP], ["侯友宜", "KMT", v24.P.KMT], ["柯文哲", "TPP", v24.P.TPP]].sort((a, b) => b[2] - a[2]))}</div>`);
+    if (v24.L) cards.push(`<div class="my-card"><h4>2024 立委（本${unit}）</h4>${bar2(v24.L)}</div>`);
+    if (pl) cards.push(`<div class="my-card"><h4>2024 政黨票（本${unit}）</h4>${bar2(Object.entries(pl).map(([k, x]) => [PN[k] || k, k, x]).sort((a, b) => b[2] - a[2]))}</div>`);
+    const lg = LD ? `<div class="my-card my-leg"><h4>你的立委選區：${esc(lgName)}</h4>
+      <table class="bytab"><tr><td>2024 當選</td><td>${pillP(PC[LD.party2024] ? LD.party2024 : "IND")}${esc(LD.winner2024)}</td></tr>
+      <tr><td>2024 綠營二黨得票</td><td>${fmt(LD.d2p, 1)}%</td></tr>
+      ${LM ? `<tr><td>2026 縣市長 綠／藍（本選區加總）</td><td>${fmt(LM.DPP, 1)}／${fmt(LM.KMT, 1)}${LM.coverage < 99.9 ? `<span class="rng">（涵蓋 ${fmt(LM.coverage, 0)}% 村里）</span>` : ""}</td></tr>` : ""}
+      <tr><td>2028 模型：綠營勝率</td><td><b style="color:${LD.dpp_win_prob >= 50 ? "var(--dpp)" : "var(--kmt)"}">${LD.dpp_win_prob >= 99.5 ? "&gt;99" : LD.dpp_win_prob <= 0.5 ? "&lt;1" : fmt(LD.dpp_win_prob, 0)}%</b>（預估綠營二黨 ${fmt(LD.proj2028, 1)}%）</td></tr></table>
+      ${by ? `<p class="my-alert">⚑ 這一席 2027 要補選（原任 ${esc(by.outgoing)}，${esc(by.reason || "")}）。詳見「立委」章節的補選專區。</p>` : ""}</div>` : "";
+    const share = `${location.origin}${location.pathname}#my=${cid}/${encodeURIComponent(town)}/${encodeURIComponent(vil)}`;
+    body = `<div class="my-head"><div><b class="my-title">${esc(c.name)} ${esc(town)} ${esc(vil)}</b>${chief ? `<span class="rng">　${unit}長：${pillP(PC[chief[1]] ? chief[1] : "IND")}${esc(chief[0])}</span>` : ""}</div>
+      <button class="theme-btn" id="my-share" type="button" data-url="${esc(share)}">🔗 複製這一${unit}的連結</button></div>
+      ${lg}<div class="my-grid">${cards.join("")}</div>
+      <p class="hint">資料：中選會各投開票所結果加總至村里（2026 已逐區核對官方總數）。2024 為第 11 屆選區；若 2028 前選區重劃，立委選區可能改變。</p>`;
+  }
+  host.innerHTML = `<h3>我的選區：查你住的村里</h3>
+    <div class="my-sel"><select id="my-c" aria-label="縣市">${opt(C.map(c => c.id), cid, "選縣市", x => byId[x].name)}</select>
+    <select id="my-t" aria-label="鄉鎮市區"${V ? "" : " disabled"}>${opt(towns, town, "選鄉鎮市區")}</select>
+    <select id="my-v" aria-label="村里"${town ? "" : " disabled"}>${opt(vills, vil, "選村里")}</select></div>${body}`;
+  const save = () => { localStorage.setItem("myarea", JSON.stringify(MY)); renderMyArea(); };
+  $("#my-c").onchange = e => { MY = { c: e.target.value, t: "", v: "" }; save(); };
+  $("#my-t").onchange = e => { MY = { ...MY, t: e.target.value, v: "" }; save(); };
+  $("#my-v").onchange = e => { MY = { ...MY, v: e.target.value }; save(); };
+  const sb = $("#my-share"); if (sb) sb.onclick = () => { const u = sb.dataset.url; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => { sb.textContent = "✓ 已複製"; }, () => prompt("複製這個連結：", u)); };
+}
+
+// ---------- 情境模擬器：立委席次（瀏覽器端簡化模擬） ----------
+function seatSim(core, three) {
+  const LG = F.legislative; if (!LG) return null;
+  const A = LG.assumptions, base = A.base_nat_2p_2024, ds = LG.districts, cs = [...new Set(ds.map(d => d.county))];
+  let seed = 2028; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  const N = 3000, MAJ = LG.majority, rec = []; let maj = 0, omaj = 0;
+  for (let i = 0; i < N; i++) {
+    const sw = core + gauss() * F.assumptions.national_sd - base, cn = {}; cs.forEach(c => cn[c] = gauss() * A.county_sd);
+    let dS = 0; ds.forEach(d => { if (d.d2p + A.district_beta * sw + cn[d.county] + gauss() * A.district_sd + (three ? A.threeway_district_bonus : 0) > 50) dS++; });
+    const tpp = Math.max(0, A.tpp_list_mean + (three ? 3 : 0) + gauss() * A.tpp_list_sd), oth = Math.max(2, 6.5 + gauss()), dl = 36.16 + 0.9 * sw + gauss() * 1.5, kl = 100 - tpp - oth - dl;
+    const el = Object.entries({ DPP: dl, KMT: kl, TPP: tpp }).filter(([, v]) => v >= 5), tot = el.reduce((a, [, v]) => a + v, 0);
+    const q = el.map(([k, v]) => [k, v / tot * 34]), al = Object.fromEntries(q.map(([k, v]) => [k, Math.floor(v)]));
+    q.sort((a, b) => (b[1] % 1) - (a[1] % 1)).slice(0, 34 - Object.values(al).reduce((a, b) => a + b, 0)).forEach(([k]) => al[k]++);
+    const ind = 2 + (sw > 3 && rnd() < .3 ? 1 : 0) - (sw < -3 && rnd() < .3 ? 1 : 0);
+    const dpp = dS + (al.DPP || 0) + ind, opp = 113 - dpp; rec.push(dpp); if (dpp >= MAJ) maj++; if (opp >= MAJ) omaj++;
+  }
+  rec.sort((a, b) => a - b);
+  return { med: rec[N >> 1], p10: rec[Math.floor(N * .1)], p90: rec[Math.floor(N * .9)], maj: maj / N * 100, omaj: omaj / N * 100 };
+}
+
+// ---------- 模型回測 ----------
+function renderBacktest() {
+  const host = $("#backtest"), B = D.backtest; if (!host || !B) return;
+  host.innerHTML = `<h3>模型回測：用同一套方法預測已知結果，誤差多大？</h3>
+    <div class="kpis kpis4">${B.tests.map(t => `<div class="kpi"><div class="v">${esc(t.headline)}</div><div class="l">${esc(t.title)}</div></div>`).join("")}</div>
+    ${B.tests.map(t => `<details class="vnote"><summary>${esc(t.title)}：方法與逐項結果</summary><p>${esc(t.method)}</p>
+      <div class="table-scroll"><table class="bytab"><tr>${t.cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr>${t.rows.map(r => `<tr${r.miss ? ' class="miss"' : ""}>${r.cells.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div></details>`).join("")}
+    <div class="aibox"><b>怎麼解讀</b><p>${esc(B.reading)}</p></div>
+    <p class="hint">${esc(B.caveat)}</p>`;
+}
+
+// ---------- 開放資料下載 ----------
+function renderOpenData() {
+  const host = $("#opendata"), O = D.opendata; if (!host || !O) return;
+  host.innerHTML = `<h3>開放資料下載（CSV）</h3><p class="hint">網站上的數字都可以下載，Excel 可直接開啟（UTF-8）。引用時請註明「台灣選舉觀測站」與原始資料來源（中選會等）。授權：${esc(O.license)}。</p>
+    <ul class="src-list">${O.files.filter(f => !f.county).map(f => `<li><a href="${esc(f.path)}" download>${esc(f.title)}</a> <span class="rng">${esc(f.rows)} 列・${esc(f.desc)}</span></li>`).join("")}</ul>
+    <details class="vnote"><summary>2026 各村里得票（依縣市，${O.files.filter(f => f.county).length} 個檔案）</summary><p>${O.files.filter(f => f.county).map(f => `<a href="${esc(f.path)}" download>${esc(f.title)}</a>`).join("　")}</p></details>
+    <p class="hint">資料於 ${esc(O.updated)} 隨網站每日更新。</p>`;
+}
+
+// ---------- 下一個重要日程（倒數） ----------
+function renderNextDate() {
+  const host = $("#nextdate"), M = D.candidates?.milestones; if (!host || !M) return;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const up = M.filter(m => m.status !== "done").map(m => { const p = m.date.split("-").map(Number); const d = new Date(p[0], (p[1] || 1) - 1, p[2] || 1); return { ...m, d, exact: p.length === 3 }; }).filter(m => m.d >= today || !m.exact).slice(0, 3);
+  if (!up.length) return;
+  const days = m => Math.round((m.d - today) / 864e5);
+  host.innerHTML = `<h3>接下來的重要日程</h3><ol class="next-list">${up.map(m => `<li><span class="next-days">${m.exact ? (days(m) === 0 ? "今天" : `${days(m)} 天後`) : esc(m.date.replace("-", " 年 ") + " 月")}</span><span>${m.exact ? `<b>${esc(m.date)}</b>　` : ""}${esc(m.label)}</span></li>`).join("")}</ol>
+    <p class="hint">完整時程見「總統」章節的「2028 選舉時程」。</p>`;
+}
+
 
 renderMatchups(); renderTabs(); renderMap(); whatif();
-selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble(); renderLevels(); renderCandidates(); renderLegis(); renderAcademic(); renderLegisMap(); renderKeys3();
+selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble(); renderLevels(); renderCandidates(); renderLegis(); renderAcademic(); renderLegisMap(); renderKeys3(); renderMyArea(); renderBacktest(); renderOpenData(); renderNextDate();
 // 大型細節資料（各區得票、議員選區、原住民、政黨票）背景載入後再畫
-loadScript("data-detail.js", () => { Object.assign(D, window.DATA_DETAIL || {}); DS = D.districts?.county || {}; renderDistrict(); renderDistrictTable(); renderCouncilMap(); renderIndigenous(); renderPartyList(); renderPolicy(); renderByelection(); });
+loadScript("data-detail.js", () => { Object.assign(D, window.DATA_DETAIL || {}); DS = D.districts?.county || {}; renderDistrict(); renderDistrictTable(); renderCouncilMap(); renderIndigenous(); renderPartyList(); renderPolicy(); renderByelection(); renderMyArea(); });
 })();

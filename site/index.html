@@ -8,13 +8,21 @@
   // 主題：使用者選擇優先（localStorage），否則預設淺色
   document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
 </script>
+<meta name="description" content="獨立、每日更新的台灣 2028 總統與立委選舉機率模型：賴清德連任機率、國會席次預測、2026 九合一各村里得票、候選人政見與出處。">
+<link rel="canonical" href="https://taiwan-indie-lab.github.io/taiwan-election-observatory/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="台灣選舉觀測站">
+<meta property="og:title" content="台灣選舉觀測站｜2028 總統大選預測（每日更新）">
+<meta property="og:description" content="2028 總統與立委機率模型、2026 九合一各村里得票、查你住的選區。資料皆附出處。">
+<meta property="og:url" content="https://taiwan-indie-lab.github.io/taiwan-election-observatory/"><meta property="og:image" content="https://taiwan-indie-lab.github.io/taiwan-election-observatory/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://taiwan-indie-lab.github.io/taiwan-election-observatory/en.html">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#18191d">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="選舉觀測站">
-<link rel="stylesheet" href="style.css?v=20261202083121">
+<link rel="stylesheet" href="style.css?v=20261202223211">
 </head>
 <body>
 <header class="top">
@@ -52,6 +60,8 @@
         </div>
         <div class="kpis kpis4 span2" id="kpis"></div>
         <div class="panel span2"><h3>勝負三關鍵</h3><div id="keys3"></div></div>
+        <div class="panel span2" id="myarea"></div>
+        <div class="panel span2" id="nextdate"></div>
       </div>
     </section>
 
@@ -70,7 +80,8 @@
             <label>地方選舉訊號權重 <output id="o-local"></output><input type="range" id="s-local" min="0" max="0.5" step="0.05"></label>
           </div>
           <div class="whatif-out" id="whatif-out"></div>
-          <p class="hint">What-if 以常態近似即時計算（藍白合情境），與正式模擬可能差 1–2 個百分點。</p>
+          <div class="whatif-out" id="whatif-seats"></div>
+          <p class="hint">What-if 以常態近似即時計算（藍白合情境），與正式模擬可能差 1–2 個百分點；立委席次在你的瀏覽器裡重跑 3,000 次簡化模擬（73 區＋不分區＋原住民）。</p>
         </div>
         <div class="panel span2"><h3>關鍵戰場圖：哪些縣市決定 2028？</h3><div id="bubble"></div></div>
         <div class="span2" id="candidates"><h3 class="blk-title">候選人動態</h3><div class="cand-board" id="cand-board"></div></div>
@@ -199,9 +210,12 @@
           </ol>
           <p class="hint">限制：民調多為非機率樣本、候選人未定、2028 選區可能重劃。本站為研究用途的機率估計，不是對結果的保證。</p>
         </div>
+        <div class="panel span2" id="backtest"></div>
+        <div class="panel span2" id="opendata"></div>
         <div class="panel span2"><h3>資料來源</h3><ul id="sources" class="src-list"></ul></div>
       </div>
     </section>
+    <nav class="foot county-links" aria-label="各縣市頁面">各縣市選舉頁：<a href="c/TPE.html">台北市</a> · <a href="c/NTPC.html">新北市</a> · <a href="c/KEE.html">基隆市</a> · <a href="c/TYN.html">桃園市</a> · <a href="c/YIL.html">宜蘭縣</a> · <a href="c/HSC.html">新竹市</a> · <a href="c/HSZ.html">新竹縣</a> · <a href="c/MIA.html">苗栗縣</a> · <a href="c/TXG.html">台中市</a> · <a href="c/CHA.html">彰化縣</a> · <a href="c/NAN.html">南投縣</a> · <a href="c/YUN.html">雲林縣</a> · <a href="c/CYI.html">嘉義市</a> · <a href="c/CYQ.html">嘉義縣</a> · <a href="c/TNN.html">台南市</a> · <a href="c/KHH.html">高雄市</a> · <a href="c/PIF.html">屏東縣</a> · <a href="c/HUA.html">花蓮縣</a> · <a href="c/TTT.html">台東縣</a> · <a href="c/PEN.html">澎湖縣</a> · <a href="c/KIN.html">金門縣</a> · <a href="c/LIE.html">連江縣</a><br><a href="en.html">English summary</a> · <a href="privacy.html">隱私權政策</a> · <a href="sitemap.xml">網站地圖</a></nav>
     <footer class="foot">資料：中選會、內政部、政大選研中心、各民調機構、媒體與智庫公開報導 · 分析：Claude（Anthropic）· 交叉驗證：Gemini（Google）</footer>
   </main>
 </div>
@@ -214,10 +228,10 @@
   <p class="hint">裝好後會像一般 App 一樣有圖示、全螢幕開啟，沒有網路時也能看最後一次載入的內容；資料每天自動更新。免費、不需要帳號，也不會收集個人資料。</p>
   <form method="dialog"><button class="theme-btn">知道了</button></form>
 </dialog>
-<script src="pwa.js?v=20261202083121"></script>
-<script src="geo/taiwan.js?v=20261202083121"></script>
-<script src="charts.js?v=20261202083121"></script>
-<script src="data.js?v=20261202083121"></script>
-<script src="app.js?v=20261202083121"></script>
+<script src="pwa.js?v=20261202223211"></script>
+<script src="geo/taiwan.js?v=20261202223211"></script>
+<script src="charts.js?v=20261202223211"></script>
+<script src="data.js?v=20261202223211"></script>
+<script src="app.js?v=20261202223211"></script>
 </body>
 </html>

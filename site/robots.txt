@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://taiwan-indie-lab.github.io/taiwan-election-observatory/sitemap.xml
