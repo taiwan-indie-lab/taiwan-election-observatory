@@ -1,121 +1,131 @@
 {
-  "_note": "2028 總統大選候選人登錄檔。模型（scripts/model.py）由此自動產生對決情境；每日任務依可靠來源更新。status：potential 可能人選 → declared 表態參選 → primary 初選中 → nominee 正式提名；withdrawn 退出／不選。某黨一旦有 nominee，該黨其他人的權重自動歸零。prior：在該黨尚未提名前，成為該黨候選人的主觀機率（同黨加總不必等於 1，模型會正規化）。effect：相對一般藍營候選人的加分（百分點，正值有利在野），僅用於在野陣營。",
-  "updated": "2026-11-29",
-  "election_day": "2028 年 1 月（中選會尚未公告；過去四屆為 1 月 11–16 日之間的週六）",
-  "parties": {
-    "DPP": {
-      "name": "民進黨",
-      "candidates": [
-        {
-          "name": "賴清德",
-          "status": "declared",
-          "prior": 1.0,
-          "note": "現任總統，依慣例尋求連任；黨內預期無競爭"
-        }
-      ]
-    },
-    "KMT": {
-      "name": "國民黨",
-      "nomination_method": "未定（往例為徵召或民調初選）",
-      "candidates": [
-        {
-          "name": "蔣萬安",
-          "status": "potential",
-          "prior": 0.4,
-          "effect": 1.0,
-          "note": "藍營人選民調多居首；2026 以 53.7% 連任台北市長，提前參選需面對『未做滿任期』質疑"
-        },
-        {
-          "name": "盧秀燕",
-          "status": "potential",
-          "prior": 0.4,
-          "effect": 0.3,
-          "note": "台中市長任期屆滿；台中接班失利削弱其中台灣論述"
-        },
-        {
-          "name": "韓國瑜",
-          "status": "potential",
-          "prior": 0.13,
-          "effect": -0.8,
-          "note": "立法院長；深藍動員強但中間選民接受度有限"
-        },
-        {
-          "name": "鄭麗文",
-          "status": "potential",
-          "prior": 0.07,
-          "effect": -2.5,
-          "note": "黨主席；民調 4–5%，九合一失利後黨內壓力大"
-        }
-      ]
-    },
-    "TPP": {
-      "name": "民眾黨",
-      "candidates": [
-        {
-          "name": "黃國昌",
-          "status": "potential",
-          "prior": 1.0,
-          "vote_share": 15,
-          "note": "黨主席；創黨主席柯文哲司法案件審理中，參選資格與意願不明"
-        }
-      ]
+ "_note": "2028 總統大選候選人登錄檔。模型（scripts/model.py）由此自動產生對決情境；每日任務依可靠來源更新。status：potential 可能人選 → declared 表態參選 → primary 初選中 → nominee 正式提名；withdrawn 退出／不選。某黨一旦有 nominee，該黨其他人的權重自動歸零。prior：在該黨尚未提名前，成為該黨候選人的主觀機率（同黨加總不必等於 1，模型會正規化）。effect：相對一般藍營候選人的加分（百分點，正值有利在野），僅用於在野陣營。",
+ "updated": "2026-12-04",
+ "election_day": "2028 年 1 月（中選會尚未公告；過去四屆為 1 月 11–16 日之間的週六）",
+ "parties": {
+  "DPP": {
+   "name": "民進黨",
+   "candidates": [
+    {
+     "name": "賴清德",
+     "status": "declared",
+     "prior": 1.0,
+     "note": "現任總統，依慣例尋求連任；黨內預期無競爭"
     }
+   ]
   },
-  "coalition": {
-    "label": "藍白合",
-    "status": "未協商",
-    "unified_prob": 0.65,
-    "lead_rule": "整合後由國民黨人選領銜（目前假設；若協商改採民調決定，可在 lead_candidates 加入白營人選）",
-    "lead_candidates": [],
-    "note": "2023 年藍白合在登記前破局；2026 九合一兩黨在多縣市合作（如嘉義市由民眾黨出戰），整合機率估 65%"
+  "KMT": {
+   "name": "國民黨",
+   "nomination_method": "未定（往例為徵召或民調初選）",
+   "candidates": [
+    {
+     "name": "蔣萬安",
+     "status": "potential",
+     "prior": 0.4,
+     "effect": 1.0,
+     "note": "藍營人選民調多居首；2026 以 53.7% 連任台北市長，提前參選需面對『未做滿任期』質疑"
+    },
+    {
+     "name": "盧秀燕",
+     "status": "potential",
+     "prior": 0.4,
+     "effect": 0.3,
+     "note": "台中市長任期屆滿；台中接班失利削弱其中台灣論述"
+    },
+    {
+     "name": "韓國瑜",
+     "status": "potential",
+     "prior": 0.13,
+     "effect": -0.8,
+     "note": "立法院長；深藍動員強但中間選民接受度有限"
+    },
+    {
+     "name": "鄭麗文",
+     "status": "potential",
+     "prior": 0.07,
+     "effect": -2.5,
+     "note": "黨主席；民調 4–5%，九合一失利後黨內壓力大"
+    }
+   ]
   },
-  "milestones": [
+  "TPP": {
+   "name": "民眾黨",
+   "candidates": [
     {
-      "date": "2026-11-28",
-      "label": "九合一地方選舉",
-      "status": "done"
-    },
-    {
-      "date": "2026-12-04",
-      "label": "中選會公告地方選舉當選人；雲林、花蓮驗票",
-      "status": "upcoming"
-    },
-    {
-      "date": "2027-03",
-      "label": "各黨提名程序啟動（2023 年：民進黨 4 月、國民黨 5 月完成提名）",
-      "status": "upcoming"
-    },
-    {
-      "date": "2027-05",
-      "label": "國民黨提名（預估）",
-      "status": "upcoming"
-    },
-    {
-      "date": "2027-09",
-      "label": "中選會發布選舉公告；正式選戰起跑",
-      "status": "upcoming"
-    },
-    {
-      "date": "2027-11",
-      "label": "藍白合最後期限、候選人登記（2023 年為 11/20–24）",
-      "status": "upcoming"
-    },
-    {
-      "date": "2028-01",
-      "label": "民調封關（投票前 10 天起不得發布民調）",
-      "status": "upcoming"
-    },
-    {
-      "date": "2028-01",
-      "label": "投票日（待中選會公告）",
-      "status": "upcoming"
+     "name": "黃國昌",
+     "status": "potential",
+     "prior": 1.0,
+     "vote_share": 15,
+     "note": "黨主席；創黨主席柯文哲司法案件審理中，參選資格與意願不明"
     }
-  ],
-  "history": [
-    {
-      "date": "2026-11-29",
-      "change": "建立登錄檔；國民黨四位可能人選、民眾黨黃國昌、民進黨賴清德",
-      "source": "本站"
-    }
-  ]
+   ]
+  }
+ },
+ "coalition": {
+  "label": "藍白合",
+  "status": "未協商",
+  "unified_prob": 0.65,
+  "lead_rule": "整合後由國民黨人選領銜（目前假設；若協商改採民調決定，可在 lead_candidates 加入白營人選）",
+  "lead_candidates": [],
+  "note": "2023 年藍白合在登記前破局；2026 九合一兩黨在多縣市合作（如嘉義市由民眾黨出戰），整合機率估 65%"
+ },
+ "milestones": [
+  {
+   "date": "2026-11-28",
+   "label": "九合一地方選舉",
+   "status": "done"
+  },
+  {
+   "date": "2026-12-04",
+   "label": "中選會公告地方選舉當選人；花蓮縣長重新計票開始（雲林縣長、斗六市長、大同鄉長另行驗票）",
+   "status": "upcoming"
+  },
+  {
+   "date": "2026-12-07",
+   "label": "雲林縣長、斗六市長重新計票（雲林地院）；法院須於 20 天內完成，選委會 7 日內重新審定",
+   "status": "upcoming"
+  },
+  {
+   "date": "2027-03",
+   "label": "各黨提名程序啟動（2023 年：民進黨 4 月、國民黨 5 月完成提名）",
+   "status": "upcoming"
+  },
+  {
+   "date": "2027-05",
+   "label": "國民黨提名（預估）",
+   "status": "upcoming"
+  },
+  {
+   "date": "2027-09",
+   "label": "中選會發布選舉公告；正式選戰起跑",
+   "status": "upcoming"
+  },
+  {
+   "date": "2027-11",
+   "label": "藍白合最後期限、候選人登記（2023 年為 11/20–24）",
+   "status": "upcoming"
+  },
+  {
+   "date": "2028-01",
+   "label": "民調封關（投票前 10 天起不得發布民調）",
+   "status": "upcoming"
+  },
+  {
+   "date": "2028-01",
+   "label": "投票日（待中選會公告）",
+   "status": "upcoming"
+  }
+ ],
+ "history": [
+  {
+   "date": "2026-11-29",
+   "change": "建立登錄檔；國民黨四位可能人選、民眾黨黃國昌、民進黨賴清德",
+   "source": "本站"
+  },
+  {
+   "date": "2026-12-04",
+   "change": "重新計票時程：花蓮縣長 12/4 起、雲林縣長與斗六市長 12/7 起；共 4 場（含宜蘭大同鄉長）聲請驗票",
+   "source": "https://news.pts.org.tw/article/837835"
+  }
+ ]
 }
