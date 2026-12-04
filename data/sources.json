@@ -108,6 +108,12 @@
    "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014/11412",
    "category": "official",
    "stance": "22 縣市 65 歲以上與原住民人口比例的官方來源（ODRP014、ODRP018，由 7,752 村里加總）。"
+  },
+  {
+   "category": "academic",
+   "name": "Kharis Templeman（史丹佛胡佛研究所）：Taiwan's 2026 Local Elections: The Results",
+   "url": "https://www.kharistempleman.com/blog/taiwans-2026-local-elections-the-results",
+   "stance": "學者選後分析：逐縣檢視結果，提醒地方選舉不宜直接外推 2028"
   }
  ]
 }

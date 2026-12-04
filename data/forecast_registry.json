@@ -40,6 +40,25 @@
      "model": "gemini-3.5-flash"
     }
    }
+  },
+  {
+   "date": "2026-12-04",
+   "model_version": "v1.6",
+   "forecasters": {
+    "Claude 模型": {
+     "p_dpp": 64.9,
+     "dpp_two_party": 50.59,
+     "dpp_seats": 61.0,
+     "p_dpp_majority": 64.0
+    },
+    "Claude 判讀": {
+     "p_dpp": 64.9
+    },
+    "Gemini": {
+     "p_dpp": 60.0,
+     "model": "gemini-3.1-flash-lite"
+    }
+   }
   }
  ]
 }

@@ -2,6 +2,25 @@
   "_note": "民調原始紀錄。每筆需標註來源、執行單位、調查期間、樣本數、題型。數字為公開報導所載，未經原始報告覆核者標 verified=false。 executed_by＝實際執行調查的機構（用於套用民調機構評分）。",
   "approval": [
     {
+      "pollster": "美麗島電子報 國政民調",
+      "field_start": "2026-10-27",
+      "field_end": "2026-10-29",
+      "n": 1204,
+      "method": "CATI 雙底冊（市話 RDD＋手機），依性別、縣市、年齡、教育程度 raking 加權；市話 720＋手機 484，95% 信賴水準誤差 ±2.82%",
+      "metric": "賴清德執政滿意度",
+      "value": 50.1,
+      "extra": {
+        "不滿意": 40.7,
+        "信任度": 51.7,
+        "不信任": 37.8
+      },
+      "verified": true,
+      "verified_on": "2026-12-04",
+      "executed_by": "趨勢",
+      "commissioned_by": "美麗島電子報（張佑宗教授問卷設計）",
+      "url": "https://newtalk.tw/news/view/2026-11-03/1069071"
+    },
+    {
       "pollster": "台灣民心調查（戴立安）",
       "field_start": "2026-10-20",
       "field_end": "2026-10-22",
@@ -20,6 +39,25 @@
       "commissioned_by": "台灣民心調查（戴立安主責問卷設計與分析）",
       "url": "https://www.ettoday.net/news/20261027/3261356.htm",
       "_note": "原 url（3261325）是外媒分析文、不含此民調，12/2 改為原始報導並覆核通過"
+    },
+    {
+      "pollster": "美麗島電子報 國政民調",
+      "field_start": "2026-09-29",
+      "field_end": "2026-10-02",
+      "n": 1201,
+      "method": "雙底冊電話調查（市話 721＋手機 480），95% 信賴水準誤差 ±2.83%",
+      "metric": "賴清德執政滿意度",
+      "value": 47.9,
+      "extra": {
+        "不滿意": 41.4,
+        "信任度": 48.3,
+        "不信任": 38.6
+      },
+      "verified": true,
+      "verified_on": "2026-12-04",
+      "executed_by": "趨勢",
+      "commissioned_by": "美麗島電子報（張佑宗教授問卷設計）",
+      "url": "https://www.ettoday.net/news/20261007/3250401.htm"
     },
     {
       "pollster": "美麗島電子報 國政民調",
@@ -72,13 +110,19 @@
         "盧秀燕": 16.6,
         "鄭麗文": 4.3
       },
-      "verified": false,
-      "url": "https://www.storm.mg/article/11157853"
+      "verified": true,
+      "url": "https://www.storm.mg/article/11157853",
+      "field_start": "2026-08-15",
+      "method": "CATI 市話 534＋手機 536，95% 信賴水準誤差 ±3.0%",
+      "verified_on": "2026-12-04",
+      "executed_by": "山水民意研究",
+      "commissioned_by": "震傳媒",
+      "_note": "全體樣本；12/4 覆核原始報導通過"
     },
     {
       "pollster": "台灣勵志協會",
-      "field_end": "2026-07",
-      "n": null,
+      "field_end": "2026-07-19",
+      "n": 1200,
       "question": "誰最適合代表國民黨參選2028",
       "results": {
         "蔣萬安": 30.0,
@@ -86,20 +130,35 @@
         "韓國瑜": 19.0,
         "鄭麗文": 4.9
       },
-      "verified": false,
-      "url": "https://newtalk.tw/news/view/2026-07-27/1049574"
+      "verified": true,
+      "url": "https://newtalk.tw/news/view/2026-07-27/1049574",
+      "field_start": "2026-07-15",
+      "method": "市話 600＋手機 600 分層隨機抽樣，95% 信賴水準誤差 ±2.83%",
+      "verified_on": "2026-12-04",
+      "executed_by": "故鄉市調",
+      "commissioned_by": "台灣勵志協會",
+      "_note": "全體樣本；另有 2.5% 其他藍營人士、16% 無適合人選。12/4 覆核：補 n、期間、執行單位"
     },
     {
-      "pollster": "ETtoday民調雲（僅泛藍選民）",
-      "field_end": "2026-08",
-      "n": null,
-      "question": "泛藍支持者最屬意人選",
+      "pollster": "ETtoday民調雲（僅泛藍選民子樣本）",
+      "field_end": "2026-09-10",
+      "n": 1073,
+      "question": "泛藍選民認為誰會代表國民黨參選2028",
       "results": {
         "蔣萬安": 43.4,
-        "盧秀燕": 22.4
+        "盧秀燕": 22.4,
+        "韓國瑜": 16.2,
+        "鄭麗文": 6.5
       },
-      "verified": false,
-      "url": "https://www.storm.mg/article/11164923"
+      "verified": true,
+      "url": "https://www.storm.mg/article/11164923",
+      "field_start": "2026-09-01",
+      "method": "手機簡訊邀請＋網路問卷（非電話民調），全樣本誤差 ±3%；泛藍子樣本數未公布",
+      "verified_on": "2026-12-04",
+      "executed_by": "ETtoday",
+      "commissioned_by": "ETtoday民調雲",
+      "subgroup": "泛藍",
+      "_note": "子樣本數字，不可與全體樣本比較；原 field_end 誤記為 2026-08，12/4 依原始報導改為 9/1–9/10，補韓、鄭數字"
     }
   ],
   "elections_baseline": {
