@@ -483,3 +483,4 @@ tr.miss td{color:var(--kmt)}
 .sup-btn:hover{filter:brightness(1.08)}
 .sup-soon{background:color-mix(in srgb,var(--accent) 10%,transparent);padding:.6rem .8rem;border-radius:8px}
 .sup-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:.5rem}
+.vnew{font-size:10px;color:var(--accent);margin-left:2px;font-weight:700}

@@ -10,6 +10,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 N = lambda s: unicodedata.normalize("NFC", s).replace("\U000fb56f", "塭").replace("台", "臺")
 CID = {N(c["name"]): c["id"] for c in json.load(open(ROOT / "data/counties.json", encoding="utf-8"))["counties"]}
 v24 = json.load(open(ROOT / "data/village_2024.json", encoding="utf-8"))["county"]
+# 2024 年後新設／調整的村里沒有 2024 對照：若所在鄉鎮市區只屬一個立委選區，就用該選區
+TL = {c: {N(t): x.get("legis") or [] for t, x in ts.items()} for c, ts in json.load(open(ROOT / "data/districts.json", encoding="utf-8"))["county"].items()}
 src = ROOT / "data/inbox/cec26/village_votes_VERIFIED.json"
 vv = json.load(open(src, encoding="utf-8"))
 agg = collections.defaultdict(collections.Counter); nv = collections.Counter(); nall = collections.Counter()
@@ -22,6 +24,8 @@ for cn, ts in vv.items():
     for t, vs in ts.items():
         for v, rec in vs.items():
             leg = (v24.get(cid, {}).get(N(t), {}).get(N(v)) or {}).get("leg")
+            if not leg and len(TL.get(cid, {}).get(N(t), [])) == 1:
+                leg = TL[cid][N(t)][0]; nall[(cid, leg)] += 1  # 新村里也計入分母
             if not leg or "mayor" not in rec: continue
             nv[(cid, leg)] += 1
             for name, party, pct, votes in rec["mayor"]:

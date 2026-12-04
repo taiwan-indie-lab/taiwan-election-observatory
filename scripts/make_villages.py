@@ -2,7 +2,7 @@
 用法：python -I scripts/make_villages.py <villages-10t.json>（若有 data/village_chiefs.json，一併寫入各村里長候選人得票 "r"）
 每個縣市自己投影（寬約 900），輸出 {鄉鎮: {"bbox": [...], "v": {村里: path}}}。
 """
-import json, math, sys, pathlib, collections
+import json, math, sys, pathlib, collections, re
 for _s in (sys.stdout, sys.stderr):
     _s.reconfigure(encoding="utf-8", errors="replace")
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -158,11 +158,27 @@ for cid, items in by.items():
             T["pl"] = {v: pl[v] for v in T["v"] if v in pl}
         vv = VV.get(cid, {}).get(town)
         if vv:
-            T["vv"] = {v: vv[v] for v in T["v"] if v in vv}
+            T["vv"] = dict(vv)  # 含 2024 年後新設／調整、地圖上尚無界線的村里
+        # 新設／調整後的村里：有選舉結果但舊版界線圖沒有 → 列在 extra（網站以清單顯示）
+        extra = sorted({v for v in list(res) + list(vv or {}) if v not in T["v"]})
+        # 異體字（濓／濂、𥕢／磘、売／殼…）：同長度、只差一個字、末字相同，且地圖上那一個沒有自己的結果 → 視為同一村里
+        orphan = [n for n in T["v"] if n not in (vv or {}) and n not in res]
+        for v in list(extra):
+            cand = [n for n in orphan if len(n) == len(v) and sum(a != b for a, b in zip(n, v)) == 1 and n[-1] == v[-1]]
+            if not cand:  # 地圖檔以 [部件] 表示的造字，如 石[曹]里 ↔ 石𥕢里
+                cand = [n for n in T["v"] if "[" in n and (vv or {}).get(n) is None and re.fullmatch(re.sub(r"\[[^\]]*\]", ".", n), v)]
+            if len(cand) == 1:
+                n = cand[0]; orphan.remove(n); extra.remove(v)
+                if vv and v in vv: T["vv"][n] = T["vv"].pop(v)
+                if v in res and not T["r"].get(n): T["r"][n] = res[v]
+        if extra:
+            T["extra"] = extra
+            for v in extra:
+                if v in res: T["r"][v] = res[v]
         rp, vmap = rep_outlines(cid, town, lambda lo, la: ((lo - min(lons)) * cl * k, (max(lats) - la) * k))
         if rp:
             T["rp"], T["rd"] = rp, {v: n for v, n in vmap.items() if n}
-        unmatched.extend(f"{town}{v}" for v in T["v"] if not T["r"][v])
+        unmatched.extend(f"{town}{v}" for v in T["v"] if not T["r"].get(v))
     f = dst / f"{cid}.js"
     f.write_text(f"(window.TW_VILL=window.TW_VILL||{{}})[{json.dumps(cid)}]=" + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     total += f.stat().st_size

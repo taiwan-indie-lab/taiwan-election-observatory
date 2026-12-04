@@ -698,16 +698,16 @@ function villageBlock(cid, town) {
   const col = n => { const w = win(n); if (!w) return DARK ? "#2a2a2e" : "#ecebe6"; const c = PC[w[1]] || PC.IND; return w[1] === "IND" ? mix(DARK ? "#1a1a19" : "#ffffff", c, .55) : c; };
   const cnt = {}; names.forEach(n => { const w = win(n); const k = w ? (PC[w[1]] && w[1] !== "IND" ? w[1] : "IND") : "none"; cnt[k] = (cnt[k] || 0) + 1; });
   const [x0, y0, x1, y1] = T.bbox, pad = Math.max(x1 - x0, y1 - y0) * .03 + 1;
-  const order = names.slice().sort((a, b) => a.localeCompare(b, "zh-Hant"));
+  const order = names.concat(T.extra || []).sort((a, b) => a.localeCompare(b, "zh-Hant"));
   host.innerHTML = `${tabs}<h5>2026 ${unit}長（${names.length} 個${unit}）　${["KMT", "DPP", "TPP", "IND"].filter(k => cnt[k]).map(k => `${pillP(k)}${cnt[k]}`).join(" ")}${cnt.none ? `　<span class="muted">無人登記／待補 ${cnt.none}</span>` : ""}</h5>
     <div class="vgrid">
       <svg viewBox="${x0 - pad} ${y0 - pad} ${x1 - x0 + 2 * pad} ${y1 - y0 + 2 * pad}" class="twmap vmap" role="img" aria-label="${esc(town)}各${unit}${unit}長政黨">
         ${names.map(n => `<path class="cty vv ${n === vPick ? "picked" : ""}" data-v="${esc(n)}" d="${T.v[n]}" fill="${col(n)}"><title>${esc(n)}</title></path>`).join("")}
       </svg>
       <div class="vlist">${order.map(n => { const rs = R[n] || [], w = win(n);
-        return `<div class="vrow ${n === vPick ? "on" : ""}" data-v="${esc(n)}"><b>${esc(n)}</b>${w ? `<span>${pillP(w[1])}${esc(w[0])}<i>${rs.length > 1 ? fmt(w[2], 1) + "%" : "同額"}</i></span>` : '<span class="muted">—</span>'}</div>`; }).join("")}</div>
+        return `<div class="vrow ${n === vPick ? "on" : ""}" data-v="${esc(n)}"><b>${esc(n)}${T.v[n] ? "" : '<sup class="vnew" title="2024 年後新設或調整的村里，地圖仍是舊邊界，可在名單點選看得票">新</sup>'}</b>${w ? `<span>${pillP(w[1])}${esc(w[0])}<i>${rs.length > 1 ? fmt(w[2], 1) + "%" : "同額"}</i></span>` : '<span class="muted">—</span>'}</div>`; }).join("")}</div>
     </div>
-    ${vPick && R[vPick] ? `<div class="vdetail"><h5>${esc(vPick)}：全部候選人</h5>${voteBars(R[vPick].map(r => [r[0], r[1], r[2], r[3]]), { scale: 100 })}</div>` : `<p class="hint">點地圖或名單上的${unit}，看全部候選人得票。灰白色：無黨籍當選（大多數村里長未掛政黨）；「—」為 2022 年後整併或改名的村里，地圖仍是舊邊界。</p>`}`;
+    ${vPick && R[vPick] ? `<div class="vdetail"><h5>${esc(vPick)}：全部候選人</h5>${voteBars(R[vPick].map(r => [r[0], r[1], r[2], r[3]]), { scale: 100 })}</div>` : `<p class="hint">點地圖或名單上的${unit}，看全部候選人得票。灰白色：無黨籍當選（大多數村里長未掛政黨）；「—」為已整併或改名的舊村里，標「新」的是調整後的新村里（地圖仍是舊邊界，可在名單點選）。</p>`}`;
   bind();
 }
 const chiefLine = (T, v) => { const rs = (T && T.r && T.r[v]) || []; const w = rs.find(r => r[3]); if (!w) return ""; const u = v.endsWith("村") ? "村" : "里";
@@ -726,7 +726,7 @@ function voteMapBlock(cid, town, T, host, mode, tabs) {
     const s = Object.entries(partyShare(rows)).sort((x, y) => y[1] - x[1]); return { p: s[0][0], m: s[0][1] - (s[1] ? s[1][1] : 0), label: `${PN[s[0][0]] || "無黨籍"} ${fmt(s[0][1], 1)}%`, name: PN[s[0][0]] || "無黨籍" }; };
   const col = n => { const l = lead(n); if (!l) return DARK ? "#2a2a2e" : "#ecebe6"; return mix(DARK ? "#1a1a19" : "#ffffff", PC[l.p] || PC.IND, Math.min(1, .3 + l.m / 30)); };
   const [x0, y0, x1, y1] = T.bbox, pad = Math.max(x1 - x0, y1 - y0) * .03 + 1;
-  const order = names.slice().sort((a, b) => a.localeCompare(b, "zh-Hant"));
+  const order = names.concat(T.extra || []).sort((a, b) => a.localeCompare(b, "zh-Hant"));
   const wins = {}; names.forEach(n => { const l = lead(n); if (!l) return; wins[l.name] = wins[l.name] || { n: 0, p: l.p }; wins[l.name].n++; });
   const legNos = [...new Set(Object.values(V4).map(r => r.leg).filter(Boolean))];
   const title = { mayor: `2026 ${byId[cid].name.slice(-1) === "市" ? "市長" : "縣長"}：各${unit}得票`, council: `2026 議員：各${unit}政黨得票（第 ${[...new Set(Object.values(VV).map(r => r.council_no).filter(Boolean))].join("、") || "—"} 選區）`,
@@ -740,7 +740,7 @@ function voteMapBlock(cid, town, T, host, mode, tabs) {
         ${names.map(n => `<path class="cty vv ${n === vPick ? "picked" : ""}" data-v="${esc(n)}" d="${T.v[n]}" fill="${col(n)}"><title>${esc(n)}${lead(n) ? "：" + lead(n).label : ""}</title></path>`).join("")}
       </svg>
       <div class="vlist">${order.map(n => { const l = lead(n);
-        return `<div class="vrow ${n === vPick ? "on" : ""}" data-v="${esc(n)}"><b>${esc(n)}</b>${l ? `<span>${pillP(l.p)}${esc(l.label)}</span>` : '<span class="muted">—</span>'}</div>`; }).join("")}</div>
+        return `<div class="vrow ${n === vPick ? "on" : ""}" data-v="${esc(n)}"><b>${esc(n)}${T.v[n] ? "" : '<sup class="vnew" title="2024 年後新設或調整的村里，地圖仍是舊邊界，可在名單點選看得票">新</sup>'}</b>${l ? `<span>${pillP(l.p)}${esc(l.label)}</span>` : '<span class="muted">—</span>'}</div>`; }).join("")}</div>
     </div>
     ${vPick && rowsFor(vPick) ? `<div class="vdetail"><h5>${esc(vPick)}：${{ mayor: "縣市長", town: "鄉鎮市長", council: "議員", rep: "代表", leg: "立委", pres: "總統", pl: "各政黨" }[mode]}候選人在本${unit}的得票</h5>${voteBars(rowsFor(vPick).slice(0, mode === "council" || mode === "rep" ? 12 : 5).map(r => [r[0], r[1], r[2], 0]), { scale: mode === "council" || mode === "rep" ? undefined : 100 })}${chiefLine(T, vPick)}</div>`
       : `<p class="hint">點地圖或名單上的${unit}，看各候選人在該${unit}的得票。顏色越深＝領先越多。${mode === "leg" || mode === "pres" ? "資料：中選會選舉資料庫 2024 各投開票所結果依村里加總。" : "資料：中選會 2026 各投開票所結果依所屬" + unit + "加總（同一投開票所跨" + unit + "時平均分配）。"}</p>`}`;
@@ -1198,16 +1198,16 @@ function renderMyArea() {
   if (cid && !V) { host.innerHTML = '<h3>我的選區</h3><p class="hint">載入村里資料中…</p>'; return loadScript(`geo/villages/${cid}.js`, renderMyArea); }
   const towns = V ? Object.keys(V).sort((a, b) => a.localeCompare(b, "zh-Hant")) : [];
   const town = V && V[MY.t] ? MY.t : "";
-  const vills = town ? Object.keys(V[town].v).sort((a, b) => a.localeCompare(b, "zh-Hant")) : [];
+  const vills = town ? Object.keys(V[town].v).filter(v => V[town].r?.[v]?.length || V[town].vv?.[v]).concat(V[town].extra || []).sort((a, b) => a.localeCompare(b, "zh-Hant")) : [];
   const vil = town && vills.includes(MY.v) ? MY.v : "";
   const opt = (arr, cur, ph, lab = x => x) => `<option value="">${ph}</option>` + arr.map(x => `<option value="${esc(x)}"${x === cur ? " selected" : ""}>${esc(lab(x))}</option>`).join("");
   let body = '<p class="hint">選擇你戶籍所在的縣市、鄉鎮市區與村里，就能看到你那一里歷次選舉怎麼投、你屬於哪個立委選區，以及 2028 模型怎麼看你的選區。選擇會記在這台裝置上，不會上傳。</p>';
   if (vil) {
     const T = V[town], vv = T.vv?.[vil] || {}, v24 = T.v24?.[vil] || {}, pl = T.pl?.[vil], chief = (T.r?.[vil] || []).find(x => x[3]);
-    const c = byId[cid], m = c.mayor2026, key = v24.leg ? `${cid}-${v24.leg}` : null;
+    const c = byId[cid], m = c.mayor2026, tl = (DS[cid] || {})[town]?.legis || [], legNo = v24.leg || (tl.length === 1 ? tl[0] : null), key = legNo ? `${cid}-${legNo}` : null;
     const LD = key && (F.legislative?.districts || []).find(d => d.key === key), LM = key && D.legis_2026mayor?.districts?.[key];
-    const by = key && (D.policies?.byelection2027?.seats || []).find(s => s.county.replace("臺", "台") === c.name && s.no === v24.leg);
-    const unit = vil.endsWith("村") ? "村" : "里", lgName = key ? `${c.name}${LGN[cid] > 1 ? `第 ${v24.leg} 選區` : "（全縣單一選區）"}` : "—";
+    const by = key && (D.policies?.byelection2027?.seats || []).find(s => s.county.replace("臺", "台") === c.name && s.no === legNo);
+    const unit = vil.endsWith("村") ? "村" : "里", lgName = key ? `${c.name}${LGN[cid] > 1 ? `第 ${legNo} 選區` : "（全縣單一選區）"}` : "—";
     const cards = [];
     if (vv.mayor) cards.push(`<div class="my-card"><h4>2026 ${c.name.slice(-1) === "市" ? "市長" : "縣長"}（本${unit}）</h4>${bar2(vv.mayor)}<p class="rng">全${c.name.slice(-1)}：${esc(m.winner)} ${fmt(m.share, 1)}% 對 ${esc(m.opp)} ${fmt(m.opp_share, 1)}%</p></div>`);
     if (vv.council) cards.push(`<div class="my-card"><h4>2026 議員（第 ${vv.council_no ?? "—"} 選區，本${unit}前四名）</h4>${bar2(vv.council)}</div>`);
