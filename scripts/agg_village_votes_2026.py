@@ -3,7 +3,7 @@
 2) 各村里加總後的縣市長（及鄉鎮市長）得票率與官方各區結果（data/districts.json）相差都 < 0.06 個百分點。
 輸出 data/inbox/cec26/village_votes_VERIFIED.json，接著執行：
   python -I scripts/merge_village_votes.py data/inbox/cec26/village_votes_VERIFIED.json
-  python -I scripts/make_villages.py data/inbox/atlas/villages.json
+  python -I scripts/make_villages.py data/inbox/nlsc/villages_1151126.json
 """
 import json, pathlib, collections, sys
 for _s in (sys.stdout, sys.stderr):

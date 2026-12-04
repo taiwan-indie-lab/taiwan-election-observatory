@@ -707,7 +707,7 @@ function villageBlock(cid, town) {
       <div class="vlist">${order.map(n => { const rs = R[n] || [], w = win(n);
         return `<div class="vrow ${n === vPick ? "on" : ""}" data-v="${esc(n)}"><b>${esc(n)}${T.v[n] ? "" : '<sup class="vnew" title="2024 年後新設或調整的村里，地圖仍是舊邊界，可在名單點選看得票">新</sup>'}</b>${w ? `<span>${pillP(w[1])}${esc(w[0])}<i>${rs.length > 1 ? fmt(w[2], 1) + "%" : "同額"}</i></span>` : '<span class="muted">—</span>'}</div>`; }).join("")}</div>
     </div>
-    ${vPick && R[vPick] ? `<div class="vdetail"><h5>${esc(vPick)}：全部候選人</h5>${voteBars(R[vPick].map(r => [r[0], r[1], r[2], r[3]]), { scale: 100 })}</div>` : `<p class="hint">點地圖或名單上的${unit}，看全部候選人得票。灰白色：無黨籍當選（大多數村里長未掛政黨）；「—」為已整併或改名的舊村里，標「新」的是調整後的新村里（地圖仍是舊邊界，可在名單點選）。</p>`}`;
+    ${vPick && R[vPick] ? `<div class="vdetail"><h5>${esc(vPick)}：全部候選人</h5>${voteBars(R[vPick].map(r => [r[0], r[1], r[2], r[3]]), { scale: 100 })}</div>` : `<p class="hint">點地圖或名單上的${unit}，看全部候選人得票。灰白色：無黨籍當選（大多數村里長未掛政黨）；「—」為已整併或改名的舊村里，村里界線為內政部國土測繪中心 2026 年 11 月版。</p>`}`;
   bind();
 }
 const chiefLine = (T, v) => { const rs = (T && T.r && T.r[v]) || []; const w = rs.find(r => r[3]); if (!w) return ""; const u = v.endsWith("村") ? "村" : "里";

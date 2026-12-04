@@ -1,5 +1,6 @@
-"""村里地圖：把 taiwan-atlas 村里 TopoJSON 轉成每個縣市一個檔（site/geo/villages/<縣市代碼>.js，網站點鄉鎮市區時才載入）。
-用法：python -I scripts/make_villages.py <villages-10t.json>（若有 data/village_chiefs.json，一併寫入各村里長候選人得票 "r"）
+"""村里地圖：把村里 TopoJSON 轉成每個縣市一個檔（site/geo/villages/<縣市代碼>.js，網站點鄉鎮市區時才載入）。
+用法：python -I scripts/make_villages.py data/inbox/nlsc/villages_1151126.json
+邊界來源：國土測繪中心村里界圖（data.gov.tw/dataset/7438），先用 scripts/shp_to_topo.py 轉成 TopoJSON；每年有新版時重跑兩支即可。（若有 data/village_chiefs.json，一併寫入各村里長候選人得票 "r"）
 每個縣市自己投影（寬約 900），輸出 {鄉鎮: {"bbox": [...], "v": {村里: path}}}。
 """
 import json, math, sys, pathlib, collections, re
