@@ -247,11 +247,11 @@
    "coverage": 100.0
   },
   "TNN-2": {
-   "DPP": 55.45,
-   "KMT": 41.83,
-   "OTH": 2.72,
-   "votes": 150853,
-   "coverage": 88.9
+   "DPP": 54.82,
+   "KMT": 42.52,
+   "OTH": 2.66,
+   "votes": 160393,
+   "coverage": 98.8
   },
   "TNN-4": {
    "DPP": 50.22,
@@ -436,32 +436,32 @@
    "coverage": 100.0
   },
   "PIF-1": {
-   "DPP": 62.33,
-   "KMT": 37.67,
+   "DPP": 62.13,
+   "KMT": 37.87,
    "OTH": 0.0,
-   "votes": 210267,
-   "coverage": 94.5
+   "votes": 215490,
+   "coverage": 100.0
   },
   "PIF-2": {
-   "DPP": 61.03,
-   "KMT": 38.97,
+   "DPP": 60.82,
+   "KMT": 39.18,
    "OTH": 0.0,
-   "votes": 209723,
-   "coverage": 88.8
+   "votes": 225482,
+   "coverage": 100.0
   },
   "YIL-1": {
-   "DPP": 54.36,
-   "KMT": 43.55,
-   "OTH": 2.09,
-   "votes": 120565,
-   "coverage": 51.5
+   "DPP": 53.67,
+   "KMT": 44.41,
+   "OTH": 1.92,
+   "votes": 241398,
+   "coverage": 99.6
   },
   "HUA-1": {
    "DPP": 0.0,
-   "KMT": 40.46,
-   "OTH": 59.54,
-   "votes": 89421,
-   "coverage": 54.8
+   "KMT": 37.61,
+   "OTH": 62.39,
+   "votes": 166054,
+   "coverage": 100.0
   },
   "TTT-1": {
    "DPP": 36.39,

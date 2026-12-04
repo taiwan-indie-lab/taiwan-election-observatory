@@ -51,7 +51,7 @@
   {
    "path": "opendata/village_votes_2026_YIL.csv",
    "title": "宜蘭縣",
-   "rows": 2161,
+   "rows": 4451,
    "desc": "",
    "county": "YIL"
   },
@@ -121,7 +121,7 @@
   {
    "path": "opendata/village_votes_2026_TNN.csv",
    "title": "台南市",
-   "rows": 7407,
+   "rows": 7503,
    "desc": "",
    "county": "TNN"
   },
@@ -135,14 +135,14 @@
   {
    "path": "opendata/village_votes_2026_PIF.csv",
    "title": "屏東縣",
-   "rows": 8890,
+   "rows": 9549,
    "desc": "",
    "county": "PIF"
   },
   {
    "path": "opendata/village_votes_2026_HUA.csv",
    "title": "花蓮縣",
-   "rows": 2297,
+   "rows": 4337,
    "desc": "",
    "county": "HUA"
   },
