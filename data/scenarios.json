@@ -1,6 +1,5 @@
 {
   "_note": "模型可調參數。opp_effect：在野候選人相對『一般藍營候選人』的加分（百分點，正值有利在野）。likelihood：此對決成真的主觀機率（加總=1）。調整後重跑 scripts/model.py。",
-  "as_of": "2026-11-29",
   "seed": 2028,
   "simulations": 20000,
   "national_sd": 3.5,

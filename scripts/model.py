@@ -55,10 +55,12 @@ def two_party_from_three(dpp, kmt, tpp, t=T):
 sig_fund = two_party_from_three(P24["DPP"], P24["KMT"], P24["TPP"])
 
 # ---------- 訊號 2：對決民調（時間衰減） ----------
-today = datetime.date.fromisoformat(sc["as_of"])
+# 「今天」＝執行當天的台灣日期（民調依此計算新舊、自動降權）；要重現舊結果可設環境變數 AS_OF=YYYY-MM-DD
+import os
+today = datetime.date.fromisoformat(os.environ["AS_OF"]) if os.environ.get("AS_OF") else (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).date()
 def age_months(s):
     y, m = int(s[:4]), int(s[5:7])
-    return (today.year - y) * 12 + (today.month - m)
+    return max(0, (today.year - y) * 12 + (today.month - m))
 num = den = 0.0
 # 民調機構評分（data/pollster_track.json，以 2026 九合一實際結果校準）：準確度加權 + 修正系統性偏差（收縮一半）
 _pt = json.loads((D / "pollster_track.json").read_text(encoding="utf-8")) if (D / "pollster_track.json").exists() else {}
@@ -295,7 +297,7 @@ blend = sum(r["dpp_win_prob"] * m["likelihood"] for r, m in zip(results, MATCHUP
 
 out = {
     "generated": datetime.datetime.now().isoformat(timespec="seconds"),
-    "as_of": sc["as_of"],
+    "as_of": today.isoformat(),
     "model_version": "v1.6",
     "signals": signals,
     "overall_dpp_win_prob": round(blend, 1),
