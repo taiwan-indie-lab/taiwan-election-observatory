@@ -2,6 +2,21 @@
 
 **網站：https://taiwan-indie-lab.github.io/taiwan-election-observatory/**（每次 push 到 main 後自動部署）
 
+## 在 GitHub 哪裡找得到（新電腦直接下載執行）
+| 內容 | GitHub 專案 | 公開／私人 |
+|---|---|---|
+| 網站、程式、正式資料（本專案） | https://github.com/taiwan-indie-lab/taiwan-election-observatory | 公開 |
+| API 金鑰（.env）、data/inbox 原始資料、Claude 專案筆記 | https://github.com/taiwan-indie-lab/taiwan-election-private | 私人（需有組織權限） |
+
+新電腦（兩個資料夾放在同一層）：
+```powershell
+gh repo clone taiwan-indie-lab/taiwan-election-observatory "Taiwan politics"
+gh repo clone taiwan-indie-lab/taiwan-election-private "Taiwan politics-private"
+cd "Taiwan politics-private"; .\sync.ps1 restore
+cd "..\Taiwan politics"; python -I scripts/model.py; python -I scripts/build.py
+```
+排程（Gemini 06:30、Claude 每日 07:30）等其餘步驟見 [docs/new-computer.md](docs/new-computer.md)。
+
 ## 檔案結構
 ```
 data/            資料（唯一事實來源，皆為 JSON）
