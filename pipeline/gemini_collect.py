@@ -14,6 +14,12 @@ for _s in (sys.stdout, sys.stderr):
     _s.reconfigure(encoding="utf-8", errors="replace")
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+# 讀專案的 .env（Windows 環境變數有設定時以環境變數為準），換電腦只要放好 .env 即可
+if (ROOT / ".env").exists():
+    for _line in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
+        if "=" in _line and not _line.strip().startswith("#"):
+            _k, _v = _line.split("=", 1)
+            if _v.strip(): os.environ.setdefault(_k.strip(), _v.strip())
 INBOX = ROOT / "data" / "inbox"
 INBOX.mkdir(parents=True, exist_ok=True)
 

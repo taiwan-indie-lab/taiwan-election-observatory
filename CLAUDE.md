@@ -7,7 +7,7 @@
 - 只收有出處的事實；AI 分析要和事實分開標示；不可捏造。民調要找到原始報導、核對機構、期間、樣本、數字才收錄。
 - 選舉資料只用官方來源：中選會 2026 開票網站（vote.cec.gov.tw/2026-local）、中選會選舉資料庫 votedata、內政部戶政司 ODRP014/018、國土測繪中心村里界。
 - git 身分固定為 "Taiwan Indie Lab" / taiwan-indie-lab@users.noreply.github.com，不要顯示站長個人帳號。
-- `.env`（API 金鑰）絕不提交；Facebook 金鑰只放 GitHub Secrets；不要自動觸發 Facebook 發文 workflow。
+- `.env`（API 金鑰）絕不提交到這個公開 repo；金鑰與 data/inbox 備份在私人 repo taiwan-indie-lab/taiwan-election-private（sync.ps1）。Facebook 金鑰只放 GitHub Secrets；不要自動觸發 Facebook 發文 workflow。
 - 每日流程不呼叫 Claude API（成本）；下載檔案前要先問站長。
 - 顯示用百分比四捨五入用 `int(x + 0.5)`，不要用 Python round（銀行家捨入）。
 
