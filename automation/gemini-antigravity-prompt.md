@@ -2,7 +2,7 @@
 專案資料夾 ROOT = C:\Users\User\Desktop\AI_Application\Taiwan politics\Taiwan politics
 
 1. 先讀 ROOT\HANDSHAKE.md（交握協定與輸出格式）、ROOT\data\outbox\claude_to_gemini.md（Claude 昨天給你的回饋與今天優先蒐集項目）、ROOT\data\polls.json、ROOT\data\counties.json、ROOT\data\candidates.json。
-2. 找出 polls.json 中 head_to_head、approval、kmt_primary 三個清單最新的 field_end 日期，作為「上次更新日」。
+2. 分別找出 polls.json 中 head_to_head、approval、kmt_primary 三個清單「各自」最新的 field_end 日期；每一類民調都從它自己清單的日期之後找起（不要只用三者中最新的日期，否則較早但尚未收錄的對決民調會被漏掉）。三個日期中最早的那個作為「上次更新日」。已收錄的民調（同機構、同期間）不必重複列。
 3. 上網搜尋上次更新日之後的新資訊：
    - 台灣 2028 總統大選相關的全國性民調：總統施政滿意度、賴清德與藍白人選對決、藍營人選支持度、政黨認同。每筆都要有可點開的原始報導網址、調查期間、樣本數、執行單位（executed_by）與委託單位；少一項就不要列。
    - 重大事件：黨主席與人事、提名、藍白合、雲林與花蓮縣長重新計票的法院或選委會正式公告、18 歲投票權修法、2027 立委補選、司法、兩岸、經濟。

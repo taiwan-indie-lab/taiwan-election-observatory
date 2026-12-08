@@ -81,6 +81,24 @@
     },
     {
       "pollster": "美麗島電子報 國政民調",
+      "field_start": "2026-07-28",
+      "field_end": "2026-07-30",
+      "n": 1200,
+      "method": "住宅電話與行動電話雙架構抽樣（住宅 840＋手機 360），95% 信賴水準誤差 ±2.83%",
+      "metric": "賴清德執政滿意度",
+      "value": 44.7,
+      "extra": {
+        "不滿意": 47.4
+      },
+      "verified": true,
+      "verified_on": "2026-12-08",
+      "executed_by": "趨勢",
+      "commissioned_by": "美麗島電子報（張佑宗教授問卷設計）",
+      "url": "https://udn.com/news/story/6656/9671762",
+      "_note": "12/8 全面檢查補收：原報導（聯合報 2026-08-05）載明期間、樣本、執行單位與數字"
+    },
+    {
+      "pollster": "美麗島電子報 國政民調",
       "field_start": "2026-05-20",
       "field_end": "2026-05-22",
       "n": 1078,
@@ -96,6 +114,25 @@
       "commissioned_by": "美麗島電子報",
       "url": "https://newtalk.tw/news/view/2026-05-29/1038118",
       "_note": "原 url（udn 9509920）報導的是民進黨民調中心數字（56.4%），與本筆不符，12/2 改為 Newtalk 報導並覆核通過；12/6 回原文確認：報導明載「委託畢肯市場研究公司執行」，executed_by 正確"
+    },
+    {
+      "pollster": "TVBS 民調中心",
+      "field_start": "2026-05-04",
+      "field_end": "2026-05-10",
+      "n": 1138,
+      "method": "市話、手機雙底冊人員電話訪問（市話 575＋手機 563），95% 信心水準誤差 ±2.9%",
+      "metric": "賴清德施政滿意度",
+      "value": 38.0,
+      "extra": {
+        "不滿意": 45.0,
+        "沒有意見": 17.0
+      },
+      "verified": true,
+      "verified_on": "2026-12-08",
+      "executed_by": "TVBS",
+      "commissioned_by": "TVBS",
+      "url": "https://cc.tvbs.com.tw/portal/file/poll_center/2026/20260519/24d5919dc3404ae7a5801c64c13dcf5e.pdf",
+      "_note": "12/8 全面檢查補收：TVBS 民調中心原始報告 PDF；TVBS 題型含「沒有意見」，滿意度數字普遍低於其他機構"
     }
   ],
   "head_to_head": [

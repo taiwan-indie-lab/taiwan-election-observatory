@@ -48,7 +48,7 @@ $("#kpis").innerHTML = [
   [`${fmt(agg.DPP, 2)} / ${fmt(agg.KMT, 2)}`, "縣市長全國得票 綠 / 藍 (%)"],
 ].map(([v, l]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
 
-{ const n = $("#mu-n"); if (n) n.textContent = F.matchups.length; }
+{ const n = $("#mu-n"); if (n) n.textContent = F.matchups.length; const v = $("#model-ver"); if (v) v.textContent = `2028 預測 ${F.model_version || ""}`; }
 // ---------- matchups ----------
 function rangeBar(m) {
   const lo = 40, hi = 60, pos = v => Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100));
@@ -74,11 +74,13 @@ function renderMatchups() {
 const P24 = P.elections_baseline["2024_president"];
 const SW = D.scenarios.signal_weights;
 const Phi = x => { const t = 1 / (1 + .2316419 * Math.abs(x)), d = .3989423 * Math.exp(-x * x / 2), p = d * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return x > 0 ? 1 - p : p; };
-const S = { trans: D.scenarios.tpp_transfer.to_opp * 100, appr: P.approval[0].value, cand: 0.3, local: SW.local };
+// 預設值與模型一致：滿意度用模型採用的近期多家平均、候選人效應用發生機率最高的藍白合情境
+const TOPU = [...F.matchups].filter(m => m.type === "藍白合").sort((a, b) => b.likelihood - a.likelihood)[0];
+const S = { trans: D.scenarios.tpp_transfer.to_opp * 100, appr: Math.round((F.signals.approval_avg ?? P.approval[0].value) * 2) / 2, cand: TOPU?.opp_effect ?? 0.3, local: SW.local };
 function whatif() {
   const toOpp = S.trans / 100, toD = Math.max(0, 1 - toOpp - D.scenarios.tpp_transfer.abstain);
   const tp = (d, k, t) => (d + t * toD) / (d + t * toD + k + t * toOpp) * 100;
-  const fund = tp(P24.DPP, P24.KMT, P24.TPP);
+  const fund = tp(P24.DPP, P24.KMT, P24.TPP) + (F.signals.cohort_drift || 0);  // 與模型相同：加上世代替換修正
   const appr = 50 + D.scenarios.approval_slope * (S.appr - 50);
   const FW = F.signals.weights, sumF = FW.fund + FW.poll + FW.appr + FW.local + (FW.acad || 0);
   const pollW = FW.poll / sumF * (SW.fund + SW.poll + SW.appr + SW.local + (SW.acad || 0));
@@ -383,6 +385,7 @@ function renderLegis() {
     [`${fmt(P.dpp_majority, 0)}%`, "民進黨單獨過半機率"], [`${fmt(P.opp_majority, 0)}%`, "藍白合計過半機率"],
     [`${S.DPP.median}：${S.KMT.median}：${S.TPP.median}`, "中位席次 綠：藍：白"], [`${fmt(P.tpp_kingmaker, 0)}%`, "民眾黨成為關鍵少數機率"],
   ].map(([v, l]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+  if (P.kmt_caucus_majority != null && !$("#legis-kmt-note")) $("#legis-kpis").insertAdjacentHTML("afterend", `<p class="hint" id="legis-kmt-note">「藍」席次為國民黨黨團（含藍營無黨籍，如苗栗第 1 選區、山地原住民各 1 席）：黨團過半機率 ${fmt(P.kmt_caucus_majority, 0)}%，國民黨籍本身過半 ${fmt(P.kmt_alone_majority, 0)}%。</p>`);
   const med = { DPP: Math.round(S.DPP.median), KMT: Math.round(S.KMT.median), TPP: Math.round(S.TPP.median) };
   const rest = 113 - med.DPP - med.KMT - med.TPP;
   CH.hemicycle($("#hemi"), { total: 113, majority: MJ,
@@ -1173,7 +1176,7 @@ function renderKeys3() {
   const co = D.candidates?.coalition || {}, up = Math.round((co.unified_prob ?? 0.65) * 100);
   const sd = D.scenarios.national_sd, core = F.signals.core_dpp_two_party, wA = F.signals.weights.appr, slope = D.scenarios.approval_slope;
   const dlt = d => (Phi((core + slope * d * wA - 50) / sd) - Phi((core - 50) / sd)) * 100;
-  const ap = P.approval[0];
+  const apv = F.signals.approval_avg ?? P.approval[0].value, apd = F.signals.approval_detail || [];
   const opp = U.slice().sort((a, b) => a.dpp_win_prob - b.dpp_win_prob);
   const bar = (v, c) => `<div class="k3bar"><i style="width:${v}%;background:${c}"></i></div>`;
   host.innerHTML = `<div class="k3">
@@ -1183,11 +1186,11 @@ function renderKeys3() {
       <p class="hint">最大變數：整合與否讓勝率相差約 ${fmt(wavg(T3) - wavg(U), 0)} 個百分點。目前狀態：${esc(co.status || "—")}。</p></div>
     <div class="k3c"><div class="k3t">② 在野推誰（藍白合下）</div>
       ${opp.map(m => `<div class="k3r"><span>${esc(m.label.replace(/賴清德 vs /, "").replace("（藍白合）", ""))}</span><b>賴 ${fmt(m.dpp_win_prob, 0)}%</b></div>${bar(m.dpp_win_prob, PC.DPP)}`).join("")}
-      <p class="hint">在野人選越強，賴的勝率越低；蔣萬安是賴最難對付的對手。</p></div>
-    <div class="k3c"><div class="k3t">③ 執政評價</div><div class="k3v">${fmt(ap.value, 1)}%<span>${esc(ap.pollster)}（${esc(ap.field_end)}）滿意度</span></div>
+      <p class="hint">在野人選越強，賴的勝率越低；目前模型中 ${esc(opp[0]?.opp || "—")} 是賴最難對付的對手。</p></div>
+    <div class="k3c"><div class="k3t">③ 執政評價</div><div class="k3v">${fmt(apv, 1)}%<span>近 90 天 ${apd.length} 家民調加權平均滿意度</span></div>
       <div class="k3r"><span>滿意度 +5 點</span><b class="up">勝率 +${fmt(dlt(5), 0)}</b></div>
       <div class="k3r"><span>滿意度 −5 點</span><b class="dn">勝率 ${fmt(dlt(-5), 0)}</b></div>
-      <p class="hint">滿意度是模型五個訊號中變動最快的一個；不同民調機構差距可達 6 點（美麗島 5 月 45.7%）。</p></div>
+      <p class="hint">滿意度是模型五個訊號中變動最快的一個；模型取各家最新一筆、依新舊與機構評分加權（${apd.map(a => `${esc(a.pollster.replace(/ 國政民調|（.*?）/g, ""))} ${fmt(a.value, 1)}%`).join("、")}），不同機構題型差距可達 10 點。</p></div>
   </div>`;
 }
 

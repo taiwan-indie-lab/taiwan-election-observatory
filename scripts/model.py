@@ -59,8 +59,9 @@ sig_fund = two_party_from_three(P24["DPP"], P24["KMT"], P24["TPP"])
 import os
 today = datetime.date.fromisoformat(os.environ["AS_OF"]) if os.environ.get("AS_OF") else (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=8)).date()
 def age_months(s):
-    y, m = int(s[:4]), int(s[5:7])
-    return max(0, (today.year - y) * 12 + (today.month - m))
+    """民調距今月數（以天數換算，平均每月 30.44 天）：11/30 與 12/1 的民調只差 1 天，不再差一整個月。"""
+    d = datetime.date.fromisoformat(s[:10]) if len(s) >= 10 else datetime.date(int(s[:4]), int(s[5:7]), 15)
+    return max(0, (today - d).days) / 30.44
 num = den = 0.0
 # 民調機構評分（data/pollster_track.json，以 2026 九合一實際結果校準）：準確度加權 + 修正系統性偏差（收縮一半）
 _pt = json.loads((D / "pollster_track.json").read_text(encoding="utf-8")) if (D / "pollster_track.json").exists() else {}
@@ -80,6 +81,16 @@ def _dpp_name():
             return max(nom or cs, key=lambda c: c.get("prior", 0))["name"]
     return "賴清德"
 DPP_NAME = _dpp_name()
+# 候選人效應（相對一般藍營候選人）：對決民調先換算回「一般在野候選人」，模擬時才依情境扣回，避免同一候選人效應算兩次
+def _effects():
+    cp = D / "candidates.json"
+    if not cp.exists():
+        return {}
+    cj = json.loads(cp.read_text(encoding="utf-8"))
+    eff = {c["name"]: c.get("effect", 0) for pk in ("KMT", "TPP") for c in cj["parties"].get(pk, {}).get("candidates", []) if "effect" in c}
+    eff.update({c["name"]: c.get("effect", 0) for c in cj.get("coalition", {}).get("lead_candidates", [])})
+    return eff
+CAND_EFFECT = _effects()
 for p in polls["head_to_head"]:
     r = p["results"]
     if DPP_NAME not in r:
@@ -88,20 +99,33 @@ for p in polls["head_to_head"]:
     others = [v for k, v in r.items() if k != DPP_NAME]
     kmt = max(others) if others else 0
     tpp = sum(others) - kmt
+    opp_name = max(((k, v) for k, v in r.items() if k != DPP_NAME), key=lambda kv: kv[1])[0] if others else None
     est = two_party_from_three(d, kmt, tpp)
     rt = pollster_rating(p)
     q = rt["weight"] if rt else 1.0
-    adj = est - (rt["bias_dpp"] * 0.5 if rt else 0)
+    cand_adj = CAND_EFFECT.get(opp_name, 0)  # 例：對上盧秀燕（效應 +0.3）的民調，綠營得票 +0.3 才是對上「一般藍營候選人」
+    adj = est - (rt["bias_dpp"] * 0.5 if rt else 0) + cand_adj
     wt = 0.5 ** (age_months(p["field_end"]) / sc["poll_half_life_months"]) * q
     num += adj * wt; den += wt
-    poll_detail.append({"pollster": p["pollster"], "executed_by": p.get("executed_by"), "raw": round(est, 2), "adjusted": round(adj, 2), "quality_weight": q, "grade": rt["grade"] if rt else "未評分"})
+    poll_detail.append({"pollster": p["pollster"], "executed_by": p.get("executed_by"), "raw": round(est, 2), "adjusted": round(adj, 2), "opp": opp_name, "candidate_adj": cand_adj, "age_months": round(age_months(p["field_end"]), 1), "weight": round(wt, 3), "quality_weight": q, "grade": rt["grade"] if rt else "未評分"})
 sig_poll = num / den if den else sig_fund
 poll_weight_scale = min(1.0, den)  # 舊民調自動降權
 
 # ---------- 訊號 3：執政滿意度 ----------
-appr = [a for a in polls["approval"]]
-appr.sort(key=lambda a: a["field_end"], reverse=True)
-latest_appr = appr[0]["value"]
+# 近期多家平均：90 天內每個民調品牌只取最新一筆，依新舊（半衰期 1 個月）與機構評分加權；避免單一機構的雜訊直接進模型
+appr = sorted(polls["approval"], key=lambda a: a["field_end"], reverse=True)
+_AW = sc.get("approval_window_days", 90); _AH = sc.get("approval_half_life_months", 1.0)
+_seen, appr_used = set(), []
+for a in appr:
+    if a["pollster"] in _seen or age_months(a["field_end"]) * 30.44 > _AW:
+        continue
+    _seen.add(a["pollster"])
+    rt = pollster_rating(a)
+    appr_used.append({"pollster": a["pollster"], "field_end": a["field_end"], "value": a["value"],
+                      "weight": round(0.5 ** (age_months(a["field_end"]) / _AH) * (rt["weight"] if rt else 1.0), 3)})
+if not appr_used:  # 視窗內沒有民調時退回最新一筆
+    appr_used = [{"pollster": appr[0]["pollster"], "field_end": appr[0]["field_end"], "value": appr[0]["value"], "weight": 1.0}]
+latest_appr = sum(a["value"] * a["weight"] for a in appr_used) / sum(a["weight"] for a in appr_used)
 sig_appr = 50 + sc["approval_slope"] * (latest_appr - 50)
 
 # ---------- 訊號 4：2026 地方選舉 ----------
@@ -143,6 +167,7 @@ signals = {
     "core_dpp_two_party": round(national_core, 2),
     "local_mayor": round(sig_local_mayor, 2), "local_council": round(sig_local_council, 2),
     "poll_detail": poll_detail,
+    "approval_avg": round(latest_appr, 2), "approval_detail": appr_used,
 }
 
 # ---------- 縣市基準（藍白合下的二黨得票） ----------
@@ -208,6 +233,20 @@ if (D / "demographics.json").exists():
     signals["core_dpp_two_party"] = round(national_core, 2)
     signals["cohort_drift"] = drift
 
+# ---------- 三腳督換算 ----------
+# 藍白合口徑的二黨得票（dn）不含「白營選民中原本會棄投」的部分（tpp_transfer.abstain）。白營自推人選時，這群人會回來投白營，
+# 所以白營得票 = 回流的棄投者 A + 從綠、藍兩邊依流向比例拉走的 x；三人得票再以三腳督的總票數換算成百分比。
+ABSTAIN_POOL = T["abstain"] * P24["TPP"] / (100 - T["abstain"] * P24["TPP"]) * 100  # 以藍白合口徑（綠+藍=100）計的棄投者規模
+FD = T["to_dpp"] / (T["to_dpp"] + T["to_opp"])
+def three_way_split(dn, tpp_share, A=ABSTAIN_POOL):
+    """dn：藍白合口徑綠營二黨得票；tpp_share：白營候選人得票率（三人合計 100）。回傳綠、藍、白得票率（合計 100）。"""
+    x = max(0.0, tpp_share * (100 + A) / 100 - A)      # 白營得票中，從綠、藍兩邊拉走的部分
+    d = dn - x * FD
+    k = (100 - dn) - x * (1 - FD)
+    t = A + x
+    tot = d + k + t
+    return d / tot * 100, k / tot * 100, t / tot * 100
+
 # ---------- 蒙地卡羅 ----------
 random.seed(sc["seed"])
 N = sc["simulations"]
@@ -232,15 +271,13 @@ def simulate(opp_effect, three_way=None):
         else:
             # 三腳督：白營候選人從綠、藍兩邊依「流向比例」各拿走選票，採相對多數決
             tpp = max(3.0, random.gauss(three_way, sc["tpp_sd"]))
-            fd = T["to_dpp"] / (T["to_dpp"] + T["to_opp"])
             def split(dn):
-                d = dn - tpp * fd
-                k = (100 - dn) - tpp * (1 - fd)
+                d, k, t = three_way_split(dn, tpp)
                 return d, k
             dn_tp = national_core - opp_effect + e
-            d, k = split(dn_tp)
+            d, k, tv = three_way_split(dn_tp, tpp)
             nat.append(d / (d + k) * 100)  # 綠在「綠+藍」中的占比（相對多數比較用）
-            if d > k and d > tpp: wins += 1
+            if d > k and d > tv: wins += 1
             for c in counties:
                 cd, ck = split(dn_tp + c["_rel"] + random.gauss(0, SD_CTY))
                 if cd > ck: cty_win[c["id"]] += 1
@@ -299,7 +336,7 @@ results = []
 for m in MATCHUPS:
     r = simulate(m["opp_effect"], m.get("tpp_share"))
     r.update({"id": m["id"], "label": m["label"], "dpp": m["dpp"], "opp": m["opp"], "type": m["type"], "note": m.get("note", ""),
-              "likelihood": m["likelihood"], "tpp_candidate": m.get("tpp_candidate")})
+              "likelihood": m["likelihood"], "tpp_candidate": m.get("tpp_candidate"), "opp_effect": m["opp_effect"]})
     results.append(r)
 
 # 綜合：依各情境發生機率加權
@@ -308,7 +345,7 @@ blend = sum(r["dpp_win_prob"] * m["likelihood"] for r, m in zip(results, MATCHUP
 out = {
     "generated": datetime.datetime.now().isoformat(timespec="seconds"),
     "as_of": today.isoformat(),
-    "model_version": "v1.6",
+    "model_version": "v1.7",
     "signals": signals,
     "overall_dpp_win_prob": round(blend, 1),
     "matchups": results,
@@ -325,7 +362,7 @@ out = {
     "demography": demo_out,
     "assumptions": {
         "tpp_transfer": T, "national_sd": SD_NAT, "county_sd": SD_CTY,
-        "approval_slope": sc["approval_slope"], "simulations": N,
+        "approval_slope": sc["approval_slope"], "simulations": N, "threeway_abstain_pool": round(ABSTAIN_POOL, 2),
     },
 }
 # ---------- 立委席次（與總統同一套擺盪的聯合模擬） ----------

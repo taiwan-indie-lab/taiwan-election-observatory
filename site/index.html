@@ -22,12 +22,12 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="選舉觀測站">
-<link rel="stylesheet" href="style.css?v=20261208204626">
+<link rel="stylesheet" href="style.css?v=20261208142210">
 </head>
 <body>
 <header class="top">
   <div class="top-in">
-    <div class="brand">台灣選舉觀測站 <span class="tag">2028 預測 v1.7</span></div>
+    <div class="brand">台灣選舉觀測站 <span class="tag" id="model-ver">2028 預測</span></div>
     <div class="top-right">
       <span class="updated" id="updated-top" title="網站最後一次重新計算與發布的時間"></span>
       <button class="theme-btn" id="theme-btn" type="button"></button>
@@ -201,9 +201,9 @@
         <div class="panel method-text">
           <h3>模型說明</h3>
           <ol>
-            <li><b>結構基本盤</b>：2024 總統三黨得票，假設藍白合時白營選民依設定比例流向。</li>
-            <li><b>對決民調</b>：依機構準確度評分加權、修正偏差，並以 4 個月半衰期降權。</li>
-            <li><b>執政評價</b>：總統滿意度每高於 50% 一個百分點，現任者得票約 +0.35。</li>
+            <li><b>結構基本盤</b>：2024 總統三黨得票，假設藍白合時白營選民依設定比例流向（部分棄投）；三腳督時這些棄投者回流投白營，白營其餘得票再依流向比例從綠、藍兩邊拉走。</li>
+            <li><b>對決民調</b>：先換算成「對上一般藍營候選人」的得票（扣除民調中在野人選本身的加減分，避免重複計算），再依機構準確度評分加權、修正偏差，並以 4 個月半衰期（按天數計）降權。</li>
+            <li><b>執政評價</b>：近 90 天各民調品牌最新一筆滿意度的加權平均（新舊與機構評分加權）；每高於 50% 一個百分點，現任者得票約 +0.35。</li>
             <li><b>地方選舉</b>：2026 縣市長與議員全國得票，因預測力弱只給約兩成權重。</li>
             <li><b>學術</b>：政大選研中心政黨認同，以歷屆總統大選回測校正，權重 10%。</li>
             <li><b>縣市與選區</b>：各縣市政治傾向（PVI）加隨機誤差；立委選區與總統共用同一股全國擺盪，模擬 20,000 次。</li>
@@ -229,10 +229,10 @@
   <p class="hint">裝好後會像一般 App 一樣有圖示、全螢幕開啟，沒有網路時也能看最後一次載入的內容；資料每天自動更新。免費、不需要帳號，也不會收集個人資料。</p>
   <form method="dialog"><button class="theme-btn">知道了</button></form>
 </dialog>
-<script src="pwa.js?v=20261208204626"></script>
-<script src="geo/taiwan.js?v=20261208204626"></script>
-<script src="charts.js?v=20261208204626"></script>
-<script src="data.js?v=20261208204626"></script>
-<script src="app.js?v=20261208204626"></script>
+<script src="pwa.js?v=20261208142210"></script>
+<script src="geo/taiwan.js?v=20261208142210"></script>
+<script src="charts.js?v=20261208142210"></script>
+<script src="data.js?v=20261208142210"></script>
+<script src="app.js?v=20261208142210"></script>
 </body>
 </html>

@@ -7,6 +7,9 @@
   "tpp_sd": 3.0,
   "poll_half_life_months": 4,
   "approval_slope": 0.35,
+  "approval_window_days": 90,
+  "approval_half_life_months": 1.0,
+  "_approval_note": "執政評價訊號＝近 approval_window_days 天內各民調品牌最新一筆滿意度的加權平均（依新舊、半衰期 approval_half_life_months 與機構評分加權）；視窗內沒有民調時退回最新一筆。",
   "signal_weights": {
     "fund": 0.315,
     "poll": 0.18,
