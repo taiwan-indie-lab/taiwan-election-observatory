@@ -30,6 +30,10 @@ cd "$HOME\Desktop\Taiwan politics-private"
 schtasks /Create /TN "TaiwanElection-Gemini" /TR "\"$PWD\pipeline\gemini_daily.cmd\"" /SC DAILY /ST 06:30
 ```
 
+## 3b. Gemini 每日蒐集（Antigravity Automations，06:00）
+Antigravity 用 Google 帳號登入、可以上網搜尋，不受 API 免費額度 429 限制。設定檔放在 `%USERPROFILE%\.gemini\config\sidecars	aiwan-election-gemini\sidecar.json`，排程 `CRON_TZ=Asia/Taipei 0 6 * * *`，提示內容是 automation/gemini-antigravity-prompt.md（路徑改成新電腦的專案路徑）。建好後要在 Antigravity 的 Automations 頁面把「台灣選舉觀測站 Gemini 每日蒐集」打開。
+它會寫 data/inbox/gemini_YYYYMMDD.json（_meta.mode = "antigravity"）；06:30 的 Windows 排程看到這份檔案就自動略過，沒有時才用 API 補上。
+
 ## 4. Claude 每日更新（Claude 桌面版排程任務）
 1. 安裝 Claude 桌面版並登入，打開這個專案資料夾。
 2. 請 Claude：「照 automation/taiwan-election-daily.SKILL.md 建立每天 07:30 的排程任務」。

@@ -23,6 +23,16 @@ if (ROOT / ".env").exists():
 INBOX = ROOT / "data" / "inbox"
 INBOX.mkdir(parents=True, exist_ok=True)
 
+# Antigravity 的 Gemini 排程（06:00，用 Google 帳號、可上網搜尋）若已產出今天的檔案，就不再用 API 覆寫
+_today_file = INBOX / f"gemini_{datetime.date.today().strftime('%Y%m%d')}.json"
+if _today_file.exists():
+    try:
+        _prev = json.loads(_today_file.read_text(encoding="utf-8"))
+        if _prev.get("_meta", {}).get("mode") == "antigravity" and _prev.get("gemini_view"):
+            print(f"今天已有 Antigravity 產出的 {_today_file.name}，略過 API 蒐集")
+            sys.exit(0)
+    except Exception:
+        pass
 KEY = os.environ.get("GEMINI_API_KEY")
 # 依序嘗試；免費額度常因模型而異，可用 GEMINI_MODELS 覆寫（逗號分隔）
 MODELS = [m.strip() for m in os.environ.get("GEMINI_MODELS", "gemini-3.1-pro-preview,gemini-3.5-flash,gemini-flash-latest,gemini-3.1-flash-lite").split(",") if m.strip()]
