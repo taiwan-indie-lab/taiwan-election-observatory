@@ -42,13 +42,14 @@ def run(D, sc, matchups, national_core, T, P24, n_sims=20000, seed=2028):
     rng = random.Random(seed)
     weights = [m["likelihood"] for m in matchups]
     fd = T["to_dpp"] / (T["to_dpp"] + T["to_opp"])
+    A = T.get("abstain", 0) * P24["TPP"] / (100 - T.get("abstain", 0) * P24["TPP"]) * 100  # 與 model.py 相同：白營自推時回流的棄投者
     counties = sorted({d["county"] for d in dists})
-    seat_rec = {"DPP": [], "OPP": [], "KMT": [], "TPP": []}
+    seat_rec = {"DPP": [], "OPP": [], "KMT": [], "TPP": [], "IND": []}  # KMT＝國民黨黨團（含藍營無黨籍）；IND＝其中的無黨籍
     part = {k: [] for k in ("dist_DPP", "dist_OPP", "list_DPP", "list_KMT", "list_TPP", "ind_DPP", "ind_KMT", "pv_DPP", "pv_KMT", "pv_TPP", "pv_OTH")}
     dsum = {d["key"]: 0.0 for d in dists}
     dwin = {d["key"]: 0 for d in dists}
     combo = {"綠總統＋綠過半": 0, "綠總統＋在野過半": 0, "藍總統＋在野過半": 0, "藍總統＋綠過半": 0, "其他（無人過半）": 0}
-    dpp_maj = opp_maj = kmt_alone = 0
+    dpp_maj = opp_maj = kmt_alone = kmt_caucus = 0
 
     for _ in range(n_sims):
         m = rng.choices(matchups, weights)[0]
@@ -57,19 +58,22 @@ def run(D, sc, matchups, national_core, T, P24, n_sims=20000, seed=2028):
         three = m["type"] == "三腳督"
         if three:
             tpp_p = max(3.0, rng.gauss(m.get("tpp_share", 15), sc["tpp_sd"]))
-            dv = dn - tpp_p * fd; kv = (100 - dn) - tpp_p * (1 - fd)
-            pres_dpp = dv > kv and dv > tpp_p
+            x = max(0.0, tpp_p * (100 + A) / 100 - A)
+            dv = dn - x * fd; kv = (100 - dn) - x * (1 - fd); tv = A + x
+            pres_dpp = dv > kv and dv > tv
         else:
             pres_dpp = dn > 50
         swing = dn - base_nat
         # 區域
         cn = {c: rng.gauss(0, sd_c) for c in counties}
-        d_seats = 0
+        d_seats = ind_dist = 0
         for d in dists:
             v = d["d2p"] + beta * swing + cn[d["county"]] + rng.gauss(0, sd_d) + (three_bonus if three else 0)
             dsum[d["key"]] += v
             if v > 50:
                 d_seats += 1; dwin[d["key"]] += 1
+            elif d["party2024"] not in ("DPP", "KMT"):
+                ind_dist += 1  # 2024 由藍營無黨籍當選、2028 仍由在野拿下的選區（如苗栗 1）
         o_seats = len(dists) - d_seats
         # 不分區
         tpp_l = max(0.0, rng.gauss(tpp_list_mu + (3 if three else 0), tpp_list_sd))
@@ -87,14 +91,16 @@ def run(D, sc, matchups, national_core, T, P24, n_sims=20000, seed=2028):
         dpp = d_seats + alloc.get("DPP", 0) + ind_d
         tpp = alloc.get("TPP", 0)
         kmt = o_seats + alloc.get("KMT", 0) + (6 - ind_d)  # 含藍營黨團無黨籍
+        ind = ind_dist + (1 if 6 - ind_d >= 4 else 0)  # 原住民：2024 藍營 4 席中 1 席為無黨籍（高金素梅）
         opp = kmt + tpp
         for k, v in (("dist_DPP", d_seats), ("dist_OPP", o_seats), ("list_DPP", alloc.get("DPP", 0)), ("list_KMT", alloc.get("KMT", 0)), ("list_TPP", alloc.get("TPP", 0)),
                      ("ind_DPP", ind_d), ("ind_KMT", 6 - ind_d), ("pv_DPP", dpp_l), ("pv_KMT", kmt_l), ("pv_TPP", tpp_l), ("pv_OTH", oth_l)):
             part[k].append(v)
-        seat_rec["DPP"].append(dpp); seat_rec["KMT"].append(kmt); seat_rec["TPP"].append(tpp); seat_rec["OPP"].append(opp)
+        seat_rec["DPP"].append(dpp); seat_rec["KMT"].append(kmt); seat_rec["TPP"].append(tpp); seat_rec["OPP"].append(opp); seat_rec["IND"].append(ind)
         if dpp >= MAJ: dpp_maj += 1
         if opp >= MAJ: opp_maj += 1
-        if kmt >= MAJ: kmt_alone += 1
+        if kmt - ind >= MAJ: kmt_alone += 1
+        if kmt >= MAJ: kmt_caucus += 1
         if pres_dpp and dpp >= MAJ: combo["綠總統＋綠過半"] += 1
         elif pres_dpp and opp >= MAJ: combo["綠總統＋在野過半"] += 1
         elif not pres_dpp and opp >= MAJ: combo["藍總統＋在野過半"] += 1
@@ -114,7 +120,8 @@ def run(D, sc, matchups, national_core, T, P24, n_sims=20000, seed=2028):
         "majority": MAJ,
         "seats": {k: summ(v) for k, v in seat_rec.items()},
         "prob": {"dpp_majority": round(dpp_maj / N * 100, 1), "opp_majority": round(opp_maj / N * 100, 1),
-                 "kmt_alone_majority": round(kmt_alone / N * 100, 1),
+                 "kmt_alone_majority": round(kmt_alone / N * 100, 1),  # 國民黨籍本身過半（不含無黨籍）
+                 "kmt_caucus_majority": round(kmt_caucus / N * 100, 1),  # 國民黨黨團（含藍營無黨籍）過半
                  "tpp_kingmaker": round(sum(1 for i in range(N) if seat_rec["DPP"][i] < MAJ and seat_rec["KMT"][i] < MAJ) / N * 100, 1)},
         "parts": {k: {"median": round(statistics.median(v), 1), "p10": round(sorted(v)[int(N * .1)], 1), "p90": round(sorted(v)[int(N * .9)], 1)} for k, v in part.items()},
         "combo": {k: round(v / N * 100, 1) for k, v in combo.items()},

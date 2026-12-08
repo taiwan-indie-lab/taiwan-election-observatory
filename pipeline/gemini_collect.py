@@ -40,7 +40,10 @@ if not KEY:
     sys.exit("缺少 GEMINI_API_KEY，請參考 .env.example")
 
 polls = json.loads((ROOT / "data" / "polls.json").read_text(encoding="utf-8"))
-last = max([p["field_end"] for p in polls["head_to_head"] + polls["approval"] + polls["kmt_primary"]])
+# 每份清單各自的最新日期：只用三份中最新的一個，會讓比它早、但某份清單還沒收錄的民調永遠搜不到
+_lastof = lambda k: max([p["field_end"] for p in polls.get(k, [])] or ["2026-01-01"])
+LAST = {"approval": _lastof("approval"), "head_to_head": _lastof("head_to_head"), "kmt_primary": _lastof("kmt_primary")}
+last = min(LAST.values())
 today = datetime.date.today().isoformat()
 
 fb = ROOT / "data" / "outbox" / "claude_to_gemini.md"
@@ -57,7 +60,7 @@ SCHEMA_HINT = """{
 }"""
 
 PROMPT = f"""你是台灣選舉資料研究員。今天是 {today}。
-任務一：搜尋 {last} 之後公布的「台灣 2028 總統大選」相關全國性民調（總統施政滿意度、賴清德與藍營/白營人選對決、藍營人選支持度、政黨認同）。
+任務一：搜尋「台灣 2028 總統大選」相關全國性民調，各類別從各自的日期之後找起：總統施政滿意度（{LAST["approval"]} 之後）、賴清德與藍營/白營人選對決（{LAST["head_to_head"]} 之後）、藍營人選支持度（{LAST["kmt_primary"]} 之後）、政黨認同。資料庫裡已有的民調（同機構、同期間）不必重複列。
 每筆民調必須有可點開的原始報導網址、調查期間、樣本數與執行單位；查不到就不要列。不要捏造數字。
 任務二：列出同期間影響 2028 選情的重大事件（黨主席異動、提名、藍白合、司法案件、兩岸、經濟）。
 任務三：列出國外媒體、智庫、學者對 2028 的分析（例如 CSIS、Brookings、NBR、Jamestown、Reuters、Economist、Nikkei、學術研究）。
