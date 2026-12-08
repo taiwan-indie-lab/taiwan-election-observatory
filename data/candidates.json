@@ -1,6 +1,6 @@
 {
  "_note": "2028 總統大選候選人登錄檔。模型（scripts/model.py）由此自動產生對決情境；每日任務依可靠來源更新。status：potential 可能人選 → declared 表態參選 → primary 初選中 → nominee 正式提名；withdrawn 退出／不選。某黨一旦有 nominee，該黨其他人的權重自動歸零。prior：在該黨尚未提名前，成為該黨候選人的主觀機率（同黨加總不必等於 1，模型會正規化）。effect：相對一般藍營候選人的加分（百分點，正值有利在野），僅用於在野陣營。",
- "updated": "2026-12-04",
+ "updated": "2026-12-08",
  "election_day": "2028 年 1 月（中選會尚未公告；過去四屆為 1 月 11–16 日之間的週六）",
  "parties": {
   "DPP": {
@@ -136,6 +136,11 @@
    "date": "2026-12-05",
    "change": "花蓮縣長重新計票 12/4 開始，首日完成 52/344 所；法院不逐日公布，預計 12/11 完成（各陣營自報的增減票數不採用）",
    "source": "https://udn.com/news/story/6656/9921071"
+  },
+  {
+   "date": "2026-12-07",
+   "change": "雲林縣長重新計票 12/7 開始（13 位法官，首日 81 所、約 12.7%），法院不公布票數、預計約一週完成；登錄檔與 counties.json 不變",
+   "source": "https://news.ltn.com.tw/news/politics/breakingnews/5666064"
   }
  ]
 }
