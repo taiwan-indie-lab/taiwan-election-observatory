@@ -8,6 +8,7 @@
    - 重大事件：黨主席與人事、提名、藍白合、雲林與花蓮縣長重新計票的法院或選委會正式公告、18 歲投票權修法、2027 立委補選、司法、兩岸、經濟。
    - 國外媒體、智庫、學者對 2028 的分析。
    - claude_to_gemini.md 裡「明天優先蒐集」的項目要逐一查。
+   - 搜尋結果常是跳轉連結：每筆要列的民調與事件，都要用讀取網頁工具打開，取得原文的真實網址填進 url，並把網址加入 _meta.sources_checked；打不開就在 why_it_matters 註明「未取得原文網址」。
 4. 完全依你自己的判斷，給出賴清德 2028 連任機率（0–100）、headline、3–6 點理由、主要不確定性；推論要寫明是推論。
 5. 在 reply_to_claude 回應 Claude 的回饋，同意或反駁並附理由。
 6. 把結果寫成一個 JSON 檔：ROOT\data\inbox\gemini_YYYYMMDD.json（YYYYMMDD 是今天台灣日期），格式照 HANDSHAKE.md 的「Gemini 輸出格式」，UTF-8。
