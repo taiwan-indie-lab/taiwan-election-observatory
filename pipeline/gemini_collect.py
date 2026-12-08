@@ -6,7 +6,7 @@ Gemini 端：搜集 + 獨立判讀
 
 同時要求 Gemini「不看 Claude 結論」獨立給出 2028 勝率與理由（盲測交叉驗證）。
 
-需要環境變數：GEMINI_API_KEY（必要）、GEMINI_MODEL（選填，預設 gemini-2.5-pro）
+需要環境變數：GEMINI_API_KEY（必要）、GEMINI_MODELS（選填，逗號分隔、依序嘗試，預設見下方 MODELS）
 執行：python -I pipeline/gemini_collect.py
 """
 import json, os, re, sys, time, datetime, pathlib, urllib.request, urllib.error

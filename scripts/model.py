@@ -57,7 +57,7 @@ sig_fund = two_party_from_three(P24["DPP"], P24["KMT"], P24["TPP"])
 # ---------- 訊號 2：對決民調（時間衰減） ----------
 # 「今天」＝執行當天的台灣日期（民調依此計算新舊、自動降權）；要重現舊結果可設環境變數 AS_OF=YYYY-MM-DD
 import os
-today = datetime.date.fromisoformat(os.environ["AS_OF"]) if os.environ.get("AS_OF") else (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).date()
+today = datetime.date.fromisoformat(os.environ["AS_OF"]) if os.environ.get("AS_OF") else (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=8)).date()
 def age_months(s):
     y, m = int(s[:4]), int(s[5:7])
     return max(0, (today.year - y) * 12 + (today.month - m))
@@ -70,12 +70,22 @@ def pollster_rating(p):
     name = p.get("executed_by") or p["pollster"]
     return _rating.get(name)
 poll_detail = []
+# 民進黨候選人：candidates.json 的提名人（或 prior 最高者），不寫死人名；沒有登錄檔時退回現任總統
+def _dpp_name():
+    cp = D / "candidates.json"
+    if cp.exists():
+        cs = [c for c in json.loads(cp.read_text(encoding="utf-8"))["parties"]["DPP"]["candidates"] if c["status"] != "withdrawn"]
+        nom = [c for c in cs if c["status"] == "nominee"]
+        if nom or cs:
+            return max(nom or cs, key=lambda c: c.get("prior", 0))["name"]
+    return "賴清德"
+DPP_NAME = _dpp_name()
 for p in polls["head_to_head"]:
     r = p["results"]
-    vals = list(r.values())
-    # 第一名視為民進黨候選人欄位由資料標記
-    d = r.get("賴清德", 0)
-    others = [v for k, v in r.items() if k != "賴清德"]
+    if DPP_NAME not in r:
+        continue  # 沒有問到民進黨候選人的對決民調無法換算
+    d = r[DPP_NAME]
+    others = [v for k, v in r.items() if k != DPP_NAME]
     kmt = max(others) if others else 0
     tpp = sum(others) - kmt
     est = two_party_from_three(d, kmt, tpp)
@@ -95,7 +105,7 @@ latest_appr = appr[0]["value"]
 sig_appr = 50 + sc["approval_slope"] * (latest_appr - 50)
 
 # ---------- 訊號 4：2026 地方選舉 ----------
-L = base["2026_mayor_aggregate"]
+L = load("counties.json")["mayor_aggregate_2026"]  # 唯一來源（polls.json 的 elections_baseline 同名欄位只是舊副本）
 _cv = load("counties.json")["councils2026"]["vote_share_national"]
 sig_local_mayor = L["DPP"] / (L["DPP"] + L["KMT"]) * 100
 sig_local_council = _cv["DPP"] / (_cv["DPP"] + _cv["KMT"]) * 100

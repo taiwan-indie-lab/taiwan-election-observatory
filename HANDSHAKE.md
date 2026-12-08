@@ -3,7 +3,8 @@
 兩個 AI 只透過**本資料夾內的檔案**溝通，不需要任何 API 金鑰。
 
 ```
-06:30  Gemini CLI（Google 帳號登入，Windows 工作排程器啟動 pipeline/gemini_daily.py）
+06:00  Gemini（Antigravity Automations 排程，Google 帳號、可上網搜尋；提示見 automation/gemini-antigravity-prompt.md）
+06:30  備援：Windows 工作排程器 TaiwanElection-Gemini 執行 pipeline/gemini_daily.cmd → gemini_collect.py（API；當天已有 Antigravity 檔就略過）
          讀：data/outbox/claude_to_gemini.md（Claude 昨天的回饋）
              data/polls.json、data/counties.json（目前資料庫）
          寫：data/inbox/gemini_YYYYMMDD.json
@@ -19,7 +20,7 @@
 | | Gemini | Claude |
 |---|---|---|
 | 角色 | 蒐集者 + 第二意見 | 查證者 + 資料庫管理者 + 主分析 |
-| 可以寫的檔案 | 只有 `data/inbox/`（由 gemini_daily.py 代寫） | `data/`、`site/data.js` |
+| 可以寫的檔案 | 只有 `data/inbox/`（Antigravity 或 gemini_collect.py 寫入） | `data/`、`site/data.js` |
 | 不可以做 | 修改資料庫、網站 | 未經查證就把數字寫進資料庫 |
 
 ## Gemini 輸出格式（data/inbox/gemini_YYYYMMDD.json）
@@ -31,7 +32,7 @@
   "analyses":  [{"source":"","category":"thinktank|foreign|media|academic","title":"","stance":"","url":""}],
   "gemini_view": {"probability_dpp":0.0,"headline":"","points":[{"title":"","body":""}],"key_uncertainties":[""]},
   "reply_to_claude": "對 Claude 回饋的回應（同意／反駁與理由）",
-  "_meta": {"collected":"","since":"","mode":"gemini-cli"}
+  "_meta": {"collected":"","since":"","mode":"antigravity 或 api"}
 }
 ```
 

@@ -8,7 +8,7 @@ LICENSE = "CC BY 4.0（請註明「台灣選舉觀測站」及中選會等原始
 def _write(path, header, rows):
     buf = io.StringIO()
     w = csv.writer(buf); w.writerow(header); w.writerows(rows)
-    path.write_text("﻿" + buf.getvalue(), encoding="utf-8")
+    path.write_text("﻿" + buf.getvalue(), encoding="utf-8", newline="")  # 不讓 Windows 把 \r\n 再轉成 \r\r\n（Excel 會多出空白列）
     return len(rows)
 
 
