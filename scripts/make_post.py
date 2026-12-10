@@ -16,11 +16,11 @@ today = datetime.date.today()
 
 snaps = reg.get("snapshots", [])
 cur = fc["overall_dpp_win_prob"]
-prev = None
+prev = prev_date = None
 for s in reversed(snaps):
     if s["date"] < today.isoformat():
-        prev = s["forecasters"].get("Claude 模型", {}).get("p_dpp"); break
-chg = "" if prev is None else ("（與前次相同）" if abs(cur - prev) < 0.05 else f"（較前次 {cur - prev:+.1f} 個百分點）")
+        prev = s["forecasters"].get("Claude 模型", {}).get("p_dpp"); prev_date = s["date"]; break
+chg = "" if prev is None else (f"（與 {prev_date[5:].replace('-', '/')} 登記值相同）" if abs(cur - prev) < 0.05 else f"（較 {prev_date[5:].replace('-', '/')} 登記值 {cur - prev:+.1f} 個百分點）")
 L = fc.get("legislative", {})
 S = L.get("seats", {})
 lines = [f"📊 台灣選舉觀測站｜每日重點 {today:%m/%d}", "",

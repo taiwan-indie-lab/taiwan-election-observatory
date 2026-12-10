@@ -494,7 +494,7 @@ function renderByelection() {
         ${(s.candidates || []).length ? `<ul>${s.candidates.map(c => `<li>${pillP(PC[c.party] ? c.party : "IND")}<b>${esc(c.name)}</b>　<span class="rng">${ST[c.status] || esc(c.status || "")}</span>${c.background ? `<br><span class="rng">${esc(c.background)}</span>` : ""}${(c.points || []).length ? `<br>${c.points.map(esc).join("；")}` : ""}${srcLinks(c.sources)}</li>`).join("")}</ul>` : '<p class="hint">尚無提名或表態人選。</p>'}
         ${srcLinks(s.sources)}</div>`; }).join("")}</div>
     ${(B.strategy || []).length ? `<h5>各黨布局</h5><ul class="pol-notes">${B.strategy.map(x => `<li>${esc(x.text)}${srcLinks(x.sources)}</li>`).join("")}</ul>` : ""}
-    <div class="aibox"><b>AI 分析</b><p>補選通常投票率低、組織動員比重高，不能直接套用大選模型；表中「2026 縣市長」是兩天前的最新真實投票，最能反映選區當下氣氛，「2028 模型勝率」則是以全國民意推估的大選情境，兩者方向一致的選區較能預判，不一致的選區值得觀察。這 ${seats.length} 席的結果也會改變現有國會席次與 2028 前的朝野力量。</p></div>
+    <div class="aibox"><b>AI 分析</b><p>補選通常投票率低、組織動員比重高，不能直接套用大選模型；表中「2026 縣市長」是 2026 年 11 月 28 日的最新真實投票，最能反映選區當下氣氛，「2028 模型勝率」則是以全國民意推估的大選情境，兩者方向一致的選區較能預判，不一致的選區值得觀察。這 ${seats.length} 席的結果也會改變現有國會席次與 2028 前的朝野力量。</p></div>
     <p class="hint">名單與時程每天自動更新（截至 ${esc(B.as_of || "")}）。</p>`;
 }
 
