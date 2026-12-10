@@ -159,11 +159,6 @@
   },
   {
    "date": "2026-12-10",
-   "change": "鄭麗文 12/9 中常會表示持續努力藍白合作、以無私立場整合最強候選人；無正式協商，coalition 狀態與 unified_prob 不變",
-   "source": "https://www.cna.com.tw/news/aipl/202612090210.aspx"
-  },
-  {
-   "date": "2026-12-10",
    "change": "雲林縣長重新計票 12/9 止完成 318/638 所（49.84%），法院不公布得票；counties.json 不變",
    "source": "https://www.cna.com.tw/news/aipl/202612090298.aspx"
   }
