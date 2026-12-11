@@ -78,6 +78,25 @@
      "model": "gemini-3.5-flash"
     }
    }
+  },
+  {
+   "date": "2026-12-12",
+   "model_version": "v1.7",
+   "forecasters": {
+    "Claude 模型": {
+     "p_dpp": 62.8,
+     "dpp_two_party": 50.61,
+     "dpp_seats": 61.0,
+     "p_dpp_majority": 64.2
+    },
+    "Claude 判讀": {
+     "p_dpp": 62.8
+    },
+    "Gemini": {
+     "p_dpp": 62.0,
+     "model": "gemini（Antigravity 排程，可上網搜尋）"
+    }
+   }
   }
  ]
 }
