@@ -1331,14 +1331,14 @@
    "mayor2026": {
     "winner": "游淑貞",
     "party": "KMT",
-    "share": 37.66,
+    "share": 37.61,
     "opp": "張峻",
     "opp_party": "IND",
-    "opp_share": 37.45,
+    "opp_share": 37.46,
     "turnout": 64.26,
     "flip": false,
-    "pending": true,
-    "note": "僅差357票，對手申請驗票；藍營分裂"
+    "pending": false,
+    "note": "重新計票後差238票（原357票；花蓮地院2026-12-14公布），張峻表示將提選舉無效之訴；藍營分裂"
    },
    "council2026": {
     "total": 33,
