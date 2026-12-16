@@ -97,6 +97,25 @@
      "model": "gemini（Antigravity 排程，可上網搜尋）"
     }
    }
+  },
+  {
+   "date": "2026-12-17",
+   "model_version": "v1.7",
+   "forecasters": {
+    "Claude 模型": {
+     "p_dpp": 57.5,
+     "dpp_two_party": 50.07,
+     "dpp_seats": 59.0,
+     "p_dpp_majority": 59.3
+    },
+    "Claude 判讀": {
+     "p_dpp": 61.0
+    },
+    "Gemini": {
+     "p_dpp": 62.0,
+     "model": "Gemini（Antigravity 排程，搜尋摘要模式）"
+    }
+   }
   }
  ]
 }

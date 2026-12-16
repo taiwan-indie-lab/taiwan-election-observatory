@@ -2,6 +2,24 @@
   "_note": "民調原始紀錄。每筆需標註來源、執行單位、調查期間、樣本數、題型。數字為公開報導所載，未經原始報告覆核者標 verified=false。 executed_by＝實際執行調查的機構（用於套用民調機構評分）。",
   "approval": [
     {
+      "pollster": "TVBS 民調中心",
+      "field_start": "2026-12-08",
+      "field_end": "2026-12-14",
+      "n": 1006,
+      "method": "市話後四碼＋手機後五碼隨機抽樣雙底冊，人員電話訪問；依性別、年齡、地區、教育程度加權；全國 20 歲以上，95% 信心水準誤差 ±3.1%",
+      "metric": "賴清德滿意度（政治人物聲望調查）",
+      "value": 42.0,
+      "extra": {
+        "不滿意": 38.0
+      },
+      "verified": true,
+      "verified_on": "2026-12-17",
+      "executed_by": "TVBS",
+      "commissioned_by": "TVBS（自費）",
+      "url": "https://news.tvbs.com.tw/politics/4065954",
+      "_note": "九合一選後 13 位政治人物聲望調查；口徑是對總統個人的滿意度，不是 5 月那份的施政滿意度。三立 setn.com/news/1956605、風傳媒 storm.mg/article/11191450 數字一致"
+    },
+    {
       "pollster": "美麗島電子報 國政民調",
       "field_start": "2026-11-30",
       "field_end": "2026-12-02",
