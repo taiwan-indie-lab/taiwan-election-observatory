@@ -348,8 +348,8 @@ const sigRow = (name, v, w, core) => {
 };
 $("#signals").innerHTML = Object.keys(SN).map(k => sigRow(SN[k], F.signals[k], F.signals.weights[k])).join("") + sigRow("加權核心估計", F.signals.core_dpp_two_party, null, true)
   + `<p class="hint">刻度：40%（左，藍大優）— 50% — 60%（右，綠大優）。基本盤偏藍、其他訊號偏綠，彼此拉扯使核心估計落在勝負線附近，這正是 2028 難以預測的原因。學術訊號雜訊大（歷屆回測誤差標準差約 5 點），所以權重最低；它的推導見「學術分析」。</p>`;
-const CAT = { official: "官方", poll: "民調", media: "國內媒體", thinktank: "智庫／學術", foreign: "國外媒體" };
-$("#source-cards").innerHTML = D.sources.items.filter(s => ["thinktank", "foreign", "poll"].includes(s.category)).map(s => `<div class="card"><div class="k">${CAT[s.category]}</div><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a><p>${esc(s.stance)}</p></div>`).join("");
+const CAT = { official: "官方", poll: "民調", media: "國內媒體", thinktank: "智庫／學術", academic: "學術", foreign: "國外媒體" };
+$("#source-cards").innerHTML = D.sources.items.filter(s => ["thinktank", "academic", "foreign", "poll"].includes(s.category)).map(s => `<div class="card"><div class="k">${CAT[s.category]}</div><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a><p>${esc(s.stance)}</p></div>`).join("");
 $("#sources").innerHTML = D.sources.items.map(s => `<li>[${CAT[s.category]}] <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></li>`).join("");
 
 // ---------- AI ----------
