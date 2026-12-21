@@ -59,6 +59,7 @@
           <div id="hero-donut"></div>
         </div>
         <div class="kpis kpis4 span2" id="kpis"></div>
+        <div class="panel span2" id="trend"><h3>勝率走勢（每日）</h3><div id="why-change"></div><div id="trend-chart"></div></div>
         <div class="panel span2"><h3>勝負三關鍵</h3><div id="keys3"></div></div>
         <div class="panel span2" id="myarea"></div>
         <div class="panel span2" id="nextdate"></div>
@@ -172,6 +173,8 @@
       <div class="blocks">
         <div class="panel"><h3>藍營 2028 人選民調</h3><div id="kmt-chart"></div></div>
         <div class="panel"><h3>總統施政評價與對決</h3><div id="appr-list"></div></div>
+        <div class="panel span2"><h3>各機構滿意度趨勢：口徑差多少？</h3><div id="appr-chart"></div></div>
+        <div class="panel span2" id="poll-due"></div>
         <div class="panel span2" id="track"></div>
         <div class="span2" id="academic"><h3 class="blk-title">學術分析：政大選研中心 × 世新大學</h3><div class="kpis kpis4" id="acad-kpis"></div></div>
         <div class="panel"><h3>政黨認同趨勢（2016 → 2026.06）</h3><div id="acad-pid"></div></div>
@@ -184,7 +187,7 @@
 
     <!-- 08 AI -->
     <section class="chapter" id="ai" data-ch="AI 觀點">
-      <header class="ch-head"><span class="ch-no">08</span><div><h2>AI 觀點：Claude × Gemini</h2><p class="hint">兩個 AI 各自判讀同一批資料，再列出共識與分歧。</p></div></header>
+      <header class="ch-head"><span class="ch-no">08</span><div><h2>AI 觀點：Claude × <span id="ai2-name">第二意見 AI</span></h2><p class="hint">兩個 AI 各自判讀同一批資料，再列出共識與分歧。</p></div></header>
       <div class="blocks">
         <div class="panel ai" id="ai-claude"></div>
         <div class="panel ai" id="ai-gemini"></div>
@@ -217,7 +220,7 @@
       </div>
     </section>
     <nav class="foot county-links" aria-label="各縣市頁面">各縣市選舉頁：<a href="c/TPE.html">台北市</a> · <a href="c/NTPC.html">新北市</a> · <a href="c/KEE.html">基隆市</a> · <a href="c/TYN.html">桃園市</a> · <a href="c/YIL.html">宜蘭縣</a> · <a href="c/HSC.html">新竹市</a> · <a href="c/HSZ.html">新竹縣</a> · <a href="c/MIA.html">苗栗縣</a> · <a href="c/TXG.html">台中市</a> · <a href="c/CHA.html">彰化縣</a> · <a href="c/NAN.html">南投縣</a> · <a href="c/YUN.html">雲林縣</a> · <a href="c/CYI.html">嘉義市</a> · <a href="c/CYQ.html">嘉義縣</a> · <a href="c/TNN.html">台南市</a> · <a href="c/KHH.html">高雄市</a> · <a href="c/PIF.html">屏東縣</a> · <a href="c/HUA.html">花蓮縣</a> · <a href="c/TTT.html">台東縣</a> · <a href="c/PEN.html">澎湖縣</a> · <a href="c/KIN.html">金門縣</a> · <a href="c/LIE.html">連江縣</a><br><a href="#support">支持本站</a> · <a href="en.html">English summary</a> · <a href="privacy.html">隱私權政策</a> · <a href="sitemap.xml">網站地圖</a></nav>
-    <footer class="foot">資料：中選會、內政部、政大選研中心、各民調機構、媒體與智庫公開報導 · 分析：Claude（Anthropic）· 交叉驗證：Gemini（Google）</footer>
+    <footer class="foot">資料：中選會、內政部、政大選研中心、各民調機構、媒體與智庫公開報導 · 分析：Claude（Anthropic）· 交叉驗證：第二意見 AI（實際模型見「AI 觀點」）</footer>
   </main>
 </div>
 

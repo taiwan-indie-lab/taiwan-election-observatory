@@ -1,6 +1,8 @@
 (() => {
 const D = window.DATA;
 const C = D.counties.counties, F = D.forecast, P = D.polls, AI = D.ai_views;
+// 第二意見 AI 的名稱依實際蒐集模型（ai_views.gemini.model，來自蒐集檔 _meta.model）顯示，不寫死
+const AI2 = (() => { const m = String(AI?.gemini?.model || ""); return /gemini/i.test(m) ? "Gemini" : /claude|sonnet|opus|haiku/i.test(m) ? "Claude（第二意見）" : "第二意見 AI"; })();
 const byId = Object.fromEntries(C.map(c => [c.id, c]));
 const $ = s => document.querySelector(s);
 const DARK = document.documentElement.dataset.theme === "dark";
@@ -313,7 +315,7 @@ if (PT && PT.ratings) {
     <td>${r.winner_hit}</td><td>×${fmt(r.weight, 2)}</td></tr>`).join("")}
   ${last ? Object.entries(last.forecasters).map(([k, f]) => `<tr class="ai-row"><td><span class="pill" style="background:#8a8a8f">待評</span></td><td><b>${esc(k)}</b>${f.model ? ` <small>${esc(f.model)}</small>` : ""}</td><td colspan="2">2028 預測已登記</td><td colspan="4">賴清德勝率 ${fmt(f.p_dpp, 1)}%${f.dpp_two_party ? `；綠營二黨得票 ${fmt(f.dpp_two_party, 1)}%` : ""}${f.dpp_seats ? `；民進黨立委 ${f.dpp_seats} 席（過半機率 ${fmt(f.p_dpp_majority, 0)}%）` : ""}</td></tr>`).join("") : ""}
   </table></div></details>
-  <p class="hint"><b>評分方法：</b>誤差＝民調中「實際當選人 ÷（當選人＋第二名）」減實際同一比例（不含未表態），所以花蓮、金門、新竹市這類主要對手不是民進黨的縣市也能評分；系統性偏差只用民進黨在前兩名的縣市計算；樣本少的機構以貝氏收縮向全體平均靠攏（避免一筆民調定生死）；評等 A＜3、B＜4.5、C＜6、D≥6 點。<b>AI 也要被評分：</b>Claude 是在開票後才開始分析，對 2026 沒有選前預測，因此不自評 2026；Claude 模型、Claude 判讀與 Gemini 的 2028 預測自 ${RG?.snapshots?.[0]?.date || "—"} 起每週留存（共 ${RG?.snapshots?.length || 0} 筆，存於 GitHub 有時間戳記），開票後與民調機構同一套標準計分（勝負的 Brier 分數、得票誤差、席次誤差）。
+  <p class="hint"><b>評分方法：</b>誤差＝民調中「實際當選人 ÷（當選人＋第二名）」減實際同一比例（不含未表態），所以花蓮、金門、新竹市這類主要對手不是民進黨的縣市也能評分；系統性偏差只用民進黨在前兩名的縣市計算；樣本少的機構以貝氏收縮向全體平均靠攏（避免一筆民調定生死）；評等 A＜3、B＜4.5、C＜6、D≥6 點。<b>AI 也要被評分：</b>Claude 是在開票後才開始分析，對 2026 沒有選前預測，因此不自評 2026；Claude 模型、Claude 判讀與第二意見 AI（${esc(AI2)}）的 2028 預測自 ${RG?.snapshots?.[0]?.date || "—"} 起每週留存（共 ${RG?.snapshots?.length || 0} 筆，存於 GitHub 有時間戳記），開票後與民調機構同一套標準計分（勝負的 Brier 分數、得票誤差、席次誤差）。
   涵蓋縣市：${(PT.coverage || []).join("、")}。苗栗、雲林、嘉義縣、嘉義市、屏東、連江在選前六週沒有公開民調，因此未納入。限制：10 月的民調含真實選情變動，不全是機構誤差；只有 1 筆民調的機構評等不穩定。世新大學目前尚未發布 2028 調查，發布後會自動納入並依其評分加權。</p>`;
   const gcol = g => GC[g];
   window.Charts.rankBars($("#pt-rank"), {
@@ -334,10 +336,14 @@ const NC = { 蔣萬安: "#2547a8", 盧秀燕: "#5b7fd6", 韓國瑜: "#8ea6e3", �
 $("#kmt-chart").innerHTML = P.kmt_primary.map(p => `<div style="margin-bottom:14px"><div class="hint" style="margin:0 0 4px">${esc(p.pollster)}（${p.field_end}${p.n ? `，n=${p.n}` : ""}）</div>
   ${names.filter(n => p.results[n] != null).map(n => `<div class="cbar"><span>${n}</span><div class="track"><i style="width:${p.results[n] * 2}%;background:${NC[n]}"></i></div><span>${fmt(p.results[n], 1)}%</span></div>`).join("")}</div>`).join("")
   + `<p class="hint">題型、母體不同（ETtoday 僅泛藍選民），不可直接相比。</p>`;
-$("#appr-list").innerHTML = `<table><tr><th>機構</th><th>時間</th><th>指標</th><th>數值</th></tr>
-  ${P.approval.map(a => `<tr><td>${esc(a.pollster)}</td><td>${a.field_end}</td><td>${esc(a.metric)}</td><td>${fmt(a.value)}%</td></tr>`).join("")}
-  ${P.head_to_head.map(h => `<tr><td>${esc(h.pollster)}</td><td>${h.field_end}</td><td>${h.type}對決</td><td>${Object.entries(h.results).map(([k, v]) => `${k} ${v}`).join("、")}</td></tr>`).join("")}</table>
+const HE = F.signals.approval_house?.effects || {}, MTN = { governance: "施政", personal: "個人聲望" };
+$("#appr-list").innerHTML = `<div class="table-scroll"><table><tr><th>機構</th><th>時間</th><th>指標</th><th>數值</th><th>機構修正</th></tr>
+  ${P.approval.map(a => { const h = HE[a.pollster]; return `<tr><td>${esc(a.pollster)}</td><td>${a.field_end}</td><td>${esc(a.metric)}${a.metric_type ? `<br><small class="muted">題型：${MTN[a.metric_type] || esc(a.metric_type)}</small>` : ""}</td><td>${fmt(a.value)}%</td><td>${h?.reference ? "基準" : h ? `${h.offset >= 0 ? "+" : ""}${fmt(h.offset)} → ${fmt(a.value + h.offset)}%` : "—"}</td></tr>`; }).join("")}
+  ${P.head_to_head.map(h => `<tr><td>${esc(h.pollster)}</td><td>${h.field_end}</td><td>${h.type}對決</td><td>${Object.entries(h.results).map(([k, v]) => `${k} ${v}`).join("、")}</td></tr>`).join("")}</table></div>
   ${P.head_to_head.some(h => h.field_end >= "2026-11-28") ? "" : `<p class="hint">⚠ 九合一選後尚無新的 2028 對決民調（最新一筆調查結束於 ${esc(P.head_to_head.map(h => h.field_end).sort().pop() || "—")}，模型中對決民調實際權重僅 ${Math.round((F.signals.weights.poll || 0) * 100)}%）；首批選後民調出爐後模型會明顯更新。</p>`}`;
+
+{ const ad = F.signals.approval_detail || [];
+  $("#appr-list").insertAdjacentHTML("beforeend", `<p class="hint">執政評價訊號＝近 90 天各機構最新一筆，先換到基準機構（${esc(F.signals.approval_house?.reference || "—")}）的口徑再加權平均：<b>${fmt(F.signals.approval_avg)}%</b>（未修正 ${fmt(F.signals.approval_avg_unadjusted)}%）。機構修正＝與基準機構同月份配對的平均差距，配對越少收縮越多。${ad.map(a => `${esc(a.pollster)} ${fmt(a.value)}→${fmt(a.adjusted)}%（權重 ${fmt(a.weight, 2)}）`).join("；")}。</p>`); }
 
 // ---------- signals ----------
 const SN = { fund: "結構基本盤", poll: "對決民調", appr: "執政評價", local: "2026 地方選舉", acad: "學術：政大政黨認同" };
@@ -362,7 +368,8 @@ function aiCard(v, who) {
     ${v.updated ? `<p class="hint" style="margin-top:10px">更新：${esc(v.updated)}</p>` : ""}`;
 }
 $("#ai-claude").innerHTML = aiCard(AI.claude, "Claude");
-$("#ai-gemini").innerHTML = aiCard(AI.gemini, "Gemini");
+$("#ai-gemini").innerHTML = aiCard(AI.gemini, AI2);
+{ const n = $("#ai2-name"); if (n) n.textContent = AI2; }
 if (AI.gemini.status === "pending") $("#ai-gemini").classList.add("pending");
 $("#ai-consensus").innerHTML = AI.consensus
   ? `<h3>雙 AI 共識與分歧</h3><p>${esc(AI.consensus.summary)}</p>${(AI.consensus.disagreements || []).map(d => `<p class="hint">分歧：${esc(d)}</p>`).join("")}`
@@ -476,6 +483,62 @@ function renderPolicy() {
     <p class="hint">${esc(L.redistricting?.status || "")}${L.party_timelines ? " 提名時程：" + Object.entries(L.party_timelines).map(([k, v]) => `${PN[k] || k} ${v}`).map(esc).join("；") : ""}　名單每天自動更新（截至 ${esc(L.as_of || "")}）。</p>`;
 }
 
+// ---------- 勝率走勢＋今天為什麼變 ----------
+function renderTrend() {
+  const H = (D.forecast_history?.entries || []).filter(e => e.p_dpp != null);
+  const host = $("#trend-chart"); if (!host) return;
+  if (H.length >= 2) {
+    const vchg = H.filter((e, i) => i && e.model_version !== H[i - 1].model_version).map(e => `${e.date.slice(5)} 起 ${esc(e.model_version)}`);
+    CH.lines(host, { xs: H.map(e => e.date.slice(5)), min: 40, max: 80, labelEvery: Math.ceil(H.length / 8), series: [
+      { name: "模型", color: PC.DPP, values: H.map(e => e.p_dpp) },
+      { name: "Claude 判讀", color: "#c98a12", values: H.map(e => e.claude_judgment ?? null) },
+      { name: AI2, color: "#8a5cc2", values: H.map(e => e.second_ai?.p ?? null) },
+      { name: "國會過半", color: "#8a8a8f", values: H.map(e => e.p_dpp_majority ?? null) } ],
+      note: `賴清德連任機率與民進黨國會過半機率，每天一筆（資料：data/forecast_history.json）。${vchg.length ? `模型版本更新：${vchg.join("、")}；更新當天的跳動來自方法改變，不是民意變化。` : ""}` });
+  } else host.innerHTML = '<p class="hint">走勢資料累積中。</p>';
+  const ch = F.change, w = $("#why-change"); if (!w) return;
+  if (!ch) { w.innerHTML = ""; return; }
+  const parts = (ch.parts || []).filter(p => Math.abs(p.delta_p) >= 0.1).sort((a, b) => Math.abs(b.delta_p) - Math.abs(a.delta_p));
+  const sgn = v => `${v > 0 ? "+" : ""}${fmt(v, 1)}`;
+  w.innerHTML = Math.abs(ch.delta) < 0.05 && !parts.length
+    ? `<p class="hint">和 ${esc(ch.vs)} 相比持平（${fmt(ch.now, 1)}%）。</p>`
+    : `<p><b>今天為什麼變：</b>和 ${esc(ch.vs)} 相比 ${sgn(ch.delta)} 點（${fmt(ch.prev, 1)}% → ${fmt(ch.now, 1)}%）。${parts.map(p => `${SN[p.key] || p.key} ${sgn(p.delta_p)}（${fmt(p.signal_prev, 1) === fmt(p.signal_now, 1) ? "數值不變、權重隨時間變動" : `訊號 ${fmt(p.signal_prev, 1)}→${fmt(p.signal_now, 1)}`}）`).join("；")}${Math.abs(ch.other) >= 0.1 ? `；其他（候選人與情境機率、交互作用）${sgn(ch.other)}` : ""}。</p><p class="hint">${esc(ch._note)}</p>`;
+}
+
+// ---------- 各機構滿意度趨勢（時間軸，同機構同題型連線；空心點＝換到基準機構口徑後） ----------
+function renderApprChart() {
+  const host = $("#appr-chart"); if (!host) return;
+  const rows = P.approval.slice().sort((a, b) => a.field_end.localeCompare(b.field_end));
+  if (!rows.length) return;
+  const t = s => Date.parse(s.slice(0, 10)), t0 = t(rows[0].field_end) - 864e6, t1 = t(rows.at(-1).field_end) + 864e6;
+  const W = 640, Hh = 260, L = 40, R = 150, T = 14, B = 30, lo = 30, hi = 60;
+  const X = s => L + (t(s) - t0) / (t1 - t0) * (W - L - R), Y = v => T + (1 - (v - lo) / (hi - lo)) * (Hh - T - B);
+  const pal = ["#2547a8", "#c0392b", "#2e8b2e", "#8a5cc2", "#c98a12", "#16a5a5"];
+  const groups = {}; rows.forEach(a => (groups[`${a.pollster}｜${MTN[a.metric_type] || "施政"}`] ||= []).push(a));
+  const keys = Object.keys(groups), col = k => pal[keys.indexOf(k) % pal.length];
+  const months = []; { const d = new Date(t0); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + 1); for (; d.getTime() <= t1; d.setUTCMonth(d.getUTCMonth() + 1)) months.push(d.toISOString().slice(0, 10)); }
+  const ends = keys.map(k => ({ k, y: Y(groups[k].at(-1).value) })).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 13) ends[i].y = ends[i - 1].y + 13;
+  const endY = Object.fromEntries(ends.map(e => [e.k, e.y]));
+  host.innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" class="chart" role="img" aria-label="各機構滿意度趨勢">
+    ${[30, 40, 50, 60].map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" class="${v === 50 ? "mid" : "grid"}"/><text x="${L - 6}" y="${Y(v) + 4}" class="tick end">${v}</text>`).join("")}
+    ${months.map(s => `<text x="${X(s)}" y="${Hh - B + 16}" class="tick">${+s.slice(5, 7)}月</text>`).join("")}
+    ${keys.map(k => { const g = groups[k], h = HE[g[0].pollster], off = h && !h.reference ? h.offset : 0;
+      return `<path d="${g.map((a, i) => `${i ? "L" : "M"}${X(a.field_end).toFixed(1)},${Y(a.value).toFixed(1)}`).join("")}" fill="none" stroke="${col(k)}" stroke-width="2"/>`
+        + g.map(a => `<circle cx="${X(a.field_end).toFixed(1)}" cy="${Y(a.value).toFixed(1)}" r="3.5" fill="${col(k)}"><title>${esc(a.pollster)} ${a.field_end}：${fmt(a.value)}%</title></circle>`
+          + (off ? `<circle cx="${X(a.field_end).toFixed(1)}" cy="${Y(a.value + off).toFixed(1)}" r="3.5" fill="none" stroke="${col(k)}" stroke-dasharray="2 1.5"><title>換到基準口徑：${fmt(a.value + off)}%</title></circle>` : "")).join("")
+        + `<text x="${W - R + 8}" y="${endY[k] + 4}" class="pl" fill="${col(k)}">${esc(k.replace("電子報 國政民調", "").replace(" 民調中心", "").replace(/（[^）]*）/g, ""))} ${fmt(g.at(-1).value, 1)}</text>`; }).join("")}
+  </svg><p class="hint">實心點是各機構公布的數字，同機構、同題型連成一條線；空心點是扣除機構落差、換到基準機構（${esc(F.signals.approval_house?.reference || "—")}）口徑後的值，模型用的是空心點。看同一條線的升降，比比較不同機構的高低可靠。</p>`;
+}
+
+// ---------- 定期民調逾期提醒 ----------
+function renderPollDue() {
+  const host = $("#poll-due"), S = D.poll_calendar?.status; if (!host || !S) return;
+  host.innerHTML = `<h3>定期民調追蹤</h3><div class="table-scroll"><table><tr><th>系列</th><th>發布習慣</th><th>最近收錄</th><th>預計下次</th><th>狀態</th></tr>
+    ${S.items.map(r => `<tr><td>${esc(r.name)}</td><td style="white-space:normal">${esc(r.habit)}</td><td>${esc(r.last || "—")}</td><td>${esc(r.due || "—")}</td><td>${r.overdue ? `<b style="color:#c0392b">${esc(r.note || "逾期未收錄")}</b>` : "正常"}</td></tr>`).join("")}</table></div>
+    <p class="hint">依各系列過去的發布週期推算；逾期代表可能漏收或該機構延後發布，每日任務會優先查證（截至 ${esc(S.as_of)}）。</p>`;
+}
+
 // ---------- 2027 立委補選 ----------
 function renderByelection() {
   const host = $("#byelection"), B = D.policies?.byelection2027; if (!host || !B) return;
@@ -483,6 +546,7 @@ function renderByelection() {
   const cid = n => (C.find(c => c.name === String(n).replace("臺", "台")) || {}).id;
   const ST = { nominee: "正式提名", declared: "表態參選", reported: "媒體報導" };
   const seats = B.seats || [];
+  const BY = F.byelection2027, BF = Object.fromEntries((BY?.seats || []).map(r => [r.key, r]));
   host.innerHTML = `<h3>2027 立委補選：${seats.length} 席出缺</h3>
     <p class="hint">${esc(B.timing?.text || "")}${srcLinks(B.timing?.sources).replace("<div", "<span").replace("</div>", "</span>")}</p>
     <div class="pol-grid">${seats.map(s => { const k = `${cid(s.county)}-${s.no}`, d = LD[k], m = D.legis_2026mayor?.districts?.[k];
@@ -490,16 +554,18 @@ function renderByelection() {
         <div class="pol-share">原任：${pillP(PC[s.outgoing_party] ? s.outgoing_party : "IND")}${esc(s.outgoing)}（${esc(s.reason || "")}）</div>
         <table class="bytab"><tr><td>2024 立委（綠營二黨）</td><td>${d ? fmt(d.d2p, 1) + "%" : "—"}</td></tr>
           <tr><td>2026 縣市長 綠／藍</td><td>${m ? `${fmt(m.DPP, 1)}／${fmt(m.KMT, 1)}` : "—"}</td></tr>
-          <tr><td>2028 模型：綠營勝率</td><td>${d ? fmt(d.dpp_win_prob, 0) + "%" : "—"}</td></tr></table>
+          <tr><td>2028 模型：綠營勝率</td><td>${d ? fmt(d.dpp_win_prob, 0) + "%" : "—"}</td></tr>
+          <tr><td><b>3/13 補選估計：綠營勝率</b></td><td><b>${BF[k]?.dpp_win_prob != null ? fmt(BF[k].dpp_win_prob, 0) + "%" : "—"}</b>${BF[k]?.dpp_two_party != null ? `<br><small class="muted">二黨 ${fmt(BF[k].dpp_two_party, 1)}%</small>` : ""}</td></tr></table>
         ${(s.candidates || []).length ? `<ul>${s.candidates.map(c => `<li>${pillP(PC[c.party] ? c.party : "IND")}<b>${esc(c.name)}</b>　<span class="rng">${ST[c.status] || esc(c.status || "")}</span>${c.background ? `<br><span class="rng">${esc(c.background)}</span>` : ""}${(c.points || []).length ? `<br>${c.points.map(esc).join("；")}` : ""}${srcLinks(c.sources)}</li>`).join("")}</ul>` : '<p class="hint">尚無提名或表態人選。</p>'}
         ${srcLinks(s.sources)}</div>`; }).join("")}</div>
     ${(B.strategy || []).length ? `<h5>各黨布局</h5><ul class="pol-notes">${B.strategy.map(x => `<li>${esc(x.text)}${srcLinks(x.sources)}</li>`).join("")}</ul>` : ""}
+    ${BY ? `<p class="hint"><b>補選估計怎麼算：</b>綠營二黨得票＝2024 立委（扣除現任優勢 ${fmt(BY.assumptions.incumbency, 0)} 點，補選是開放席次）× ${fmt(BY.assumptions.w_legis2024 * 100, 0)}% ＋ 2026 縣市長在該選區的得票 × ${fmt(BY.assumptions.w_mayor2026 * 100, 0)}%；補選投票率低、變數大，誤差標準差取 ${fmt(BY.assumptions.sd, 0)} 點。尚未納入候選人個人因素；每天的估計會存進預測登記簿，開票後回測。${(BY.seats || []).filter(r => r.note).map(r => `${esc(r.county)}：${esc(r.note)}。`).join("")}</p>` : ""}
     <div class="aibox"><b>AI 分析</b><p>補選通常投票率低、組織動員比重高，不能直接套用大選模型；表中「2026 縣市長」是 2026 年 11 月 28 日的最新真實投票，最能反映選區當下氣氛，「2028 模型勝率」則是以全國民意推估的大選情境，兩者方向一致的選區較能預判，不一致的選區值得觀察。這 ${seats.length} 席的結果也會改變現有國會席次與 2028 前的朝野力量。</p></div>
     <p class="hint">名單與時程每天自動更新（截至 ${esc(B.as_of || "")}）。</p>`;
 }
 
 // ---------- 候選人動態 ----------
-const STATUS = { potential: ["可能人選", "#8a8a8f"], declared: ["表態參選", "#b4572b"], primary: ["初選中", "#c98a12"], nominee: ["正式提名", "#2e7d5b"], withdrawn: ["退出／不選", "#b0b0b5"] };
+const STATUS = { potential: ["可能人選", "#8a8a8f"], declared: ["表態參選", "#b4572b"], primary: ["初選中", "#c98a12"], nominee: ["正式提名", "#2e7d5b"], withdrawn: ["退出／不選", "#b0b0b5"], placeholder: ["備用（未啟用）", "#b0b0b5"] };
 function renderCandidates() {
   const CJ = D.candidates; if (!CJ) return;
   const share = {}; F.matchups.forEach(m => { share[m.opp] = (share[m.opp] || 0) + m.likelihood; });
@@ -507,7 +573,7 @@ function renderCandidates() {
     ${p.candidates.map(c => { const [sl, sc] = STATUS[c.status] || [c.status, "#888"]; const pr = k === "KMT" ? share[c.name] : null;
       return `<div class="cand ${c.status === "withdrawn" ? "out" : ""}"><div class="cn">${esc(c.name)}<span class="st" style="border-color:${sc};color:${sc}">${sl}</span></div>
         ${pr != null ? `<div class="cbar2"><i style="width:${pr * 100}%;background:${PC[k]}"></i></div><div class="hint" style="margin:2px 0 4px">成為在野主要對手的機率 ${fmt(pr * 100, 0)}%</div>` : ""}
-        <div class="hint" style="margin:0">${esc(c.note)}</div></div>`; }).join("")}
+        <div class="hint" style="margin:0">${esc(c.note)}</div>${c.status === "placeholder" && F.tpp_placeholder_check?.name === c.name ? `<div class="hint" style="margin:4px 0 0">敏感度：若三腳督改由此代表，綜合勝率 ${fmt(F.tpp_placeholder_check.overall, 1)}%（目前 ${fmt(F.overall_dpp_win_prob, 1)}%）。</div>` : ""}</div>`; }).join("")}
     ${p.nomination_method ? `<p class="hint">提名方式：${esc(p.nomination_method)}</p>` : ""}</div>`).join("")
     + `<div class="cand-col"><h4>🤝 ${esc(CJ.coalition.label)}</h4><div class="cand"><div class="cn">狀態<span class="st">${esc(CJ.coalition.status)}</span></div>
       <div class="cbar2"><i style="width:${CJ.coalition.unified_prob * 100}%;background:${PC.KMT}"></i></div><div class="hint" style="margin:2px 0 4px">整合成功機率 ${fmt(CJ.coalition.unified_prob * 100, 0)}%</div>
@@ -1312,7 +1378,7 @@ function renderSupport() {
 
 
 renderMatchups(); renderTabs(); renderMap(); whatif();
-selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble(); renderLevels(); renderCandidates(); renderLegis(); renderAcademic(); renderLegisMap(); renderKeys3(); renderMyArea(); renderBacktest(); renderOpenData(); renderNextDate(); renderSupport();
+selCounty = "TXG"; renderMap(); renderDetail(); renderRegions(); renderStructure(); renderVoters(); renderCharts(); renderBubble(); renderLevels(); renderCandidates(); renderLegis(); renderAcademic(); renderLegisMap(); renderKeys3(); renderMyArea(); renderBacktest(); renderOpenData(); renderNextDate(); renderSupport(); renderTrend(); renderApprChart(); renderPollDue();
 // 大型細節資料（各區得票、議員選區、原住民、政黨票）背景載入後再畫
 loadScript("data-detail.js", () => { Object.assign(D, window.DATA_DETAIL || {}); DS = D.districts?.county || {}; renderDistrict(); renderDistrictTable(); renderCouncilMap(); renderIndigenous(); renderPartyList(); renderPolicy(); renderByelection(); renderMyArea(); });
 })();
