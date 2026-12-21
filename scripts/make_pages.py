@@ -24,7 +24,7 @@ def page(title, desc, body, path, lang="zh-Hant-TW", img=True):
 
 
 ROM = {"賴清德": "Lai Ching-te", "蔣萬安": "Chiang Wan-an", "盧秀燕": "Lu Shiow-yen", "韓國瑜": "Han Kuo-yu", "鄭麗文": "Cheng Li-wun",
-       "黃國昌": "Huang Kuo-chang", "柯文哲": "Ko Wen-je", "侯友宜": "Hou Yu-ih", "朱立倫": "Eric Chu"}
+       "黃國昌": "Huang Kuo-chang", "柯文哲": "Ko Wen-je", "侯友宜": "Hou Yu-ih", "朱立倫": "Eric Chu", "民眾黨人選（未定）": "TPP nominee (TBD)"}
 
 
 def en_label(m):

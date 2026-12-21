@@ -57,7 +57,7 @@ def run(D, sc, matchups, national_core, T, P24, n_sims=20000, seed=2028):
         dn = national_core - m["opp_effect"] + e
         three = m["type"] == "三腳督"
         if three:
-            tpp_p = max(3.0, rng.gauss(m.get("tpp_share", 15), sc["tpp_sd"]))
+            tpp_p = max(3.0, rng.gauss(m.get("tpp_share", 15), m.get("tpp_sd") or sc["tpp_sd"]))
             x = max(0.0, tpp_p * (100 + A) / 100 - A)
             dv = dn - x * fd; kv = (100 - dn) - x * (1 - fd); tv = A + x
             pres_dpp = dv > kv and dv > tv
