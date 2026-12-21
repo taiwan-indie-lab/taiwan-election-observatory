@@ -32,7 +32,7 @@
   "analyses":  [{"source":"","category":"thinktank|foreign|media|academic","title":"","stance":"","url":""}],
   "gemini_view": {"probability_dpp":0.0,"headline":"","points":[{"title":"","body":""}],"key_uncertainties":[""]},
   "reply_to_claude": "對 Claude 回饋的回應（同意／反駁與理由）",
-  "_meta": {"collected":"","since":"","mode":"antigravity 或 api"}
+  "_meta": {"collected":"","since":"","mode":"antigravity 或 api","model":"實際執行的模型名稱（網站照此顯示第二意見 AI 的名稱）"}
 }
 ```
 
@@ -42,6 +42,7 @@
 3. Gemini 的判讀如果有事實或邏輯錯誤，寫進 `data/ai_views.json` 的 `consensus.disagreements`，並在回饋中指出。
 4. 兩邊勝率差距 ≥10 個百分點時標示「分歧」。
 5. 投票日前 10 天（民調封關期）停止更新民調區塊。
+6. 獨立性：claude_to_gemini.md 不寫 Claude 的勝率或判讀，只寫查證結果與待查項目；第二意見 AI 先獨立給數字，才有交叉驗證的意義。
 
 ## 候選人與提名（data/candidates.json）
 - 模型由登錄檔**自動產生對決情境**：每黨可能人選依 prior 正規化；某黨出現 nominee（正式提名）後，同黨其他人自動歸零；藍白合依 coalition.status / unified_prob 決定「藍白合」與「三腳督」情境的比重。
