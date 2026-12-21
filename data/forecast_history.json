@@ -1,0 +1,504 @@
+{
+ "_note": "每日勝率走勢：data/forecast_history.json 每天一筆（模型、Claude 判讀、第二意見 AI、國會過半、各訊號）。",
+ "entries": [
+  {
+   "date": "2026-11-29",
+   "model_version": "v1.6",
+   "p_dpp": 64.5,
+   "core": 50.55,
+   "signals": {
+    "fund": 47.94,
+    "poll": 52.47,
+    "appr": 49.9,
+    "local": 51.01,
+    "acad": 58.75
+   },
+   "weights": {
+    "fund": 0.369,
+    "poll": 0.041,
+    "appr": 0.263,
+    "local": 0.211,
+    "acad": 0.117
+   },
+   "approval_avg": null,
+   "p_dpp_majority": 64.2,
+   "dpp_seats": 61.0,
+   "claude_judgment": 64.5,
+   "second_ai": {
+    "p": 64.2,
+    "model": "gemini-3.5-flash"
+   }
+  },
+  {
+   "date": "2026-12-02",
+   "model_version": "v1.6",
+   "p_dpp": 66.5,
+   "core": 50.78,
+   "signals": {},
+   "weights": {},
+   "approval_avg": null,
+   "p_dpp_majority": 66.5,
+   "dpp_seats": 61.0,
+   "claude_judgment": 66.5,
+   "second_ai": {
+    "p": 62.0,
+    "model": "gemini-3.5-flash"
+   },
+   "source": "forecast_registry"
+  },
+  {
+   "date": "2026-12-04",
+   "model_version": "v1.6",
+   "p_dpp": 64.9,
+   "core": 50.59,
+   "signals": {},
+   "weights": {},
+   "approval_avg": null,
+   "p_dpp_majority": 64.0,
+   "dpp_seats": 61.0,
+   "claude_judgment": 64.9,
+   "second_ai": {
+    "p": 60.0,
+    "model": "gemini-3.1-flash-lite"
+   },
+   "source": "forecast_registry"
+  },
+  {
+   "date": "2026-12-05",
+   "model_version": "v1.6",
+   "p_dpp": 64.5,
+   "core": 50.55,
+   "signals": {},
+   "weights": {},
+   "approval_avg": null,
+   "p_dpp_majority": 64.2,
+   "dpp_seats": 61.0,
+   "claude_judgment": 64.5,
+   "second_ai": {
+    "p": 63.5,
+    "model": "gemini-3.5-flash"
+   },
+   "source": "forecast_registry"
+  },
+  {
+   "date": "2026-12-06",
+   "model_version": "v1.6",
+   "p_dpp": 64.4,
+   "core": 50.54,
+   "signals": {
+    "fund": 47.94,
+    "poll": 52.47,
+    "appr": 49.9,
+    "local": 51.01,
+    "acad": 58.75
+   },
+   "weights": {
+    "fund": 0.371,
+    "poll": 0.034,
+    "appr": 0.265,
+    "local": 0.212,
+    "acad": 0.118
+   },
+   "approval_avg": null,
+   "p_dpp_majority": 63.7,
+   "dpp_seats": 61.0,
+   "claude_judgment": 64.5,
+   "second_ai": {
+    "p": 64.2,
+    "model": "gemini-3.5-flash"
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "model_version": "v1.7",
+   "p_dpp": 62.9,
+   "core": 50.61,
+   "signals": {
+    "fund": 47.94,
+    "poll": 52.77,
+    "appr": 50.12,
+    "local": 51.01,
+    "acad": 58.75
+   },
+   "weights": {
+    "fund": 0.371,
+    "poll": 0.035,
+    "appr": 0.265,
+    "local": 0.212,
+    "acad": 0.118
+   },
+   "approval_avg": 50.35,
+   "p_dpp_majority": 64.2,
+   "dpp_seats": 61.0,
+   "claude_judgment": 64.4,
+   "second_ai": {
+    "p": 62.0,
+    "model": "gemini（Antigravity 排程，可上網搜尋）"
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "model_version": "v1.7",
+   "p_dpp": 62.9,
+   "core": 50.61,
+   "signals": {
+    "fund": 47.94,
+    "poll": 52.77,
+    "appr": 50.12,
+    "local": 51.01,
+    "acad": 58.75
+   },
+   "weights": {
+    "fund": 0.371,
+    "poll": 0.035,
+    "appr": 0.265,
+    "local": 0.212,
+    "acad": 0.118
+   },
+   "approval_avg": 50.34,
+   "p_dpp_majority": 64.2,
+   "dpp_seats": 61.0,
+   "claude_judgment": 62.9,
+   "second_ai": {
+    "p": 62.0,
+    "model": "gemini（Antigravity 排程，可上網搜尋）"
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "model_version": "v1.7",
+   "p_dpp": 62.9,
+   "core": 50.61,
+   "signals": {
+    "fund": 47.94,
+    "poll": 52.77,
+    "appr": 50.12,
+    "local": 51.01,
+    "acad": 58.75
+   },
+   "weights": {
+    "fund": 0.371,
+    "poll": 0.034,
+    "appr": 0.265,
+    "local": 0.212,
+    "acad": 0.118
+   },
+   "approval_avg": 50.35,
+   "p_dpp_majority": 64.2,
+   "dpp_seats": 61.0,
+   "claude_judgment": 62.9,
+   "second_ai": {
+    "p": 62.0,
+    "model": "gemini（Antigravity 排程，可上網搜尋）"
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "model_version": "v1.7",
+   "p_dpp": 62.8,
+   "core": 50.61,
+   "signals": {
+    "fund": 47.94,
+    "poll": 52.77,
+    "appr": 50.12,
+    "local": 51.01,
+    "acad": 58.75
+   },
+   "weights": {
+    "fund": 0.371,
+    "poll": 0.034,
+    "appr": 0.265,
+    "local": 0.212,
+    "acad": 0.118
+   },
+   "approval_avg": 50.34,
+   "p_dpp_majority": 64.2,
+   "dpp_seats": 61.0,
+   "claude_judgment": 62.8,
+   "second_ai": {
+    "p": 62.0,
+    "model": "gemini（Antigravity 排程，可上網搜尋）"
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "model_version": "v1.7",
+   "p_dpp": 62.8,
+   "core": 50.61,
+   "signals": {
+    "fund": 47.94,
+    "poll": 52.77,
+    "appr": 50.12,
+    "local": 51.01,
+    "acad": 58.75
+   },
+   "weights": {
+    "fund": 0.371,
+    "poll": 0.034,
+    "appr": 0.265,
+    "local": 0.212,
+    "acad": 0.118
+   },
+   "approval_avg": 50.35,
+   "p_dpp_majority": 64.2,
+   "dpp_seats": 61.0,
+   "claude_judgment": 62.8,
+   "second_ai": {
+    "p": 62.0,
+    "model": "gemini（Antigravity 排程，可上網搜尋）"
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "model_version": "v1.7",
+   "p_dpp": 62.8,
+   "core": 50.61,
+   "signals": {
+    "fund": 47.94,
+    "poll": 52.77,
+    "appr": 50.12,
+    "local": 51.01,
+    "acad": 58.75
+   },
+   "weights": {
+    "fund": 0.371,
+    "poll": 0.034,
+    "appr": 0.265,
+    "local": 0.212,
+    "acad": 0.118
+   },
+   "approval_avg": 50.35,
+   "p_dpp_majority": 64.3,
+   "dpp_seats": 61.0,
+   "claude_judgment": 62.8,
+   "second_ai": {
+    "p": 62.0,
+    "model": "gemini（Antigravity 排程，可上網搜尋）"
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "model_version": "v1.7",
+   "p_dpp": 62.8,
+   "core": 50.61,
+   "signals": {
+    "fund": 47.94,
+    "poll": 52.77,
+    "appr": 50.12,
+    "local": 51.01,
+    "acad": 58.75
+   },
+   "weights": {
+    "fund": 0.371,
+    "poll": 0.034,
+    "appr": 0.265,
+    "local": 0.212,
+    "acad": 0.118
+   },
+   "approval_avg": 50.34,
+   "p_dpp_majority": 64.3,
+   "dpp_seats": 61.0,
+   "claude_judgment": 62.8,
+   "second_ai": {
+    "p": 62.5,
+    "model": "gemini-3.5-flash（API 備援，僅獨立判讀，無搜尋）"
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "model_version": "v1.7",
+   "p_dpp": 62.8,
+   "core": 50.6,
+   "signals": {
+    "fund": 47.94,
+    "poll": 52.77,
+    "appr": 50.12,
+    "local": 51.01,
+    "acad": 58.75
+   },
+   "weights": {
+    "fund": 0.371,
+    "poll": 0.033,
+    "appr": 0.265,
+    "local": 0.212,
+    "acad": 0.118
+   },
+   "approval_avg": 50.34,
+   "p_dpp_majority": 64.3,
+   "dpp_seats": 61.0,
+   "claude_judgment": 62.8,
+   "second_ai": {
+    "p": 62.0,
+    "model": "Gemini（Antigravity 排程，搜尋摘要模式）"
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "model_version": "v1.7",
+   "p_dpp": 62.8,
+   "core": 50.6,
+   "signals": {
+    "fund": 47.94,
+    "poll": 52.77,
+    "appr": 50.12,
+    "local": 51.01,
+    "acad": 58.75
+   },
+   "weights": {
+    "fund": 0.371,
+    "poll": 0.033,
+    "appr": 0.265,
+    "local": 0.212,
+    "acad": 0.118
+   },
+   "approval_avg": 50.35,
+   "p_dpp_majority": 64.3,
+   "dpp_seats": 61.0,
+   "claude_judgment": 62.8,
+   "second_ai": {
+    "p": 62.0,
+    "model": "Gemini（Antigravity 排程，搜尋摘要模式）"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "model_version": "v1.7",
+   "p_dpp": 57.5,
+   "core": 50.07,
+   "signals": {
+    "fund": 47.94,
+    "poll": 52.77,
+    "appr": 48.1,
+    "local": 51.01,
+    "acad": 58.75
+   },
+   "weights": {
+    "fund": 0.371,
+    "poll": 0.033,
+    "appr": 0.265,
+    "local": 0.212,
+    "acad": 0.118
+   },
+   "approval_avg": 44.56,
+   "p_dpp_majority": 59.3,
+   "dpp_seats": 59.0,
+   "claude_judgment": 61.0,
+   "second_ai": {
+    "p": 62.0,
+    "model": "Gemini（Antigravity 排程，搜尋摘要模式）"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "model_version": "v1.7",
+   "p_dpp": 57.5,
+   "core": 50.07,
+   "signals": {
+    "fund": 47.94,
+    "poll": 52.77,
+    "appr": 48.1,
+    "local": 51.01,
+    "acad": 58.75
+   },
+   "weights": {
+    "fund": 0.372,
+    "poll": 0.033,
+    "appr": 0.265,
+    "local": 0.212,
+    "acad": 0.118
+   },
+   "approval_avg": 44.56,
+   "p_dpp_majority": 59.3,
+   "dpp_seats": 59.0,
+   "claude_judgment": 61.0,
+   "second_ai": {
+    "p": 61.0,
+    "model": "Gemini（Antigravity 排程，搜尋摘要模式）"
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "model_version": "v1.7",
+   "p_dpp": 57.5,
+   "core": 50.07,
+   "signals": {
+    "fund": 47.94,
+    "poll": 52.77,
+    "appr": 48.1,
+    "local": 51.01,
+    "acad": 58.75
+   },
+   "weights": {
+    "fund": 0.372,
+    "poll": 0.033,
+    "appr": 0.265,
+    "local": 0.212,
+    "acad": 0.118
+   },
+   "approval_avg": 44.56,
+   "p_dpp_majority": 59.4,
+   "dpp_seats": 59.0,
+   "claude_judgment": 61.0,
+   "second_ai": {
+    "p": 61.0,
+    "model": "Gemini（Antigravity 排程，搜尋摘要模式）"
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "model_version": "v1.7",
+   "p_dpp": 57.5,
+   "core": 50.07,
+   "signals": {
+    "fund": 47.94,
+    "poll": 52.77,
+    "appr": 48.1,
+    "local": 51.01,
+    "acad": 58.75
+   },
+   "weights": {
+    "fund": 0.372,
+    "poll": 0.033,
+    "appr": 0.265,
+    "local": 0.212,
+    "acad": 0.118
+   },
+   "approval_avg": 44.56,
+   "p_dpp_majority": 59.5,
+   "dpp_seats": 59.0,
+   "claude_judgment": 61.0,
+   "second_ai": {
+    "p": 61.0,
+    "model": "Gemini（Antigravity 排程，搜尋摘要模式）"
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "model_version": "v1.7",
+   "p_dpp": 57.5,
+   "core": 50.06,
+   "signals": {
+    "fund": 47.94,
+    "poll": 52.77,
+    "appr": 48.1,
+    "local": 51.01,
+    "acad": 58.75
+   },
+   "weights": {
+    "fund": 0.372,
+    "poll": 0.032,
+    "appr": 0.266,
+    "local": 0.212,
+    "acad": 0.118
+   },
+   "approval_avg": 44.56,
+   "p_dpp_majority": 59.5,
+   "dpp_seats": 59.0,
+   "claude_judgment": 61.0,
+   "second_ai": {
+    "p": 61.0,
+    "model": "Gemini（Antigravity 排程，搜尋摘要模式）"
+   }
+  }
+ ]
+}

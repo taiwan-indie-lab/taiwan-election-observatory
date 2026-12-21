@@ -1,0 +1,57 @@
+{
+  "_note": "定期民調與學術資料的發布週期，用來提醒漏收。every_days＝通常間隔天數，grace_days＝超過多少天仍未收錄才算逾期；match＝polls.json 的 pollster 名稱包含此字串即算同一系列。status 由 scripts/poll_due.py 在 build 時自動計算，不要手改。週期只列有固定發布習慣的系列，不定期的機構（TVBS、世新等）不列。",
+  "series": [
+    {
+      "name": "美麗島電子報 國政民調",
+      "match": "美麗島電子報",
+      "lists": [
+        "approval"
+      ],
+      "every_days": 31,
+      "grace_days": 10,
+      "habit": "每月一次，通常月底前後公布"
+    },
+    {
+      "name": "台灣民意基金會 全國民調",
+      "match": "台灣民意基金會",
+      "lists": [
+        "approval"
+      ],
+      "every_days": 31,
+      "grace_days": 14,
+      "habit": "每月一次，通常月中至月底公布（總統聲望）"
+    },
+    {
+      "name": "政大選研中心 政黨認同趨勢",
+      "kind": "nccu",
+      "habit": "每年 1 月（全年）與 7 月（上半年）更新"
+    }
+  ],
+  "status": {
+    "as_of": "2026-12-21",
+    "items": [
+      {
+        "name": "美麗島電子報 國政民調",
+        "habit": "每月一次，通常月底前後公布",
+        "last": "2026-12-02",
+        "due": "2027-01-12",
+        "overdue": false
+      },
+      {
+        "name": "台灣民意基金會 全國民調",
+        "habit": "每月一次，通常月中至月底公布（總統聲望）",
+        "last": null,
+        "due": null,
+        "overdue": true,
+        "note": "資料庫尚無此系列"
+      },
+      {
+        "name": "政大選研中心 政黨認同趨勢",
+        "habit": "每年 1 月（全年）與 7 月（上半年）更新",
+        "last": "2026.06",
+        "due": "2027-01-31",
+        "overdue": false
+      }
+    ]
+  }
+}

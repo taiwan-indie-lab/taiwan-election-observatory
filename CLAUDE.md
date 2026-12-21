@@ -14,6 +14,8 @@
 ## 資料流程
 - `data/*.json` 是唯一真實來源；`python -I scripts/build.py` 產生 site/data.js、data-detail.js，並重建回測、CSV 開放資料、縣市頁、og.png。
 - 模型：`python -I scripts/model.py` → data/forecast.json。對決情境由 data/candidates.json 自動產生，不要手改 scenarios.json 的 matchups。
+- build.py 也會更新 data/forecast_history.json（每日走勢，model.py 用前一天那筆拆解「今天為什麼變」）與 data/poll_calendar.json 的 status（定期民調逾期提醒）；走勢補建用 `python -I scripts/history.py --backfill`。
+- 滿意度民調要填 metric_type（governance／personal）；機構偏差由 model.py 自動估計，不要手動換算。
 - 每日任務的完整說明：automation/taiwan-election-daily.SKILL.md。
 
 ## 各里得票（2026）
