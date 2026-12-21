@@ -9,7 +9,18 @@
   "approval_slope": 0.35,
   "approval_window_days": 90,
   "approval_half_life_months": 1.0,
-  "_approval_note": "執政評價訊號＝近 approval_window_days 天內各民調品牌最新一筆滿意度的加權平均（依新舊、半衰期 approval_half_life_months 與機構評分加權）；視窗內沒有民調時退回最新一筆。",
+  "approval_house_ref": "美麗島電子報 國政民調",
+  "approval_house_prior_sd": 4.0,
+  "approval_pair_sd": 3.0,
+  "approval_pair_days": 31,
+  "_approval_note": "執政評價訊號＝近 approval_window_days 天內各民調品牌最新一筆滿意度的加權平均（依新舊、半衰期 approval_half_life_months 與機構評分加權）；視窗內沒有民調時退回最新一筆。v1.8 起先修正機構偏差：每個民調品牌與基準機構 approval_house_ref 在 approval_pair_days 天內的配對差距取平均，再以貝氏收縮（機構差異先驗標準差 approval_house_prior_sd、單一配對雜訊 approval_pair_sd）換算成修正值，把各家數字換到基準機構的口徑後才平均；配對越多修正越接近原始差距。題型（metric_type：施政滿意度／個人聲望）一併記錄在明細中。",
+  "byelection": {
+    "w_legis2024": 0.5,
+    "w_mayor2026": 0.5,
+    "sd": 5.0,
+    "incumbency": 2.0,
+    "_note": "2027-03-13 立委補選簡易估計：綠營二黨得票＝2024 立委（扣除現任優勢 incumbency 點）與 2026 縣市長在該選區得票的加權平均；補選投票率低、組織動員比重高，標準差 sd 點。屬假設值，開票後回測調整。"
+  },
   "signal_weights": {
     "fund": 0.315,
     "poll": 0.18,
