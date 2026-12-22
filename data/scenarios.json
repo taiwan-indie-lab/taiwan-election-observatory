@@ -13,7 +13,7 @@
   "approval_house_prior_sd": 4.0,
   "approval_pair_sd": 3.0,
   "approval_pair_days": 31,
-  "_approval_note": "執政評價訊號＝近 approval_window_days 天內各民調品牌最新一筆滿意度的加權平均（依新舊、半衰期 approval_half_life_months 與機構評分加權）；視窗內沒有民調時退回最新一筆。v1.8 起先修正機構偏差：每個民調品牌與基準機構 approval_house_ref 在 approval_pair_days 天內的配對差距取平均，再以貝氏收縮（機構差異先驗標準差 approval_house_prior_sd、單一配對雜訊 approval_pair_sd）換算成修正值，把各家數字換到基準機構的口徑後才平均；配對越多修正越接近原始差距。題型（metric_type：施政滿意度／個人聲望）一併記錄在明細中。",
+  "_approval_note": "執政評價訊號＝近 approval_window_days 天內各民調品牌最新一筆滿意度的加權平均（依新舊、半衰期 approval_half_life_months 與機構評分加權）；視窗內少於 2 家機構時每次放寬 30 天（最多 365 天），仍沒有才退回最新一筆。v1.8 起先修正機構偏差：每個民調品牌與基準機構 approval_house_ref 在 approval_pair_days 天內的配對差距取平均，再以貝氏收縮（機構差異先驗標準差 approval_house_prior_sd、單一配對雜訊 approval_pair_sd）換算成修正值，把各家數字換到基準機構的口徑後才平均；配對越多修正越接近原始差距。題型（metric_type：施政滿意度／個人聲望）一併記錄在明細中。",
   "byelection": {
     "w_legis2024": 0.5,
     "w_mayor2026": 0.5,

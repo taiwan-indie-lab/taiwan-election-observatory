@@ -141,9 +141,15 @@ def approval_house_effects(rows):
     return out
 HOUSE = approval_house_effects(polls["approval"])
 _MT = {"governance": "施政滿意度", "personal": "個人滿意度／聲望"}
+# 視窗內少於 2 家時逐月放寬（最多 365 天），避免又變成單一機構決定；舊民調本來就會依半衰期降權
+def _brands_within(days):
+    return {a["pollster"] for a in appr if age_months(a["field_end"]) * 30.44 <= days}
+_win = _AW
+while len(_brands_within(_win)) < 2 and _win < 365:
+    _win += 30
 _seen, appr_used = set(), []
 for a in appr:
-    if a["pollster"] in _seen or age_months(a["field_end"]) * 30.44 > _AW:
+    if a["pollster"] in _seen or age_months(a["field_end"]) * 30.44 > _win:
         continue
     _seen.add(a["pollster"])
     rt = pollster_rating(a)
@@ -199,7 +205,7 @@ signals = {
     "local_mayor": round(sig_local_mayor, 2), "local_council": round(sig_local_council, 2),
     "poll_detail": poll_detail,
     "approval_avg": round(latest_appr, 2), "approval_detail": appr_used,
-    "approval_avg_unadjusted": round(latest_appr_unadjusted, 2),
+    "approval_avg_unadjusted": round(latest_appr_unadjusted, 2), "approval_window_days": _win,
     "approval_house": {"reference": sc.get("approval_house_ref"), "effects": HOUSE},
 }
 
