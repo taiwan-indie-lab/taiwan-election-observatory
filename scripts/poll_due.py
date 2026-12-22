@@ -32,17 +32,23 @@ def update(D, today=None):
         else:
             dates = sorted(x["field_end"] for k in s.get("lists", ["approval"]) for x in polls.get(k, []) if s["match"] in x.get("pollster", ""))
             row["last"] = dates[-1] if dates else None
-            due = (datetime.date.fromisoformat(dates[-1]) + datetime.timedelta(days=s["every_days"] + s.get("grace_days", 0))) if dates else None
+            known = s.get("last_published_known")
+            # 資料庫沒有收錄，但知道機構最近一次發布日：用它推算，並分清楚是「機構久未發布」還是「我們漏收」
+            base = dates[-1] if dates else known
+            due = (datetime.date.fromisoformat(base) + datetime.timedelta(days=s["every_days"] + s.get("grace_days", 0))) if base else None
+            if not dates and known:
+                row["last_published_known"] = known
+                row["note"] = f"機構官網最新一期 {known}，之後未見發布" + (f"（{s['source_check']}）" if s.get("source_check") else "")
         row["due"] = due.isoformat() if due else None
         row["overdue"] = bool(due and today > due) or row["last"] is None
-        if row["last"] is None:
+        if row["last"] is None and "note" not in row:
             row["note"] = "資料庫尚無此系列"
         out.append(row)
     cal["status"] = {"as_of": today.isoformat(), "items": out}
     p.write_text(json.dumps(cal, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for r in out:
         if r["overdue"]:
-            print(f"[民調逾期] {r['name']}：最近收錄 {r['last'] or '無'}，預計 {r['due'] or '—'} 前應有新資料（{r['habit']}）")
+            print(f"[民調逾期] {r['name']}：最近收錄 {r['last'] or '無'}，預計 {r['due'] or '—'} 前應有新資料（{r['habit']}）" + (f"；{r['note']}" if r.get("note") else ""))
     return cal
 
 

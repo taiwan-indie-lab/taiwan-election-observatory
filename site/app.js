@@ -343,7 +343,7 @@ $("#appr-list").innerHTML = `<div class="table-scroll"><table><tr><th>機構</th
   ${P.head_to_head.some(h => h.field_end >= "2026-11-28") ? "" : `<p class="hint">⚠ 九合一選後尚無新的 2028 對決民調（最新一筆調查結束於 ${esc(P.head_to_head.map(h => h.field_end).sort().pop() || "—")}，模型中對決民調實際權重僅 ${Math.round((F.signals.weights.poll || 0) * 100)}%）；首批選後民調出爐後模型會明顯更新。</p>`}`;
 
 { const ad = F.signals.approval_detail || [];
-  $("#appr-list").insertAdjacentHTML("beforeend", `<p class="hint">執政評價訊號＝近 90 天各機構最新一筆，先換到基準機構（${esc(F.signals.approval_house?.reference || "—")}）的口徑再加權平均：<b>${fmt(F.signals.approval_avg)}%</b>（未修正 ${fmt(F.signals.approval_avg_unadjusted)}%）。機構修正＝與基準機構同月份配對的平均差距，配對越少收縮越多。${ad.map(a => `${esc(a.pollster)} ${fmt(a.value)}→${fmt(a.adjusted)}%（權重 ${fmt(a.weight, 2)}）`).join("；")}。</p>`); }
+  $("#appr-list").insertAdjacentHTML("beforeend", `<p class="hint">執政評價訊號＝近 ${F.signals.approval_window_days || 90} 天各機構最新一筆，先換到基準機構（${esc(F.signals.approval_house?.reference || "—")}）的口徑再加權平均：<b>${fmt(F.signals.approval_avg)}%</b>（未修正 ${fmt(F.signals.approval_avg_unadjusted)}%）。機構修正＝與基準機構同月份配對的平均差距，配對越少收縮越多。${ad.map(a => `${esc(a.pollster)} ${fmt(a.value)}→${fmt(a.adjusted)}%（權重 ${fmt(a.weight, 2)}）`).join("；")}。</p>`); }
 
 // ---------- signals ----------
 const SN = { fund: "結構基本盤", poll: "對決民調", appr: "執政評價", local: "2026 地方選舉", acad: "學術：政大政黨認同" };
@@ -535,7 +535,7 @@ function renderApprChart() {
 function renderPollDue() {
   const host = $("#poll-due"), S = D.poll_calendar?.status; if (!host || !S) return;
   host.innerHTML = `<h3>定期民調追蹤</h3><div class="table-scroll"><table><tr><th>系列</th><th>發布習慣</th><th>最近收錄</th><th>預計下次</th><th>狀態</th></tr>
-    ${S.items.map(r => `<tr><td>${esc(r.name)}</td><td style="white-space:normal">${esc(r.habit)}</td><td>${esc(r.last || "—")}</td><td>${esc(r.due || "—")}</td><td>${r.overdue ? `<b style="color:#c0392b">${esc(r.note || "逾期未收錄")}</b>` : "正常"}</td></tr>`).join("")}</table></div>
+    ${S.items.map(r => `<tr><td>${esc(r.name)}</td><td style="white-space:normal">${esc(r.habit)}</td><td>${esc(r.last || "—")}</td><td>${esc(r.due || "—")}</td><td style="white-space:normal;min-width:12em">${r.overdue ? `<b style="color:#c0392b">${r.last_published_known ? "機構久未發布" : esc(r.note || "逾期未收錄")}</b>${r.last_published_known ? `<br><small class="muted">${esc(r.note)}</small>` : ""}` : "正常"}</td></tr>`).join("")}</table></div>
     <p class="hint">依各系列過去的發布週期推算；逾期代表可能漏收或該機構延後發布，每日任務會優先查證（截至 ${esc(S.as_of)}）。</p>`;
 }
 
