@@ -106,8 +106,8 @@ window.Charts = (() => {
   }
 
   // 折線趨勢：xs = 標籤；series = [{name, color, values:[...]}]（null 表示無資料）；最後一點直接標數值
-  function lines(host, { xs, series, max, min = 0, unit = "%", note, height = 260, labelEvery = 1 }) {
-    const W = 640, H = height, L = 40, R = 92, T = 14, B = 30;
+  function lines(host, { xs, series, max, min = 0, unit = "%", note, height = 260, labelEvery = 1, width = 640 }) {
+    const W = width, H = height, L = 40, R = 92, T = 14, B = 30;
     const all = series.flatMap(s => s.values).filter(v => v != null);
     max = max || Math.ceil(Math.max(...all) * 1.1 / 10) * 10;
     const X = i => L + i / (xs.length - 1) * (W - L - R), Y = v => T + (1 - (v - min) / (max - min)) * (H - T - B);

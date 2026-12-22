@@ -337,9 +337,9 @@ $("#kmt-chart").innerHTML = P.kmt_primary.map(p => `<div style="margin-bottom:14
   ${names.filter(n => p.results[n] != null).map(n => `<div class="cbar"><span>${n}</span><div class="track"><i style="width:${p.results[n] * 2}%;background:${NC[n]}"></i></div><span>${fmt(p.results[n], 1)}%</span></div>`).join("")}</div>`).join("")
   + `<p class="hint">題型、母體不同（ETtoday 僅泛藍選民），不可直接相比。</p>`;
 const HE = F.signals.approval_house?.effects || {}, MTN = { governance: "施政", personal: "個人聲望" };
-$("#appr-list").innerHTML = `<div class="table-scroll"><table><tr><th>機構</th><th>時間</th><th>指標</th><th>數值</th><th>機構修正</th></tr>
-  ${P.approval.map(a => { const h = HE[a.pollster]; return `<tr><td>${esc(a.pollster)}</td><td>${a.field_end}</td><td>${esc(a.metric)}${a.metric_type ? `<br><small class="muted">題型：${MTN[a.metric_type] || esc(a.metric_type)}</small>` : ""}</td><td>${fmt(a.value)}%</td><td>${h?.reference ? "基準" : h ? `${h.offset >= 0 ? "+" : ""}${fmt(h.offset)} → ${fmt(a.value + h.offset)}%` : "—"}</td></tr>`; }).join("")}
-  ${P.head_to_head.map(h => `<tr><td>${esc(h.pollster)}</td><td>${h.field_end}</td><td>${h.type}對決</td><td>${Object.entries(h.results).map(([k, v]) => `${k} ${v}`).join("、")}</td></tr>`).join("")}</table></div>
+$("#appr-list").innerHTML = `<div class="table-scroll"><table><tr><th>機構</th><th>時間</th><th>數值</th><th>機構修正</th><th>指標</th></tr>
+  ${P.approval.map(a => { const h = HE[a.pollster]; return `<tr><td>${esc(a.pollster)}</td><td>${a.field_end}</td><td>${fmt(a.value)}%</td><td>${h?.reference ? "基準" : h ? `${h.offset >= 0 ? "+" : ""}${fmt(h.offset)} → ${fmt(a.value + h.offset)}%` : "—"}</td><td>${esc(a.metric)}${a.metric_type ? `<br><small class="muted">題型：${MTN[a.metric_type] || esc(a.metric_type)}</small>` : ""}</td></tr>`; }).join("")}
+  ${P.head_to_head.map(h => `<tr><td>${esc(h.pollster)}</td><td>${h.field_end}</td><td colspan="2">${Object.entries(h.results).map(([k, v]) => `${k} ${v}`).join("、")}</td><td>${h.type}對決</td></tr>`).join("")}</table></div>
   ${P.head_to_head.some(h => h.field_end >= "2026-11-28") ? "" : `<p class="hint">⚠ 九合一選後尚無新的 2028 對決民調（最新一筆調查結束於 ${esc(P.head_to_head.map(h => h.field_end).sort().pop() || "—")}，模型中對決民調實際權重僅 ${Math.round((F.signals.weights.poll || 0) * 100)}%）；首批選後民調出爐後模型會明顯更新。</p>`}`;
 
 { const ad = F.signals.approval_detail || [];
@@ -489,7 +489,8 @@ function renderTrend() {
   const host = $("#trend-chart"); if (!host) return;
   if (H.length >= 2) {
     const vchg = H.filter((e, i) => i && e.model_version !== H[i - 1].model_version).map(e => `${e.date.slice(5)} 起 ${esc(e.model_version)}`);
-    CH.lines(host, { xs: H.map(e => e.date.slice(5)), min: 40, max: 80, labelEvery: Math.ceil(H.length / 8), series: [
+    const narrow = host.clientWidth < 500;
+    CH.lines(host, { xs: H.map(e => e.date.slice(5)), min: 40, max: 80, width: narrow ? 400 : 640, labelEvery: Math.ceil(H.length / (narrow ? 4 : 8)), series: [
       { name: "模型", color: PC.DPP, values: H.map(e => e.p_dpp) },
       { name: "Claude 判讀", color: "#c98a12", values: H.map(e => e.claude_judgment ?? null) },
       { name: AI2, color: "#8a5cc2", values: H.map(e => e.second_ai?.p ?? null) },
@@ -511,7 +512,7 @@ function renderApprChart() {
   const rows = P.approval.slice().sort((a, b) => a.field_end.localeCompare(b.field_end));
   if (!rows.length) return;
   const t = s => Date.parse(s.slice(0, 10)), t0 = t(rows[0].field_end) - 864e6, t1 = t(rows.at(-1).field_end) + 864e6;
-  const W = 640, Hh = 260, L = 40, R = 150, T = 14, B = 30, lo = 30, hi = 60;
+  const narrow = host.clientWidth < 500, W = narrow ? 400 : 640, Hh = narrow ? 300 : 260, L = 30, R = narrow ? 118 : 150, T = 14, B = 30, lo = 30, hi = 60;
   const X = s => L + (t(s) - t0) / (t1 - t0) * (W - L - R), Y = v => T + (1 - (v - lo) / (hi - lo)) * (Hh - T - B);
   const pal = ["#2547a8", "#c0392b", "#2e8b2e", "#8a5cc2", "#c98a12", "#16a5a5"];
   const groups = {}; rows.forEach(a => (groups[`${a.pollster}｜${MTN[a.metric_type] || "施政"}`] ||= []).push(a));
@@ -522,20 +523,20 @@ function renderApprChart() {
   const endY = Object.fromEntries(ends.map(e => [e.k, e.y]));
   host.innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" class="chart" role="img" aria-label="各機構滿意度趨勢">
     ${[30, 40, 50, 60].map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" class="${v === 50 ? "mid" : "grid"}"/><text x="${L - 6}" y="${Y(v) + 4}" class="tick end">${v}</text>`).join("")}
-    ${months.map(s => `<text x="${X(s)}" y="${Hh - B + 16}" class="tick">${+s.slice(5, 7)}月</text>`).join("")}
+    ${months.filter((s, i) => !narrow || i % 2 === 0).map(s => `<text x="${X(s)}" y="${Hh - B + 16}" class="tick">${+s.slice(5, 7)}月</text>`).join("")}
     ${keys.map(k => { const g = groups[k], h = HE[g[0].pollster], off = h && !h.reference ? h.offset : 0;
       return `<path d="${g.map((a, i) => `${i ? "L" : "M"}${X(a.field_end).toFixed(1)},${Y(a.value).toFixed(1)}`).join("")}" fill="none" stroke="${col(k)}" stroke-width="2"/>`
         + g.map(a => `<circle cx="${X(a.field_end).toFixed(1)}" cy="${Y(a.value).toFixed(1)}" r="3.5" fill="${col(k)}"><title>${esc(a.pollster)} ${a.field_end}：${fmt(a.value)}%</title></circle>`
           + (off ? `<circle cx="${X(a.field_end).toFixed(1)}" cy="${Y(a.value + off).toFixed(1)}" r="3.5" fill="none" stroke="${col(k)}" stroke-dasharray="2 1.5"><title>換到基準口徑：${fmt(a.value + off)}%</title></circle>` : "")).join("")
-        + `<text x="${W - R + 8}" y="${endY[k] + 4}" class="pl" fill="${col(k)}">${esc(k.replace("電子報 國政民調", "").replace(" 民調中心", "").replace(/（[^）]*）/g, ""))} ${fmt(g.at(-1).value, 1)}</text>`; }).join("")}
+        + `<text x="${W - R + 8}" y="${endY[k] + 4}" class="pl" fill="${col(k)}">${esc(g[0].pollster.replace(/電子報.*|\s*民調中心|調查.*|（[^）]*）/g, "") + (g[0].metric_type === "personal" ? " 聲望" : ""))} ${fmt(g.at(-1).value, 1)}</text>`; }).join("")}
   </svg><p class="hint">實心點是各機構公布的數字，同機構、同題型連成一條線；空心點是扣除機構落差、換到基準機構（${esc(F.signals.approval_house?.reference || "—")}）口徑後的值，模型用的是空心點。看同一條線的升降，比比較不同機構的高低可靠。</p>`;
 }
 
 // ---------- 定期民調逾期提醒 ----------
 function renderPollDue() {
   const host = $("#poll-due"), S = D.poll_calendar?.status; if (!host || !S) return;
-  host.innerHTML = `<h3>定期民調追蹤</h3><div class="table-scroll"><table><tr><th>系列</th><th>發布習慣</th><th>最近收錄</th><th>預計下次</th><th>狀態</th></tr>
-    ${S.items.map(r => `<tr><td>${esc(r.name)}</td><td style="white-space:normal">${esc(r.habit)}</td><td>${esc(r.last || "—")}</td><td>${esc(r.due || "—")}</td><td style="white-space:normal;min-width:12em">${r.overdue ? `<b style="color:#c0392b">${r.last_published_known ? "機構久未發布" : esc(r.note || "逾期未收錄")}</b>${r.last_published_known ? `<br><small class="muted">${esc(r.note)}</small>` : ""}` : "正常"}</td></tr>`).join("")}</table></div>
+  host.innerHTML = `<h3>定期民調追蹤</h3><div class="table-scroll"><table><tr><th>系列</th><th>最近收錄</th><th>狀態（預計下次）</th></tr>
+    ${S.items.map(r => `<tr><td style="white-space:normal;min-width:9em">${esc(r.name)}<br><small class="muted">${esc(r.habit)}</small></td><td>${esc(r.last || "—")}</td><td style="white-space:normal;min-width:9em">${r.overdue ? `<b style="color:#c0392b">${r.last_published_known ? "機構久未發布" : esc(r.note || "逾期未收錄")}</b>${r.last_published_known ? `<br><small class="muted">${esc(r.note)}</small>` : ""}` : "正常"}<br><small class="muted">預計 ${esc(r.due || "—")}</small></td></tr>`).join("")}</table></div>
     <p class="hint">依各系列過去的發布週期推算；逾期代表可能漏收或該機構延後發布，每日任務會優先查證（截至 ${esc(S.as_of)}）。</p>`;
 }
 
