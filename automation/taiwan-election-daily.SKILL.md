@@ -44,8 +44,9 @@ description: Daily: verify Gemini's inbox, search for new Taiwan polls, update d
 
 - 總覽的「接下來要觀察什麼」取自 data/ai_views.json 的 claude.watchlist，事件發生或過期時更新該清單。
 
-## 中選會投開票所 ZIP
-- 每天檢查 https://vote.cec.gov.tw/2026-local/assets/all.zip 是否已開放（目前 307 轉址回首頁）。開放後先告知使用者，經同意再下載（檔案可能很大），用來取代逐頁抓取的各里得票，並修正 16 縣市沿用 2024 投開票所對照的誤差。
+## 中選會 2026 投開票所資料（每週日檢查一次）
+- 2026 開票網站與 all.zip 自 2026-12-02 起回 404（選後已下架），**不要每天測**。改成每週日跑 `python -I scripts/check_cec.py`（和 check_links.py 一起），它會測開票網站、all.zip，並讀選舉資料庫清單檔 voteData.csv 找 2026（115 年）地方選舉的列，結果寫 data/inbox/cec_check.json。
+- 顯示「已提供」時先告知使用者，經同意再下載（檔案可能很大），用來取代 16 縣市「沿用 2024 投開票所對照」的各里得票，並修正其誤差；「無法連線」就下週再測，日誌記一行即可。
 
 ## 地圖資料與腳本（2026-11-30 起）
 - 各層級地圖：site/geo/taiwan.js（縣市）、towns.js（鄉鎮）、legis.js（立委選區）、council.js（議員選區）、villages/<縣市代碼>.js（村里，含里長、2024 立委／總統／政黨票、代表選區外框、2026 各里得票）。重建：make_geo.py、make_towns.py、make_legis_geo.py、make_council_geo.py、make_villages.py。
@@ -54,12 +55,9 @@ description: Daily: verify Gemini's inbox, search for new Taiwan polls, update d
 - 每日任務不需要重抓這些靜態資料；只有中選會更正開票、選區重劃、或 all.zip 開放時才重建。
 - 網站版面：總覽只放重點（連任機率、勝負三關鍵）；教學影片在 site/guide.html，網站大改時用 scripts/make_tutorial.py 重錄（真人操作節奏＋make_music.py 原創配樂，不用語音）。
 
-## 2026 各村里得票（未完成時續抓）
-- 目前只有 178/347 鄉鎮市區通過驗證上線（中選會站 2026-11-30 起對投開票所頁回 307 轉首頁，疑似限流）。
-- 每天先測：`curl -sI https://vote.cec.gov.tw/2026-local/zh-TW/TC/index.html`，若是 200 才續抓：
-  `python -I scripts/fetch_village_votes_2026.py`（背景、長時間；只跑一個；快取 data/inbox/cec26 可續跑；絕不刪 raw.jsonl）
-  → `python -I scripts/agg_village_votes_2026.py` → `python -I scripts/merge_village_votes.py data/inbox/cec26/village_votes_VERIFIED.json`
-  → `python -I scripts/make_villages.py data/inbox/nlsc/villages_1151126.json` → build → 提交。仍是 307 就跳過，不要反覆重試。
+## 2026 各村里得票（已完成）
+- 2026-12-04 起 364/364 個鄉鎮市區通過官方加總核對並上線（連江縣一所服務多村，無法對應）；不需要續抓。
+- 剩下的誤差只有 16 縣市用 2024 村里順序重建投開票所對照；等上一節的週檢查發現中選會提供 2026 投開票所資料後再修正。
 
 ## 政策與政見（data/policies.json，每天檢查、有變動才改）
 - 對象＝「當下這一屆」：2028 總統（候選人登錄檔 candidates.json 的人）、2028 區域立委（legis2028.candidates）。提名或表態有新進展就新增；正式登記後改用中選會選舉公報政見取代媒體摘要。
@@ -87,6 +85,7 @@ description: Daily: verify Gemini's inbox, search for new Taiwan polls, update d
 
 ## 每週日：來源網址檢查
 - 執行 `python -I scripts/check_links.py`（約 5 分鐘），結果在 data/inbox/link_check.json。
+- 接著執行 `python -I scripts/check_cec.py`（中選會 2026 投開票所資料是否上架，見「中選會 2026 投開票所資料」一節）。
 - kind="dead?"（404、導回首頁、軟 404）：先用搜尋找同一篇的新網址或存檔；找到就替換，找不到就在該筆加註「原連結已失效（日期）」，不要直接刪除來源。
 - kind="blocked"（403、429、憑證錯誤）：多半是網站擋程式，不是失效；用 Chrome 開一次確認即可。2026-12-06 已確認 ifri、nacionale、nbr、jamestown、維基百科屬於這類。
 

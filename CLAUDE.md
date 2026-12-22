@@ -29,4 +29,4 @@
 - 邊界：國土測繪中心村里界圖（data.gov.tw/dataset/7438，1151126 版）→ `scripts/shp_to_topo.py` → data/inbox/nlsc/villages_1151126.json → make_villages.py。
 
 ## 來源網址
-- 每週日 `python -I scripts/check_links.py`；kind="blocked"（403/429/憑證）多半是網站擋程式，不是失效。
+- 每週日 `python -I scripts/check_links.py` 與 `python -I scripts/check_cec.py`（中選會 2026 投開票所資料是否上架；開票網站 12/2 起 404，不要每天測）；kind="blocked"（403/429/憑證）多半是網站擋程式，不是失效。
