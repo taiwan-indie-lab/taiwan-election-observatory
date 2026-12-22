@@ -286,6 +286,8 @@ def three_way_split(dn, tpp_share, A=ABSTAIN_POOL):
     tot = d + k + t
     return d / tot * 100, k / tot * 100, t / tot * 100
 
+MODEL_VERSION = "v1.8"
+
 # ---------- 蒙地卡羅 ----------
 random.seed(sc["seed"])
 N = sc["simulations"]
@@ -339,7 +341,10 @@ def build_matchups():
         return None
     cj = json.loads(p.read_text(encoding="utf-8"))
     def pool(party):
-        cs = [c for c in cj["parties"][party]["candidates"] if c["status"] != "withdrawn" and (c["status"] != "placeholder" or c.get("prior", 0) > 0)]
+        allc = [c for c in cj["parties"][party]["candidates"] if c["status"] != "withdrawn"]
+        cs = [c for c in allc if c["status"] != "placeholder" or c.get("prior", 0) > 0]
+        if not cs:  # 該黨具名人選都退出了 → 由備用人選（例：民眾黨人選未定）代表，三腳督情境才不會整個消失
+            cs = [dict(c, prior=c.get("prior") or 1.0) for c in allc if c["status"] == "placeholder"]
         nom = [c for c in cs if c["status"] == "nominee"]
         cs = nom or cs
         tot = sum(c.get("prior", 0) for c in cs) or 1
@@ -384,7 +389,7 @@ blend = sum(r["dpp_win_prob"] * m["likelihood"] for r, m in zip(results, MATCHUP
 out = {
     "generated": datetime.datetime.now().isoformat(timespec="seconds"),
     "as_of": today.isoformat(),
-    "model_version": "v1.8",
+    "model_version": MODEL_VERSION,
     "signals": signals,
     "overall_dpp_win_prob": round(blend, 1),
     "matchups": results,
@@ -451,13 +456,14 @@ def change_breakdown():
     return {"vs": pv["date"], "prev": pv["p_dpp"], "now": round(blend, 1), "delta": round(delta, 1),
             "core_prev": pv["core"], "core_now": round(national_core, 2), "parts": parts,
             "other": round(delta - sum(p["delta_p"] for p in parts), 2),
+            "version_changed": [pv.get("model_version"), MODEL_VERSION] if pv.get("model_version") and pv.get("model_version") != MODEL_VERSION else None,
             "_note": "近似拆解：每個訊號單獨從前一天的值換成今天的值（含權重變化），其他不變，看勝率差多少；「其他」是候選人／情境機率變動、交互作用與四捨五入。"}
 out["change"] = change_breakdown()
 
 # ---------- 敏感度：三腳督改由「民眾黨人選（未定）」代表（備用人選尚未啟用時才算） ----------
 _ph = next((c for c in json.loads((D / "candidates.json").read_text(encoding="utf-8"))["parties"].get("TPP", {}).get("candidates", [])
             if c["status"] == "placeholder"), None) if (D / "candidates.json").exists() else None
-if _ph and not _ph.get("prior") and any(m["type"] == "三腳督" for m in MATCHUPS):
+if _ph and not _ph.get("prior") and any(m["type"] == "三腳督" and m.get("tpp_candidate") != _ph["name"] for m in MATCHUPS):
     _rows, _tot = [], 0.0
     for r, m in zip(results, MATCHUPS):
         p = r["dpp_win_prob"]

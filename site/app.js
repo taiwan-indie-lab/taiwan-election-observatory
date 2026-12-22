@@ -502,7 +502,7 @@ function renderTrend() {
   const sgn = v => `${v > 0 ? "+" : ""}${fmt(v, 1)}`;
   w.innerHTML = Math.abs(ch.delta) < 0.05 && !parts.length
     ? `<p class="hint">和 ${esc(ch.vs)} 相比持平（${fmt(ch.now, 1)}%）。</p>`
-    : `<p><b>今天為什麼變：</b>和 ${esc(ch.vs)} 相比 ${sgn(ch.delta)} 點（${fmt(ch.prev, 1)}% → ${fmt(ch.now, 1)}%）。${parts.map(p => `${SN[p.key] || p.key} ${sgn(p.delta_p)}（${fmt(p.signal_prev, 1) === fmt(p.signal_now, 1) ? "數值不變、權重隨時間變動" : `訊號 ${fmt(p.signal_prev, 1)}→${fmt(p.signal_now, 1)}`}）`).join("；")}${Math.abs(ch.other) >= 0.1 ? `；其他（候選人與情境機率、交互作用）${sgn(ch.other)}` : ""}。</p><p class="hint">${esc(ch._note)}</p>`;
+    : `${ch.version_changed ? `<p class="hint">⚠ 模型版本由 ${esc(ch.version_changed[0])} 改為 ${esc(ch.version_changed[1])}：今天的變化主要來自計算方法調整，不是民意變化。</p>` : ""}<p><b>今天為什麼變：</b>和 ${esc(ch.vs)} 相比 ${sgn(ch.delta)} 點（${fmt(ch.prev, 1)}% → ${fmt(ch.now, 1)}%）。${parts.map(p => `${SN[p.key] || p.key} ${sgn(p.delta_p)}（${fmt(p.signal_prev, 1) === fmt(p.signal_now, 1) ? "數值不變、權重隨時間變動" : `訊號 ${fmt(p.signal_prev, 1)}→${fmt(p.signal_now, 1)}`}）`).join("；")}${Math.abs(ch.other) >= 0.1 ? `；其他（候選人與情境機率、交互作用）${sgn(ch.other)}` : ""}。</p><p class="hint">${esc(ch._note)}</p>`;
 }
 
 // ---------- 各機構滿意度趨勢（時間軸，同機構同題型連線；空心點＝換到基準機構口徑後） ----------
