@@ -116,6 +116,35 @@
      "model": "Gemini（Antigravity 排程，搜尋摘要模式）"
     }
    }
+  },
+  {
+   "date": "2026-12-23",
+   "model_version": "v1.8",
+   "forecasters": {
+    "Claude 模型": {
+     "p_dpp": 61.2,
+     "dpp_two_party": 50.44,
+     "dpp_seats": 60.0,
+     "p_dpp_majority": 63.0
+    },
+    "Claude 判讀": {
+     "p_dpp": 61.0
+    },
+    "Gemini": {
+     "p_dpp": 61.0,
+     "model": "未標示模型（Antigravity 排程）"
+    }
+   },
+   "byelection2027": {
+    "TXG-7": 89.5,
+    "CHA-4": 77.3,
+    "YUN-2": 88.2,
+    "CYQ-1": 92.6,
+    "CYI-1": 69.7,
+    "TNN-3": 99.2,
+    "KHH-8": 91.9,
+    "KIN-1": null
+   }
   }
  ]
 }

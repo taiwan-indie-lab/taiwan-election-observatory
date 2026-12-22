@@ -499,6 +499,34 @@
     "p": 61.0,
     "model": "Gemini（Antigravity 排程，搜尋摘要模式）"
    }
+  },
+  {
+   "date": "2026-12-23",
+   "model_version": "v1.8",
+   "p_dpp": 61.2,
+   "core": 50.44,
+   "signals": {
+    "fund": 47.94,
+    "poll": 52.77,
+    "appr": 49.52,
+    "local": 51.01,
+    "acad": 58.75
+   },
+   "weights": {
+    "fund": 0.372,
+    "poll": 0.032,
+    "appr": 0.266,
+    "local": 0.212,
+    "acad": 0.118
+   },
+   "approval_avg": 48.62,
+   "p_dpp_majority": 63.0,
+   "dpp_seats": 60.0,
+   "claude_judgment": 61.0,
+   "second_ai": {
+    "p": 61.0,
+    "model": "未標示模型（Antigravity 排程）"
+   }
   }
  ]
 }
