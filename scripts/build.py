@@ -11,6 +11,12 @@ D = ROOT / "data"
 # 先更新預測登記簿
 _spec = importlib.util.spec_from_file_location("registry", pathlib.Path(__file__).with_name("registry.py"))
 _reg = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_reg); _reg.update(ROOT / "data")
+# 每日勝率走勢（data/forecast_history.json，同一天覆寫）
+_hs = importlib.util.spec_from_file_location("history", pathlib.Path(__file__).with_name("history.py"))
+_hist = importlib.util.module_from_spec(_hs); _hs.loader.exec_module(_hist); _hist.update(ROOT / "data")
+# 定期民調逾期提醒（data/poll_calendar.json → 寫入 poll_due 欄位）
+_ps = importlib.util.spec_from_file_location("poll_due", pathlib.Path(__file__).with_name("poll_due.py"))
+_pdue = importlib.util.module_from_spec(_ps); _ps.loader.exec_module(_pdue); _pdue.update(ROOT / "data")
 # 政策：由資料重算 AI 分析文字
 _sp = importlib.util.spec_from_file_location("policy_analysis", pathlib.Path(__file__).with_name("policy_analysis.py"))
 _pa = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(_pa); _pa.build(ROOT / "data")
@@ -22,7 +28,7 @@ _mod("export_csv").build(ROOT / "data", ROOT / "site")
 _mod("make_pages").build(ROOT / "data", ROOT / "site")
 print("share card:", _mod("make_card").build(ROOT / "data", ROOT / "site"))
 bundle = {}
-for name in ("counties", "polls", "scenarios", "forecast", "ai_views", "sources", "schedule", "pollster_track", "demographics", "candidates", "forecast_registry", "academic", "districts", "changelog", "legis_composition", "legislative", "council_districts", "indigenous_2024", "partylist_2024", "policies", "legis_2026mayor", "backtest", "opendata", "support"):
+for name in ("counties", "polls", "scenarios", "forecast", "ai_views", "sources", "schedule", "pollster_track", "demographics", "candidates", "forecast_registry", "academic", "districts", "changelog", "legis_composition", "legislative", "council_districts", "indigenous_2024", "partylist_2024", "policies", "legis_2026mayor", "backtest", "opendata", "support", "forecast_history", "poll_calendar"):
     p = D / f"{name}.json"
     bundle[name] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 bundle["built"] = datetime.datetime.now().isoformat(timespec="minutes")

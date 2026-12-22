@@ -1,5 +1,5 @@
 {
-  "_note": "民調原始紀錄。每筆需標註來源、執行單位、調查期間、樣本數、題型。數字為公開報導所載，未經原始報告覆核者標 verified=false。 executed_by＝實際執行調查的機構（用於套用民調機構評分）。",
+  "_note": "民調原始紀錄。每筆需標註來源、執行單位、調查期間、樣本數、題型。數字為公開報導所載，未經原始報告覆核者標 verified=false。 executed_by＝實際執行調查的機構（用於套用民調機構評分）。 approval 的 metric_type：governance＝施政／執政滿意度，personal＝對總統個人的滿意度或聲望（如 TVBS 政治人物聲望調查）；模型會估計各機構相對基準機構的落差（機構偏差）後再平均。",
   "approval": [
     {
       "pollster": "TVBS 民調中心",
@@ -17,7 +17,8 @@
       "executed_by": "TVBS",
       "commissioned_by": "TVBS（自費）",
       "url": "https://news.tvbs.com.tw/politics/4065954",
-      "_note": "九合一選後 13 位政治人物聲望調查；口徑是對總統個人的滿意度，不是 5 月那份的施政滿意度。三立 setn.com/news/1956605、風傳媒 storm.mg/article/11191450 數字一致"
+      "_note": "九合一選後 13 位政治人物聲望調查；口徑是對總統個人的滿意度，不是 5 月那份的施政滿意度。三立 setn.com/news/1956605、風傳媒 storm.mg/article/11191450 數字一致",
+      "metric_type": "personal"
     },
     {
       "pollster": "美麗島電子報 國政民調",
@@ -37,7 +38,8 @@
       "executed_by": "趨勢",
       "commissioned_by": "美麗島電子報（張佑宗教授問卷設計）",
       "url": "https://www.nownews.com/news/6898411",
-      "_note": "九合一選後第一份國政民調；ETtoday 20261205/3283844、中天新聞（Yahoo 轉載）數字一致"
+      "_note": "九合一選後第一份國政民調；ETtoday 20261205/3283844、中天新聞（Yahoo 轉載）數字一致",
+      "metric_type": "governance"
     },
     {
       "pollster": "美麗島電子報 國政民調",
@@ -56,7 +58,8 @@
       "verified_on": "2026-12-04",
       "executed_by": "趨勢",
       "commissioned_by": "美麗島電子報（張佑宗教授問卷設計）",
-      "url": "https://newtalk.tw/news/view/2026-11-03/1069071"
+      "url": "https://newtalk.tw/news/view/2026-11-03/1069071",
+      "metric_type": "governance"
     },
     {
       "pollster": "台灣民心調查（戴立安）",
@@ -76,7 +79,8 @@
       "executed_by": "畢肯市場研究",
       "commissioned_by": "台灣民心調查（戴立安主責問卷設計與分析）",
       "url": "https://www.ettoday.net/news/20261027/3261356.htm",
-      "_note": "原 url（3261325）是外媒分析文、不含此民調，12/2 改為原始報導並覆核通過"
+      "_note": "原 url（3261325）是外媒分析文、不含此民調，12/2 改為原始報導並覆核通過",
+      "metric_type": "governance"
     },
     {
       "pollster": "美麗島電子報 國政民調",
@@ -95,7 +99,8 @@
       "verified_on": "2026-12-04",
       "executed_by": "趨勢",
       "commissioned_by": "美麗島電子報（張佑宗教授問卷設計）",
-      "url": "https://www.ettoday.net/news/20261007/3250401.htm"
+      "url": "https://www.ettoday.net/news/20261007/3250401.htm",
+      "metric_type": "governance"
     },
     {
       "pollster": "美麗島電子報 國政民調",
@@ -113,7 +118,8 @@
       "executed_by": "趨勢",
       "commissioned_by": "美麗島電子報（張佑宗教授問卷設計）",
       "url": "https://udn.com/news/story/6656/9671762",
-      "_note": "12/8 全面檢查補收：原報導（聯合報 2026-08-05）載明期間、樣本、執行單位與數字"
+      "_note": "12/8 全面檢查補收：原報導（聯合報 2026-08-05）載明期間、樣本、執行單位與數字",
+      "metric_type": "governance"
     },
     {
       "pollster": "美麗島電子報 國政民調",
@@ -131,7 +137,8 @@
       "executed_by": "畢肯市場研究",
       "commissioned_by": "美麗島電子報",
       "url": "https://newtalk.tw/news/view/2026-05-29/1038118",
-      "_note": "原 url（udn 9509920）報導的是民進黨民調中心數字（56.4%），與本筆不符，12/2 改為 Newtalk 報導並覆核通過；12/6 回原文確認：報導明載「委託畢肯市場研究公司執行」，executed_by 正確"
+      "_note": "原 url（udn 9509920）報導的是民進黨民調中心數字（56.4%），與本筆不符，12/2 改為 Newtalk 報導並覆核通過；12/6 回原文確認：報導明載「委託畢肯市場研究公司執行」，executed_by 正確",
+      "metric_type": "governance"
     },
     {
       "pollster": "TVBS 民調中心",
@@ -150,7 +157,8 @@
       "executed_by": "TVBS",
       "commissioned_by": "TVBS",
       "url": "https://cc.tvbs.com.tw/portal/file/poll_center/2026/20260519/24d5919dc3404ae7a5801c64c13dcf5e.pdf",
-      "_note": "12/8 全面檢查補收：TVBS 民調中心原始報告 PDF；TVBS 題型含「沒有意見」，滿意度數字普遍低於其他機構"
+      "_note": "12/8 全面檢查補收：TVBS 民調中心原始報告 PDF；TVBS 題型含「沒有意見」，滿意度數字普遍低於其他機構",
+      "metric_type": "governance"
     }
   ],
   "head_to_head": [

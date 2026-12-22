@@ -22,6 +22,9 @@ def update(D):
                 "Claude 判讀": {"p_dpp": v["claude"].get("probability_dpp")},
                 "Gemini": {"p_dpp": v["gemini"].get("probability_dpp"), "model": v["gemini"].get("model")},
             }}
+    BY = f.get("byelection2027") or {}
+    if BY.get("seats"):  # 2027-03-13 補選各選區綠營勝率也一起留存，開票後回測
+        snap["byelection2027"] = {r["key"]: r.get("dpp_win_prob") for r in BY["seats"]}
     last = reg["snapshots"][-1] if reg["snapshots"] else None
     def changed():
         if not last: return True

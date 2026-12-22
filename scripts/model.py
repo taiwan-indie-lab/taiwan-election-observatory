@@ -115,17 +115,54 @@ poll_weight_scale = min(1.0, den)  # 舊民調自動降權
 # 近期多家平均：90 天內每個民調品牌只取最新一筆，依新舊（半衰期 1 個月）與機構評分加權；避免單一機構的雜訊直接進模型
 appr = sorted(polls["approval"], key=lambda a: a["field_end"], reverse=True)
 _AW = sc.get("approval_window_days", 90); _AH = sc.get("approval_half_life_months", 1.0)
+# 機構偏差（v1.8）：各家滿意度口徑不同（例：TVBS 同月份比美麗島低約 7–8 點），不修正的話「哪家最新公布，數字就往哪家靠」。
+# 做法：每個品牌與基準機構在 approval_pair_days 天內的調查配對，差距取平均，再做貝氏收縮（配對越多越接近原始差距）。
+def _d(s):
+    return datetime.date.fromisoformat(s[:10])
+def approval_house_effects(rows):
+    ref = sc.get("approval_house_ref")
+    tau2, s2, win = sc.get("approval_house_prior_sd", 4.0) ** 2, sc.get("approval_pair_sd", 3.0) ** 2, sc.get("approval_pair_days", 31)
+    refs = [r for r in rows if r["pollster"] == ref]
+    out = {ref: {"offset": 0.0, "raw_gap": 0.0, "pairs": [], "reference": True}} if ref else {}
+    if not refs:
+        return out
+    for brand in sorted({r["pollster"] for r in rows} - {ref}):
+        pairs = []
+        for r in (x for x in rows if x["pollster"] == brand):
+            near = min(refs, key=lambda x: abs((_d(x["field_end"]) - _d(r["field_end"])).days))
+            gap_days = abs((_d(near["field_end"]) - _d(r["field_end"])).days)
+            if gap_days <= win:
+                pairs.append({"field_end": r["field_end"], "value": r["value"], "ref_field_end": near["field_end"], "ref_value": near["value"],
+                              "gap": round(near["value"] - r["value"], 2)})
+        if pairs:
+            raw = sum(p["gap"] for p in pairs) / len(pairs)
+            k = tau2 / (tau2 + s2 / len(pairs))  # 收縮係數
+            out[brand] = {"offset": round(raw * k, 2), "raw_gap": round(raw, 2), "shrink": round(k, 3), "pairs": pairs}
+    return out
+HOUSE = approval_house_effects(polls["approval"])
+_MT = {"governance": "施政滿意度", "personal": "個人滿意度／聲望"}
+# 視窗內少於 2 家時逐月放寬（最多 365 天），避免又變成單一機構決定；舊民調本來就會依半衰期降權
+def _brands_within(days):
+    return {a["pollster"] for a in appr if age_months(a["field_end"]) * 30.44 <= days}
+_win = _AW
+while len(_brands_within(_win)) < 2 and _win < 365:
+    _win += 30
 _seen, appr_used = set(), []
 for a in appr:
-    if a["pollster"] in _seen or age_months(a["field_end"]) * 30.44 > _AW:
+    if a["pollster"] in _seen or age_months(a["field_end"]) * 30.44 > _win:
         continue
     _seen.add(a["pollster"])
     rt = pollster_rating(a)
-    appr_used.append({"pollster": a["pollster"], "field_end": a["field_end"], "value": a["value"],
+    off = (HOUSE.get(a["pollster"]) or {}).get("offset", 0.0)
+    appr_used.append({"pollster": a["pollster"], "field_end": a["field_end"], "value": a["value"], "metric_type": _MT.get(a.get("metric_type"), a.get("metric_type")),
+                      "house_offset": off, "adjusted": round(a["value"] + off, 2),
                       "weight": round(0.5 ** (age_months(a["field_end"]) / _AH) * (rt["weight"] if rt else 1.0), 3)})
 if not appr_used:  # 視窗內沒有民調時退回最新一筆
-    appr_used = [{"pollster": appr[0]["pollster"], "field_end": appr[0]["field_end"], "value": appr[0]["value"], "weight": 1.0}]
-latest_appr = sum(a["value"] * a["weight"] for a in appr_used) / sum(a["weight"] for a in appr_used)
+    off = (HOUSE.get(appr[0]["pollster"]) or {}).get("offset", 0.0)
+    appr_used = [{"pollster": appr[0]["pollster"], "field_end": appr[0]["field_end"], "value": appr[0]["value"], "metric_type": _MT.get(appr[0].get("metric_type"), appr[0].get("metric_type")),
+                  "house_offset": off, "adjusted": round(appr[0]["value"] + off, 2), "weight": 1.0}]
+latest_appr = sum(a["adjusted"] * a["weight"] for a in appr_used) / sum(a["weight"] for a in appr_used)
+latest_appr_unadjusted = sum(a["value"] * a["weight"] for a in appr_used) / sum(a["weight"] for a in appr_used)
 sig_appr = 50 + sc["approval_slope"] * (latest_appr - 50)
 
 # ---------- 訊號 4：2026 地方選舉 ----------
@@ -168,6 +205,8 @@ signals = {
     "local_mayor": round(sig_local_mayor, 2), "local_council": round(sig_local_council, 2),
     "poll_detail": poll_detail,
     "approval_avg": round(latest_appr, 2), "approval_detail": appr_used,
+    "approval_avg_unadjusted": round(latest_appr_unadjusted, 2), "approval_window_days": _win,
+    "approval_house": {"reference": sc.get("approval_house_ref"), "effects": HOUSE},
 }
 
 # ---------- 縣市基準（藍白合下的二黨得票） ----------
@@ -247,13 +286,15 @@ def three_way_split(dn, tpp_share, A=ABSTAIN_POOL):
     tot = d + k + t
     return d / tot * 100, k / tot * 100, t / tot * 100
 
+MODEL_VERSION = "v1.8"
+
 # ---------- 蒙地卡羅 ----------
 random.seed(sc["seed"])
 N = sc["simulations"]
 SD_NAT = sc["national_sd"]
 SD_CTY = sc["county_sd"]
 
-def simulate(opp_effect, three_way=None):
+def simulate(opp_effect, three_way=None, tpp_sd=None):
     """opp_effect：在野候選人效應（正值 = 有利在野，單位百分點）。
     three_way：若為三腳督，給定白營候選人全國得票率。"""
     wins = 0
@@ -270,7 +311,7 @@ def simulate(opp_effect, three_way=None):
                 if v > 50: cty_win[c["id"]] += 1
         else:
             # 三腳督：白營候選人從綠、藍兩邊依「流向比例」各拿走選票，採相對多數決
-            tpp = max(3.0, random.gauss(three_way, sc["tpp_sd"]))
+            tpp = max(3.0, random.gauss(three_way, tpp_sd or sc["tpp_sd"]))
             def split(dn):
                 d, k, t = three_way_split(dn, tpp)
                 return d, k
@@ -300,7 +341,10 @@ def build_matchups():
         return None
     cj = json.loads(p.read_text(encoding="utf-8"))
     def pool(party):
-        cs = [c for c in cj["parties"][party]["candidates"] if c["status"] != "withdrawn"]
+        allc = [c for c in cj["parties"][party]["candidates"] if c["status"] != "withdrawn"]
+        cs = [c for c in allc if c["status"] != "placeholder" or c.get("prior", 0) > 0]
+        if not cs:  # 該黨具名人選都退出了 → 由備用人選（例：民眾黨人選未定）代表，三腳督情境才不會整個消失
+            cs = [dict(c, prior=c.get("prior") or 1.0) for c in allc if c["status"] == "placeholder"]
         nom = [c for c in cs if c["status"] == "nominee"]
         cs = nom or cs
         tot = sum(c.get("prior", 0) for c in cs) or 1
@@ -325,7 +369,7 @@ def build_matchups():
             lk = w * (1 - up)
             if lk > 0.001:
                 out.append({"id": f"t_{c['name']}", "type": "三腳督", "label": f"{dpp['name']} vs {c['name']} vs {tpp_lead['name']}", "dpp": dpp["name"],
-                            "opp": c["name"], "opp_effect": c.get("effect", 0), "tpp_share": tpp_lead.get("vote_share", 15),
+                            "opp": c["name"], "opp_effect": c.get("effect", 0), "tpp_share": tpp_lead.get("vote_share", 15), "tpp_sd": tpp_lead.get("vote_share_sd"),
                             "tpp_candidate": tpp_lead["name"], "likelihood": round(lk, 4), "note": "藍白合破局"})
     out.sort(key=lambda m: (m["type"] != "藍白合", -m["likelihood"]))
     return out
@@ -334,7 +378,7 @@ MATCHUPS = build_matchups() or sc["matchups"]
 
 results = []
 for m in MATCHUPS:
-    r = simulate(m["opp_effect"], m.get("tpp_share"))
+    r = simulate(m["opp_effect"], m.get("tpp_share"), m.get("tpp_sd"))
     r.update({"id": m["id"], "label": m["label"], "dpp": m["dpp"], "opp": m["opp"], "type": m["type"], "note": m.get("note", ""),
               "likelihood": m["likelihood"], "tpp_candidate": m.get("tpp_candidate"), "opp_effect": m["opp_effect"]})
     results.append(r)
@@ -345,7 +389,7 @@ blend = sum(r["dpp_win_prob"] * m["likelihood"] for r, m in zip(results, MATCHUP
 out = {
     "generated": datetime.datetime.now().isoformat(timespec="seconds"),
     "as_of": today.isoformat(),
-    "model_version": "v1.7",
+    "model_version": MODEL_VERSION,
     "signals": signals,
     "overall_dpp_win_prob": round(blend, 1),
     "matchups": results,
@@ -370,6 +414,106 @@ if (D / "legislative.json").exists():
     _ls = importlib.util.spec_from_file_location("legislative", pathlib.Path(__file__).with_name("legislative.py"))
     legislative = importlib.util.module_from_spec(_ls); _ls.loader.exec_module(legislative)
     out["legislative"] = legislative.run(D, sc, MATCHUPS, national_core, T, P24, n_sims=sc["simulations"], seed=sc["seed"])
+
+# ---------- 快速勝率函數（共同亂數，只算全國層級）：供「今天為什麼變」拆解使用 ----------
+_frng = random.Random(sc["seed"] + 1)
+_FN = 20000
+_FE = [_frng.gauss(0, SD_NAT) for _ in range(_FN)]
+_FZ = [_frng.gauss(0, 1) for _ in range(_FN)]
+def fast_blend(core):
+    tot = lik = 0.0
+    for m in MATCHUPS:
+        w = 0
+        if m.get("tpp_share") is None:
+            cut = 50 - core + m["opp_effect"]
+            w = sum(1 for e in _FE if e > cut)
+        else:
+            sd = m.get("tpp_sd") or sc["tpp_sd"]
+            for e, z in zip(_FE, _FZ):
+                d, k, t = three_way_split(core - m["opp_effect"] + e, max(3.0, m["tpp_share"] + sd * z))
+                if d > k and d > t: w += 1
+        tot += w / _FN * 100 * m["likelihood"]; lik += m["likelihood"]
+    return tot / lik
+
+# ---------- 今天為什麼變：與前一天（data/forecast_history.json）比較，拆出各訊號的貢獻 ----------
+def change_breakdown():
+    hp = D / "forecast_history.json"
+    if not hp.exists():
+        return None
+    prev = [e for e in json.loads(hp.read_text(encoding="utf-8")).get("entries", []) if e["date"] < today.isoformat() and e.get("signals") and e.get("weights")]
+    if not prev:
+        return None
+    pv = prev[-1]
+    keys = [k for k in ("fund", "poll", "appr", "local", "acad") if k in pv["signals"]]
+    wn = signals["weights"]
+    base = fast_blend(pv["core"])
+    parts = []
+    for k in keys:
+        dc = wn.get(k, 0) * signals[k] - pv["weights"].get(k, 0) * pv["signals"][k]
+        dp = fast_blend(pv["core"] + dc) - base
+        parts.append({"key": k, "signal_prev": pv["signals"][k], "signal_now": signals[k], "delta_core": round(dc, 3), "delta_p": round(dp, 2)})
+    delta = round(blend, 1) - pv["p_dpp"]
+    return {"vs": pv["date"], "prev": pv["p_dpp"], "now": round(blend, 1), "delta": round(delta, 1),
+            "core_prev": pv["core"], "core_now": round(national_core, 2), "parts": parts,
+            "other": round(delta - sum(p["delta_p"] for p in parts), 2),
+            "version_changed": [pv.get("model_version"), MODEL_VERSION] if pv.get("model_version") and pv.get("model_version") != MODEL_VERSION else None,
+            "_note": "近似拆解：每個訊號單獨從前一天的值換成今天的值（含權重變化），其他不變，看勝率差多少；「其他」是候選人／情境機率變動、交互作用與四捨五入。"}
+out["change"] = change_breakdown()
+
+# ---------- 敏感度：三腳督改由「民眾黨人選（未定）」代表（備用人選尚未啟用時才算） ----------
+_ph = next((c for c in json.loads((D / "candidates.json").read_text(encoding="utf-8"))["parties"].get("TPP", {}).get("candidates", [])
+            if c["status"] == "placeholder"), None) if (D / "candidates.json").exists() else None
+if _ph and not _ph.get("prior") and any(m["type"] == "三腳督" and m.get("tpp_candidate") != _ph["name"] for m in MATCHUPS):
+    _rows, _tot = [], 0.0
+    for r, m in zip(results, MATCHUPS):
+        p = r["dpp_win_prob"]
+        if m["type"] == "三腳督":
+            p = simulate(m["opp_effect"], _ph.get("vote_share", 15), _ph.get("vote_share_sd"))["dpp_win_prob"]
+            _rows.append({"opp": m["opp"], "with_current": r["dpp_win_prob"], "with_placeholder": p})
+        _tot += p * m["likelihood"]
+    out["tpp_placeholder_check"] = {"name": _ph["name"], "vote_share": _ph.get("vote_share", 15), "vote_share_sd": _ph.get("vote_share_sd"),
+                                    "overall": round(_tot / sum(m["likelihood"] for m in MATCHUPS), 1), "three_way": _rows}
+
+# ---------- 2027-03-13 立委補選：各出缺選區的簡易勝率 ----------
+def byelection_forecast():
+    pj = D / "policies.json"
+    if not pj.exists() or not (D / "legislative.json").exists():
+        return None
+    B = json.loads(pj.read_text(encoding="utf-8")).get("byelection2027")
+    cfg = sc.get("byelection") or {}
+    if not B:
+        return None
+    name2id = {c["name"]: c["id"] for c in counties}
+    leg = {f'{d["county"]}-{d["no"]}': d for d in load("legislative.json")["districts"]}
+    may = load("legis_2026mayor.json")["districts"] if (D / "legis_2026mayor.json").exists() else {}
+    w24, w26, sd, inc = cfg.get("w_legis2024", 0.5), cfg.get("w_mayor2026", 0.5), cfg.get("sd", 5.0), cfg.get("incumbency", 2.0)
+    rows = []
+    for s in B.get("seats", []):
+        k = f'{name2id.get(s["county"].replace("臺", "台"))}-{s["no"]}'
+        d, m = leg.get(k), may.get(k)
+        row = {"key": k, "county": s["county"], "no": s["no"], "outgoing_party": s.get("outgoing_party")}
+        comp = {}
+        if d and d.get("DPP"):
+            opp = d["KMT"] + d["TPP"] + sum(o["share"] for o in d.get("others", []) if o.get("align") in ("B", "W"))
+            tp = d["DPP"] / (d["DPP"] + opp) * 100
+            # 2024 是現任者連任，補選是開放席次 → 扣除現任優勢
+            row["legis2024_2p"] = round(tp, 2)
+            comp["legis2024"] = tp - (inc if d["party"] == "DPP" else -inc if d["party"] in ("KMT", "TPP") else 0)
+        if m and m.get("DPP"):
+            o = m["KMT"] or m["OTH"]
+            if o:
+                comp["mayor2026"] = m["DPP"] / (m["DPP"] + o) * 100
+                row["mayor2026_2p"] = round(comp["mayor2026"], 2)
+        if comp:
+            ws = {"legis2024": w24, "mayor2026": w26}
+            est = sum(comp[x] * ws[x] for x in comp) / sum(ws[x] for x in comp)
+            row.update({"dpp_two_party": round(est, 1), "dpp_win_prob": round((1 - statistics.NormalDist(est, sd).cdf(50)) * 100, 1)})
+        else:
+            row["note"] = "2024 立委與 2026 縣市長民進黨都未提名，無法以綠營二黨得票估計"
+        rows.append(row)
+    return {"election_day": "2027-03-13", "seats": rows, "assumptions": {"w_legis2024": w24, "w_mayor2026": w26, "sd": sd, "incumbency": inc},
+            "_note": "綠營二黨得票＝2024 立委（扣除現任優勢）與 2026 縣市長在該選區得票的加權平均；補選投票率低、候選人未定，標準差取 sd 點。尚未納入候選人個人因素，正式提名後仍以此為基準。"}
+out["byelection2027"] = byelection_forecast()
 
 (D / "forecast.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 print(json.dumps({k: out[k] for k in ("signals", "overall_dpp_win_prob")}, ensure_ascii=False, indent=2))
