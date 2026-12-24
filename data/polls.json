@@ -103,6 +103,25 @@
       "metric_type": "governance"
     },
     {
+      "pollster": "台灣勵志協會",
+      "field_start": "2026-09-10",
+      "field_end": "2026-09-15",
+      "n": 1201,
+      "method": "CATI 分層隨機抽樣，市話 600＋手機 601；全國 20 歲以上，95% 信心水準誤差 ±2.83%",
+      "metric": "政府施政滿意度",
+      "value": 62.1,
+      "extra": {
+        "不滿意": 36.6
+      },
+      "verified": true,
+      "verified_on": "2026-12-25",
+      "executed_by": "故鄉市調",
+      "commissioned_by": "台灣勵志協會",
+      "url": "https://www.cmmedia.com.tw/home/articles/62994",
+      "_note": "題目問的是「政府目前施政表現」，不是賴清德個人；數值明顯高於同期美麗島，由模型的機構偏差修正處理。12/25 補收。中天新聞 Z3WgY2XYxK 同為 1,201 份；自由時報 5583338 寫 1,200 份，以分項加總 1,201 為準。協會由黃文局、曹興誠、苗博雅等人共同創辦（中天新聞）",
+      "metric_type": "governance"
+    },
+    {
       "pollster": "美麗島電子報 國政民調",
       "field_start": "2026-07-28",
       "field_end": "2026-07-30",
@@ -119,6 +138,42 @@
       "commissioned_by": "美麗島電子報（張佑宗教授問卷設計）",
       "url": "https://udn.com/news/story/6656/9671762",
       "_note": "12/8 全面檢查補收：原報導（聯合報 2026-08-05）載明期間、樣本、執行單位與數字",
+      "metric_type": "governance"
+    },
+    {
+      "pollster": "台灣勵志協會",
+      "field_start": "2026-07-15",
+      "field_end": "2026-07-19",
+      "n": 1200,
+      "method": "CATI 分層隨機抽樣，市話 600＋手機 600；全國 20 歲以上，95% 信心水準誤差 ±2.83%",
+      "metric": "政府施政滿意度",
+      "value": 56.3,
+      "extra": {
+        "不滿意": 42.0
+      },
+      "verified": true,
+      "verified_on": "2026-12-25",
+      "executed_by": "故鄉市調",
+      "commissioned_by": "台灣勵志協會",
+      "url": "https://www.ettoday.net/news/20260727/3208440.htm",
+      "_note": "題目問的是「政府目前施政表現」，不是賴清德個人；數值明顯高於同期美麗島，由模型的機構偏差修正處理。12/25 補收。ETtoday 刊整數 56／42，56.3 取自 9 月調查報導中的「上次調查」（信傳媒、中天）。與 kmt_primary 的 7 月調查是同一份",
+      "metric_type": "governance"
+    },
+    {
+      "pollster": "台灣勵志協會",
+      "field_start": "2026-05-20",
+      "field_end": "2026-05-24",
+      "n": 1201,
+      "method": "CATI 分層隨機抽樣，市話 601＋手機 600；全國 20 歲以上，95% 信心水準誤差 ±2.83%",
+      "metric": "政府施政滿意度",
+      "value": 59.0,
+      "extra": {},
+      "verified": true,
+      "verified_on": "2026-12-25",
+      "executed_by": "故鄉市調",
+      "commissioned_by": "台灣勵志協會",
+      "url": "https://newtalk.tw/news/view/2026-05-29/1038141",
+      "_note": "題目問的是「政府目前施政表現」，不是賴清德個人；數值明顯高於同期美麗島，由模型的機構偏差修正處理。12/25 補收。原報導只刊整數 59%，沒有列不滿意度；樣本與期間見 newtalk 2026-05-29/1038145、自由時報 5453889",
       "metric_type": "governance"
     },
     {

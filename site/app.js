@@ -512,7 +512,7 @@ function renderApprChart() {
   const rows = P.approval.slice().sort((a, b) => a.field_end.localeCompare(b.field_end));
   if (!rows.length) return;
   const t = s => Date.parse(s.slice(0, 10)), t0 = t(rows[0].field_end) - 864e6, t1 = t(rows.at(-1).field_end) + 864e6;
-  const narrow = host.clientWidth < 500, W = narrow ? 400 : 640, Hh = narrow ? 300 : 260, L = 30, R = narrow ? 118 : 150, T = 14, B = 30, lo = 30, hi = 60;
+  const narrow = host.clientWidth < 500, W = narrow ? 400 : 640, Hh = narrow ? 300 : 260, L = 30, R = narrow ? 118 : 150, T = 14, B = 30, lo = 30, hi = Math.max(60, Math.ceil(Math.max(...rows.map(a => a.value)) / 5) * 5);
   const X = s => L + (t(s) - t0) / (t1 - t0) * (W - L - R), Y = v => T + (1 - (v - lo) / (hi - lo)) * (Hh - T - B);
   const pal = ["#2547a8", "#c0392b", "#2e8b2e", "#8a5cc2", "#c98a12", "#16a5a5"];
   const groups = {}; rows.forEach(a => (groups[`${a.pollster}｜${MTN[a.metric_type] || "施政"}`] ||= []).push(a));
