@@ -489,8 +489,9 @@ function renderTrend() {
   const host = $("#trend-chart"); if (!host) return;
   if (H.length >= 2) {
     const vchg = H.filter((e, i) => i && e.model_version !== H[i - 1].model_version).map(e => `${e.date.slice(5)} 起 ${esc(e.model_version)}`);
+    const TV = H.flatMap(e => [e.p_dpp, e.claude_judgment, e.second_ai?.p, e.p_dpp_majority]).filter(v => v != null);  // 超出 40–80 時自動放寬，線才不會畫到圖外
     const narrow = host.clientWidth < 500;
-    CH.lines(host, { xs: H.map(e => e.date.slice(5)), min: 40, max: 80, width: narrow ? 400 : 640, labelEvery: Math.ceil(H.length / (narrow ? 4 : 8)), series: [
+    CH.lines(host, { xs: H.map(e => e.date.slice(5)), min: Math.min(40, Math.floor((Math.min(...TV) - 1) / 10) * 10), max: Math.max(80, Math.ceil((Math.max(...TV) + 1) / 10) * 10), width: narrow ? 400 : 640, labelEvery: Math.ceil(H.length / (narrow ? 4 : 8)), series: [
       { name: "模型", color: PC.DPP, values: H.map(e => e.p_dpp) },
       { name: "Claude 判讀", color: "#c98a12", values: H.map(e => e.claude_judgment ?? null) },
       { name: AI2, color: "#8a5cc2", values: H.map(e => e.second_ai?.p ?? null) },
@@ -503,7 +504,7 @@ function renderTrend() {
   const sgn = v => `${v > 0 ? "+" : ""}${fmt(v, 1)}`;
   w.innerHTML = Math.abs(ch.delta) < 0.05 && !parts.length
     ? `<p class="hint">和 ${esc(ch.vs)} 相比持平（${fmt(ch.now, 1)}%）。</p>`
-    : `${ch.version_changed ? `<p class="hint">⚠ 模型版本由 ${esc(ch.version_changed[0])} 改為 ${esc(ch.version_changed[1])}：今天的變化主要來自計算方法調整，不是民意變化。</p>` : ""}<p><b>今天為什麼變：</b>和 ${esc(ch.vs)} 相比 ${sgn(ch.delta)} 點（${fmt(ch.prev, 1)}% → ${fmt(ch.now, 1)}%）。${parts.map(p => `${SN[p.key] || p.key} ${sgn(p.delta_p)}（${fmt(p.signal_prev, 1) === fmt(p.signal_now, 1) ? "數值不變、權重隨時間變動" : `訊號 ${fmt(p.signal_prev, 1)}→${fmt(p.signal_now, 1)}`}）`).join("；")}${Math.abs(ch.other) >= 0.1 ? `；其他（候選人與情境機率、交互作用）${sgn(ch.other)}` : ""}。</p><p class="hint">${esc(ch._note)}</p>`;
+    : `${ch.version_changed ? `<p class="hint">⚠ 模型版本由 ${esc(ch.version_changed[0])} 改為 ${esc(ch.version_changed[1])}：今天的變化主要來自計算方法調整，不是民意變化。</p>` : ""}<p><b>今天為什麼變：</b>和 ${esc(ch.vs)} 相比 ${sgn(ch.delta)} 點（${fmt(ch.prev, 1)}% → ${fmt(ch.now, 1)}%）。${parts.map(p => `${SN[p.key] || p.key} ${sgn(p.delta_p)}（${fmt(p.signal_prev, 1) === fmt(p.signal_now, 1) ? "數值不變、權重隨時間變動" : `訊號 ${fmt(p.signal_prev, 1)}→${fmt(p.signal_now, 1)}`}）`).join("；")}${Math.abs(ch.other) >= 0.1 ? `${parts.length ? "；" : ""}其他（候選人與情境機率、交互作用）${sgn(ch.other)}` : ""}。</p><p class="hint">${esc(ch._note)}</p>`;
 }
 
 // ---------- 各機構滿意度趨勢（時間軸，同機構同題型連線；空心點＝換到基準機構口徑後） ----------

@@ -174,6 +174,35 @@
     "KHH-8": 91.9,
     "KIN-1": null
    }
+  },
+  {
+   "date": "2026-12-27",
+   "model_version": "v1.8",
+   "forecasters": {
+    "Claude 模型": {
+     "p_dpp": 81.3,
+     "dpp_two_party": 52.21,
+     "dpp_seats": 67.0,
+     "p_dpp_majority": 82.4
+    },
+    "Claude 判讀": {
+     "p_dpp": 72.0
+    },
+    "Gemini": {
+     "p_dpp": 60.0,
+     "model": "Claude Sonnet 5.5 (Medium)"
+    }
+   },
+   "byelection2027": {
+    "TXG-7": 89.5,
+    "CHA-4": 77.3,
+    "YUN-2": 88.2,
+    "CYQ-1": 92.6,
+    "CYI-1": 69.7,
+    "TNN-3": 99.2,
+    "KHH-8": 91.9,
+    "KIN-1": null
+   }
   }
  ]
 }
