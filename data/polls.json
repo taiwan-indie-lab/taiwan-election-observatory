@@ -2,6 +2,27 @@
   "_note": "民調原始紀錄。每筆需標註來源、執行單位、調查期間、樣本數、題型。數字為公開報導所載，未經原始報告覆核者標 verified=false。 executed_by＝實際執行調查的機構（用於套用民調機構評分）。 approval 的 metric_type：governance＝施政／執政滿意度，personal＝對總統個人的滿意度或聲望（如 TVBS 政治人物聲望調查）；模型會估計各機構相對基準機構的落差（機構偏差）後再平均。",
   "approval": [
     {
+      "pollster": "美麗島電子報 國政民調",
+      "field_start": "2026-12-21",
+      "field_end": "2026-12-23",
+      "n": 1206,
+      "method": "市話＋手機雙底冊電話調查（市話 726＋手機 480），戶籍於台閩地區年滿 20 歲，依戶籍地、性別、年齡、教育程度多重反覆加權，95% 信心水準誤差 ±2.82%",
+      "metric": "賴清德執政滿意度",
+      "value": 47.5,
+      "extra": {
+        "不滿意": 45.5,
+        "信任度": 46.8,
+        "不信任": 40.4
+      },
+      "verified": true,
+      "verified_on": "2026-12-26",
+      "executed_by": "趨勢",
+      "commissioned_by": "美麗島電子報",
+      "url": "https://news.tvbs.com.tw/politics/4070370",
+      "_note": "2026-12-24 公布的 12 月國政民調（原始頁 my-formosa.com.tw/article/bb82a3b8-2b35-44df-8420-571aa1f8155f，報表為 PDF，未下載核對）；中時 20261225003343 滿意度數字一致。執行單位沿用同系列前幾期（趨勢），本期報導未寫明",
+      "metric_type": "governance"
+    },
+    {
       "pollster": "TVBS 民調中心",
       "field_start": "2026-12-08",
       "field_end": "2026-12-14",
@@ -217,6 +238,106 @@
     }
   ],
   "head_to_head": [
+    {
+      "pollster": "美麗島電子報 國政民調",
+      "field_start": "2026-12-21",
+      "field_end": "2026-12-23",
+      "n": 1206,
+      "method": "市話＋手機雙底冊電話調查（市話 726＋手機 480），戶籍於台閩地區年滿 20 歲，依戶籍地、性別、年齡、教育程度多重反覆加權，95% 信心水準誤差 ±2.82%",
+      "type": "一對一",
+      "results": {
+        "賴清德": 46.0,
+        "蔣萬安": 39.4
+      },
+      "undecided": 14.6,
+      "survey_id": "formosa-2026-12",
+      "verified": true,
+      "verified_on": "2026-12-26",
+      "executed_by": "趨勢",
+      "commissioned_by": "美麗島電子報",
+      "url": "https://news.ltn.com.tw/news/politics/breakingnews/5683300",
+      "_note": "同一份調查的 5 組假設對決之一（同一批受訪者，不是 5 份獨立民調）；聯合報 9961900、TVBS 4070370 數字一致"
+    },
+    {
+      "pollster": "美麗島電子報 國政民調",
+      "field_start": "2026-12-21",
+      "field_end": "2026-12-23",
+      "n": 1206,
+      "method": "市話＋手機雙底冊電話調查（市話 726＋手機 480），戶籍於台閩地區年滿 20 歲，依戶籍地、性別、年齡、教育程度多重反覆加權，95% 信心水準誤差 ±2.82%",
+      "type": "一對一",
+      "results": {
+        "賴清德": 46.0,
+        "侯友宜": 37.1
+      },
+      "undecided": 16.9,
+      "survey_id": "formosa-2026-12",
+      "verified": true,
+      "verified_on": "2026-12-26",
+      "executed_by": "趨勢",
+      "commissioned_by": "美麗島電子報",
+      "url": "https://news.ltn.com.tw/news/politics/breakingnews/5683300",
+      "_note": "同一份調查的 5 組假設對決之一（同一批受訪者，不是 5 份獨立民調）；聯合報 9961900、TVBS 4070370 數字一致"
+    },
+    {
+      "pollster": "美麗島電子報 國政民調",
+      "field_start": "2026-12-21",
+      "field_end": "2026-12-23",
+      "n": 1206,
+      "method": "市話＋手機雙底冊電話調查（市話 726＋手機 480），戶籍於台閩地區年滿 20 歲，依戶籍地、性別、年齡、教育程度多重反覆加權，95% 信心水準誤差 ±2.82%",
+      "type": "一對一",
+      "results": {
+        "賴清德": 47.6,
+        "盧秀燕": 35.1
+      },
+      "undecided": 17.3,
+      "survey_id": "formosa-2026-12",
+      "verified": true,
+      "verified_on": "2026-12-26",
+      "executed_by": "趨勢",
+      "commissioned_by": "美麗島電子報",
+      "url": "https://news.ltn.com.tw/news/politics/breakingnews/5683300",
+      "_note": "同一份調查的 5 組假設對決之一（同一批受訪者，不是 5 份獨立民調）；聯合報 9961900、TVBS 4070370 數字一致"
+    },
+    {
+      "pollster": "美麗島電子報 國政民調",
+      "field_start": "2026-12-21",
+      "field_end": "2026-12-23",
+      "n": 1206,
+      "method": "市話＋手機雙底冊電話調查（市話 726＋手機 480），戶籍於台閩地區年滿 20 歲，依戶籍地、性別、年齡、教育程度多重反覆加權，95% 信心水準誤差 ±2.82%",
+      "type": "一對一",
+      "results": {
+        "賴清德": 49.6,
+        "韓國瑜": 36.2
+      },
+      "undecided": 14.2,
+      "survey_id": "formosa-2026-12",
+      "verified": true,
+      "verified_on": "2026-12-26",
+      "executed_by": "趨勢",
+      "commissioned_by": "美麗島電子報",
+      "url": "https://news.ltn.com.tw/news/politics/breakingnews/5683300",
+      "_note": "同一份調查的 5 組假設對決之一（同一批受訪者，不是 5 份獨立民調）；聯合報 9961900、TVBS 4070370 數字一致"
+    },
+    {
+      "pollster": "美麗島電子報 國政民調",
+      "field_start": "2026-12-21",
+      "field_end": "2026-12-23",
+      "n": 1206,
+      "method": "市話＋手機雙底冊電話調查（市話 726＋手機 480），戶籍於台閩地區年滿 20 歲，依戶籍地、性別、年齡、教育程度多重反覆加權，95% 信心水準誤差 ±2.82%",
+      "type": "一對一",
+      "results": {
+        "賴清德": 55.4,
+        "鄭麗文": 19.7
+      },
+      "undecided": 24.9,
+      "survey_id": "formosa-2026-12",
+      "verified": true,
+      "verified_on": "2026-12-26",
+      "executed_by": "趨勢",
+      "commissioned_by": "美麗島電子報",
+      "url": "https://news.ltn.com.tw/news/politics/breakingnews/5683300",
+      "_note": "同一份調查的 5 組假設對決之一（同一批受訪者，不是 5 份獨立民調）；聯合報 9961900、TVBS 4070370 數字一致"
+    },
     {
       "pollster": "負數票協會／風傳媒",
       "field_start": "2026-06-08",

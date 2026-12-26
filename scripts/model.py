@@ -449,7 +449,8 @@ def change_breakdown():
     base = fast_blend(pv["core"])
     parts = []
     for k in keys:
-        dc = wn.get(k, 0) * signals[k] - pv["weights"].get(k, 0) * pv["signals"][k]
+        # 以前一天的核心值為基準（權重和為 1，加總不變）：權重變動時，只有訊號偏離核心值的部分才算貢獻，不會出現「數值沒變卻 −27 點」
+        dc = wn.get(k, 0) * (signals[k] - pv["core"]) - pv["weights"].get(k, 0) * (pv["signals"][k] - pv["core"])
         dp = fast_blend(pv["core"] + dc) - base
         parts.append({"key": k, "signal_prev": pv["signals"][k], "signal_now": signals[k], "delta_core": round(dc, 3), "delta_p": round(dp, 2)})
     delta = round(blend, 1) - pv["p_dpp"]
