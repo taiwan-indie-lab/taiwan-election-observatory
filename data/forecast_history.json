@@ -608,8 +608,8 @@
    "dpp_seats": 65.0,
    "claude_judgment": 70.0,
    "second_ai": {
-    "p": 60.0,
-    "model": "未標示模型（Antigravity 排程）"
+    "p": 58.0,
+    "model": "gemini-3.5-flash"
    }
   }
  ]
