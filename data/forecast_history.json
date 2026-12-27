@@ -639,6 +639,34 @@
     "p": 60.0,
     "model": "Claude Sonnet 5.5 (Medium)"
    }
+  },
+  {
+   "date": "2026-12-28",
+   "model_version": "v1.8",
+   "p_dpp": 81.3,
+   "core": 52.21,
+   "signals": {
+    "fund": 47.94,
+    "poll": 61.12,
+    "appr": 49.13,
+    "local": 51.01,
+    "acad": 58.75
+   },
+   "weights": {
+    "fund": 0.315,
+    "poll": 0.18,
+    "appr": 0.225,
+    "local": 0.18,
+    "acad": 0.1
+   },
+   "approval_avg": 47.52,
+   "p_dpp_majority": 82.4,
+   "dpp_seats": 67.0,
+   "claude_judgment": 72.0,
+   "second_ai": {
+    "p": 61.0,
+    "model": "Claude Sonnet 5.5 (Medium)"
+   }
   }
  ]
 }
