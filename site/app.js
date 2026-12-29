@@ -572,7 +572,7 @@ function renderCandidates() {
   const CJ = D.candidates; if (!CJ) return;
   const share = {}; F.matchups.forEach(m => { share[m.opp] = (share[m.opp] || 0) + m.likelihood; });
   $("#cand-board").innerHTML = Object.entries(CJ.parties).map(([k, p]) => `<div class="cand-col"><h4><span class="pill" style="background:${PC[k]}">${PILL1[k] || p.name.slice(0, 1)}</span>${p.name}</h4>
-    ${p.candidates.map(c => { const [sl, sc] = STATUS[c.status] || [c.status, "#888"]; const pr = k === "KMT" ? share[c.name] : null;
+    ${p.candidates.map(c => { const inUse = c.status === "placeholder" && F.matchups.some(m => m.tpp_candidate === c.name); const [sl, sc] = inUse ? ["備用（使用中）", "#b4572b"] : STATUS[c.status] || [c.status, "#888"]; const pr = k === "KMT" ? share[c.name] : null;
       return `<div class="cand ${c.status === "withdrawn" ? "out" : ""}"><div class="cn">${esc(c.name)}<span class="st" style="border-color:${sc};color:${sc}">${sl}</span></div>
         ${pr != null ? `<div class="cbar2"><i style="width:${pr * 100}%;background:${PC[k]}"></i></div><div class="hint" style="margin:2px 0 4px">成為在野主要對手的機率 ${fmt(pr * 100, 0)}%</div>` : ""}
         <div class="hint" style="margin:0">${esc(c.note)}</div>${c.status === "placeholder" && F.tpp_placeholder_check?.name === c.name ? `<div class="hint" style="margin:4px 0 0">敏感度：若三腳督改由此代表，綜合勝率 ${fmt(F.tpp_placeholder_check.overall, 1)}%（目前 ${fmt(F.overall_dpp_win_prob, 1)}%）。</div>` : ""}</div>`; }).join("")}
