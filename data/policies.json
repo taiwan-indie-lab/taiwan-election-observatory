@@ -2360,8 +2360,8 @@
   "大部分URL都打開核對過標題和日期。CNA 202604100097（鄭習會）、CNA 202602120126（4不變）、CNA 202603220042（綠能）、CNA 202511260013（1.25兆）、CNA 202512150250、CNA 202605190104、PTS 784479這幾則只從搜尋結果核對，原文沒有打開。"
  ],
  "byelection2027": {
-  "as_of": "2026-12-29",
-  "notes": "截至2026-12-29上午，正式提名的有國民黨楊鎮浯（金門縣，12/16中常會通過徵召），以及民眾黨吳皇昇（臺中市第7）、賴銀柱（彰化縣第4，兩人12/28臨時中央委員會通過徵召）。國民黨台中市黨部稱該區會藍白合，12/30公布結果；彰化本週三天辦內參民調，元旦再協調。民進黨協調小組預計12/29下午再開會，12/30中執會正式提名。中選會預計12/29發布選舉公告。其餘人選為媒體報導、會議討論名單或地方推薦（status=reported）。",
+  "as_of": "2026-12-31",
+  "notes": "截至2026-12-31上午，正式提名共10人：民進黨7人（12/30中執會通過：劉方慈、吳音寧、蘇治芬、翁章梁、曾錦源、王義川、高閔琳，金門不提名）、民眾黨吳皇昇與賴銀柱、國民黨楊鎮浯（金門）。國民黨其餘7區未定，12/30中常會授權主席核定，下週中常會備查；彰化元旦再協調，台中不排除不提名、由吳皇昇代表藍白。其餘人選為媒體報導或自行表態。民進黨未獲提名者已從名單移除。",
   "timing": {
    "text": "中選會2026-12-18委員會議決定：2027-03-13（星期六）投票，上午8時至下午4時。12/29發布選舉公告，2027-01-04至01-08受理候選人登記，02-03抽籤決定號次，03-02公告候選人名單，03-03至03-12公辦政見發表會，03-19公告當選人名單。法定期限為2027-03-24前完成投票。第11屆立委任期至2028-01-31。",
    "sources": [
@@ -2381,8 +2381,14 @@
   },
   "strategy": [
    {
-    "text": "民眾黨12/16中央委員會完成補選提名作業要點備查，成立專責工作小組（秘書長周榆修召集）評估8個選區的人選、勝選可能與政黨合作，建議人選報黨主席後由中央委員會議通過；對政黨合作稱「開大門走大路」。尚未公布人選。12/21黃國昌受訪表示，民眾黨會推出自己人選但「不會為提名而提名」，8個選區應不會全數提名，第一波提名作業預計12/25前完成；選後與國民黨中央沒有聯繫。12/23民眾黨台南市黨部宣布推黨代表楊家宜參選台南第3選區，黨中央回應「以黨中央的評估及正式提名結果為準」。12/24楊家宜宣布投入，將依黨內程序爭取提名；12/26聯合報報導，民眾黨不再等待與國民黨協商，擬先徵召台中、彰化兩區人選，最快12/28經中央委員會通過後公布。12/27黃國昌證實，將在12/28臨時中央委員會提案徵召吳皇昇、賴銀柱，理由是1月4日就要登記、戶籍問題只剩一天可處理。12/28臨時中央委員會通過徵召兩人；發言人張彤表示仍在接觸其他潛在人選，若有結果將於12/30中央委員會後公布，並稱國民黨中央目前沒有協調窗口，民眾黨會按自己的步調進行。",
+    "text": "民眾黨12/16中央委員會完成補選提名作業要點備查，成立專責工作小組（秘書長周榆修召集）評估8個選區的人選、勝選可能與政黨合作，建議人選報黨主席後由中央委員會議通過；對政黨合作稱「開大門走大路」。尚未公布人選。12/21黃國昌受訪表示，民眾黨會推出自己人選但「不會為提名而提名」，8個選區應不會全數提名，第一波提名作業預計12/25前完成；選後與國民黨中央沒有聯繫。12/23民眾黨台南市黨部宣布推黨代表楊家宜參選台南第3選區，黨中央回應「以黨中央的評估及正式提名結果為準」。12/24楊家宜宣布投入，將依黨內程序爭取提名；12/26聯合報報導，民眾黨不再等待與國民黨協商，擬先徵召台中、彰化兩區人選，最快12/28經中央委員會通過後公布。12/27黃國昌證實，將在12/28臨時中央委員會提案徵召吳皇昇、賴銀柱，理由是1月4日就要登記、戶籍問題只剩一天可處理。12/28臨時中央委員會通過徵召兩人；發言人張彤表示仍在接觸其他潛在人選，若有結果將於12/30中央委員會後公布，並稱國民黨中央目前沒有協調窗口，民眾黨會按自己的步調進行。12/30黃國昌在記者會表示，台南、嘉義市有黨員與支持者爭取提名，持續評估，1月6日中央委員會再討論第二波；仍未接到國民黨中央訊息，只有地方黨部交換資訊。",
     "sources": [
+     {
+      "title": "黃國昌：台南嘉義立委補選有人爭取提名　民眾黨持續評估",
+      "publisher": "中央社",
+      "date": "2026-12-30",
+      "url": "https://www.cna.com.tw/news/aipl/202612300220.aspx"
+     },
      {
       "title": "民眾黨立委補選 徵召吳皇昇選台中、賴銀柱拚彰化",
       "publisher": "自由時報（中央社稿）",
@@ -2446,8 +2452,14 @@
     ]
    },
    {
-    "text": "民進黨12/9中執會通過補選徵召辦法，成立9人協調小組（共同召集人：秘書長徐國勇、新境界文教基金會副董事長邱義仁）徵詢人選；原則同意獲徵召並當選者，2028年同選區立委優先提名，落選則回歸黨內初選，須送全代會追認。協調小組12/23首次開會盤點各區人選，徐國勇表示最終徵召權在主席賴清德，會中名單一併呈報；12/30中執會正式提名，之前預計12/29再開一次會。賴清德先前希望盡量不找剛當選、尚未就任的議員，與會人士說這不是絕對排除。12/28中央社報導時程不變，最後名單由賴清德裁定。",
+    "text": "民進黨12/9中執會通過補選徵召辦法，成立9人協調小組（共同召集人：秘書長徐國勇、新境界文教基金會副董事長邱義仁）徵詢人選；原則同意獲徵召並當選者，2028年同選區立委優先提名，落選則回歸黨內初選，須送全代會追認。協調小組12/23首次開會盤點各區人選，徐國勇表示最終徵召權在主席賴清德，會中名單一併呈報；12/30中執會正式提名，之前預計12/29再開一次會。賴清德先前希望盡量不找剛當選、尚未就任的議員，與會人士說這不是絕對排除。12/28中央社報導時程不變，最後名單由賴清德裁定。12/29協調小組提出建議名單，12/30中執會通過7人徵召名單；賴清德要求候選人全力爭取勝利、當選的縣市長負起輔選重責。",
     "sources": [
+     {
+      "title": "劉方慈選台中！民進黨今正式提名7選將戰立委補選",
+      "publisher": "中時新聞網",
+      "date": "2026-12-30",
+      "url": "https://www.chinatimes.com/realtimenews/20261230003448-260407"
+     },
      {
       "title": "民進黨立委補選協調小組29日再開會 30日中執會提名",
       "publisher": "中央社",
@@ -2487,8 +2499,20 @@
     ]
    },
    {
-    "text": "國民黨12/9中常會通過補選提名辦法，同樣採徵召；主席鄭麗文表示會一併考量選區內無黨籍或其他在野黨的意願，並責成地方黨部徵詢人選。12/16中常會通過徵召楊鎮浯參選金門縣；其餘7區仍在徵詢，尚無藍白協調結果。台南市黨部主委謝龍介12/23表示，藍白合作是大方向，補選尊重黨中央規畫；台南人選預計等正副議長選舉後敲定；國民黨台南市議會黨團發言人蔡育輝表示，國民黨一定會推人選，會與民眾黨協調，協調不成就比民調。12/27台中市黨部主委蘇柏興轉述鄭麗文說法：單一選區傾向藍白合，但民眾黨人選要能讓國民黨接受；已在徵詢有意願的黨員，12/30中常會公布結果。12/28蘇柏興表示台中「一定會藍白合」，鄭麗文也稱會藍白合，預計12/30公布；同日黨中央到彰化主持協調會沒有結論，決定本週辦內參民調供參考（12/29起三天，聯合報），提名以協調為主，元旦再開會。",
+    "text": "國民黨12/9中常會通過補選提名辦法，同樣採徵召；主席鄭麗文表示會一併考量選區內無黨籍或其他在野黨的意願，並責成地方黨部徵詢人選。12/16中常會通過徵召楊鎮浯參選金門縣；其餘7區仍在徵詢，尚無藍白協調結果。台南市黨部主委謝龍介12/23表示，藍白合作是大方向，補選尊重黨中央規畫；台南人選預計等正副議長選舉後敲定；國民黨台南市議會黨團發言人蔡育輝表示，國民黨一定會推人選，會與民眾黨協調，協調不成就比民調。12/27台中市黨部主委蘇柏興轉述鄭麗文說法：單一選區傾向藍白合，但民眾黨人選要能讓國民黨接受；已在徵詢有意願的黨員，12/30中常會公布結果。12/28蘇柏興表示台中「一定會藍白合」，鄭麗文也稱會藍白合，預計12/30公布；同日黨中央到彰化主持協調會沒有結論，決定本週辦內參民調供參考（12/29起三天，聯合報），提名以協調為主，元旦再開會。12/30中常會沒有公布台中結果：通過授權主席核定尚未決定的選區人選、提報下週中常會備查；鄭麗文稱很快會公布提名或支持的人選，對黃敏惠（嘉義市）有最高期待，也肯定無黨籍吳品叡（嘉義縣）。蘇柏興表示台中只剩林家興有意願，不排除最後不提名、由吳皇昇代表藍白。",
     "sources": [
+     {
+      "title": "立委補選…藍擬推顏婉儒戰蘇治芬 綠徵召劉方慈",
+      "publisher": "聯合報",
+      "date": "2026-12-31",
+      "url": "https://udn.com/news/story/125103/9972000"
+     },
+     {
+      "title": "台中立委補選藍營僅剩1人有意願　市黨部：「藍白合」不排除不提名",
+      "publisher": "TVBS新聞網",
+      "date": "2026-12-30",
+      "url": "https://news.tvbs.com.tw/politics/4072989"
+     },
      {
       "title": "拚立委補選》國民黨：台中會藍白合 彰化辦內參民調",
       "publisher": "自由時報",
@@ -2646,128 +2670,23 @@
     "reason": "當選臺中市長",
     "candidates": [
      {
-      "name": "張玉嬿",
+      "name": "劉方慈",
       "party": "DPP",
-      "status": "reported",
-      "background": "臺中市議員（太平區），中時報導呼聲最高",
+      "status": "nominee",
+      "background": "民視新聞主播，未入黨；12/30民進黨中執會通過徵召",
       "points": [],
       "sources": [
        {
-        "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
-        "publisher": "今周刊",
-        "date": "2026-11-29",
-        "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
-       }
-      ]
-     },
-     {
-      "name": "林德宇",
-      "party": "DPP",
-      "status": "reported",
-      "background": "臺中市議員，自由時報報導傳出被民進黨點名",
-      "points": [],
-      "sources": [
+        "title": "劉方慈選台中！民進黨今正式提名7選將戰立委補選",
+        "publisher": "中時新聞網",
+        "date": "2026-12-30",
+        "url": "https://www.chinatimes.com/realtimenews/20261230003448-260407"
+       },
        {
-        "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
-        "publisher": "今周刊",
-        "date": "2026-11-29",
-        "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
-       }
-      ]
-     },
-     {
-      "name": "陳世凱",
-      "party": "DPP",
-      "status": "reported",
-      "background": "交通部長；聯合報12/29報導民進黨傾向讓他續留內閣",
-      "points": [],
-      "sources": [
-       {
-        "title": "立委補選下周登記…綠29日討論 藍見招拆招 白搶亮牌",
+        "title": "民進黨通過7立委補選名單 賴清德讚劉方慈客觀溫暖有國際觀",
         "publisher": "聯合報",
-        "date": "2026-12-29",
-        "url": "https://udn.com/news/story/125103/9967399"
-       },
-       {
-        "title": "區域立委補選名單浮現　民進黨30日中執會提名",
-        "publisher": "中央社",
-        "date": "2026-12-27",
-        "url": "https://www.cna.com.tw/news/aipl/202612270103.aspx"
-       },
-       {
-        "title": "綠營立委補選盤點人選 蘇治芬翁章梁陳世凱獲點名",
-        "publisher": "自由時報",
-        "date": "2026-12-23",
-        "url": "https://news.ltn.com.tw/news/politics/breakingnews/5681949"
-       },
-       {
-        "title": "民進黨立委補選討論名單曝光！翁章梁、蘇治芬幾乎確定出線、王義川參戰機率高",
-        "publisher": "Newtalk新聞",
-        "date": "2026-12-24",
-        "url": "https://newtalk.tw/news/view/2026-12-24/1078521"
-       }
-      ]
-     },
-     {
-      "name": "何明杰",
-      "party": "DPP",
-      "status": "reported",
-      "background": "前臺中市議員（太平）；中央社12/27列為民進黨內評估人選之一",
-      "points": [],
-      "sources": [
-       {
-        "title": "民進黨立委補選協調小組29日再開會 30日中執會提名",
-        "publisher": "中央社",
-        "date": "2026-12-28",
-        "url": "https://www.cna.com.tw/news/aipl/202612280269.aspx"
-       },
-       {
-        "title": "區域立委補選名單浮現　民進黨30日中執會提名",
-        "publisher": "中央社",
-        "date": "2026-12-27",
-        "url": "https://www.cna.com.tw/news/aipl/202612270103.aspx"
-       },
-       {
-        "title": "綠立委補選名單月底拍板！陳世凱被點名戰台中 台南再陷「賴妃之爭」",
-        "publisher": "TVBS新聞網",
-        "date": "2026-12-23",
-        "url": "https://news.tvbs.com.tw/politics/4069687"
-       },
-       {
-        "title": "民進黨立委補選討論名單曝光！翁章梁、蘇治芬幾乎確定出線、王義川參戰機率高",
-        "publisher": "Newtalk新聞",
-        "date": "2026-12-24",
-        "url": "https://newtalk.tw/news/view/2026-12-24/1078521"
-       }
-      ]
-     },
-     {
-      "name": "李天生",
-      "party": "DPP",
-      "status": "reported",
-      "background": "臺中市議員；列入民進黨協調小組12/23討論",
-      "points": [],
-      "sources": [
-       {
-        "title": "綠營立委補選盤點人選 蘇治芬翁章梁陳世凱獲點名",
-        "publisher": "自由時報",
-        "date": "2026-12-23",
-        "url": "https://news.ltn.com.tw/news/politics/breakingnews/5681949"
-       }
-      ]
-     },
-     {
-      "name": "王翼升",
-      "party": "DPP",
-      "status": "reported",
-      "background": "律師；中央社12/28報導也被民進黨納入考量",
-      "points": [],
-      "sources": [
-       {
-        "title": "民進黨立委補選協調小組29日再開會 30日中執會提名",
-        "publisher": "中央社",
-        "date": "2026-12-28",
-        "url": "https://www.cna.com.tw/news/aipl/202612280269.aspx"
+        "date": "2026-12-30",
+        "url": "https://udn.com/news/story/125103/9971190"
        }
       ]
      },
@@ -2775,9 +2694,15 @@
       "name": "林家興",
       "party": "KMT",
       "status": "reported",
-      "background": "2024年本選區國民黨候選人；臉書表示思考未來何去何從",
+      "background": "前台中市工策會副總幹事；國民黨台中市黨部12/30稱目前只有他有參選意願，希望以民調決定；國民黨不排除不提名",
       "points": [],
       "sources": [
+       {
+        "title": "台中立委補選藍營僅剩1人有意願　市黨部：「藍白合」不排除不提名",
+        "publisher": "TVBS新聞網",
+        "date": "2026-12-30",
+        "url": "https://news.tvbs.com.tw/politics/4072989"
+       },
        {
         "title": "民進黨7席、國民黨1席立委補選戰開打！藍綠白潛在接班人選一次看",
         "publisher": "NOWnews今日新聞",
@@ -2795,36 +2720,6 @@
         "publisher": "聯合報",
         "date": "2026-12-10",
         "url": "https://udn.com/news/story/125082/9931348"
-       }
-      ]
-     },
-     {
-      "name": "鄭照新",
-      "party": "KMT",
-      "status": "reported",
-      "background": "臺中市副市長；國民黨立委黃健豪12月10日點名為適合人選，本人未表態",
-      "points": [],
-      "sources": [
-       {
-        "title": "盧秀燕被點名補選台中立委 黃健豪：「以戰養戰」可推鄭照新、林家興",
-        "publisher": "聯合報",
-        "date": "2026-12-10",
-        "url": "https://udn.com/news/story/125082/9931348"
-       }
-      ]
-     },
-     {
-      "name": "黃佳恬",
-      "party": "KMT",
-      "status": "reported",
-      "background": "壹蘋新聞網報導有意爭取國民黨提名",
-      "points": [],
-      "sources": [
-       {
-        "title": "立委補選名單｜楊鎮浯拚金門、民眾黨出戰中彰！8選區藍綠白名單一次看",
-        "publisher": "壹蘋新聞網",
-        "date": "2026-12-28",
-        "url": "https://news.nextapple.com/politics/20261228/22CB5896E922F282ED9DD8895C9143FE"
        }
       ]
      },
@@ -2858,39 +2753,6 @@
         "publisher": "聯合報",
         "date": "2026-12-26",
         "url": "https://udn.com/news/story/125082/9963675"
-       }
-      ]
-     },
-     {
-      "name": "江和樹",
-      "party": "TPP",
-      "status": "reported",
-      "background": "臺中市議員；12/14曾同意由民眾黨台中市黨部推薦，12/23明確表示無意參選",
-      "points": [],
-      "sources": [
-       {
-        "title": "獨／民眾黨不等了 傳徵召吳皇昇戰台中立委補選、彰化也有人選",
-        "publisher": "聯合報",
-        "date": "2026-12-26",
-        "url": "https://udn.com/news/story/125082/9963675"
-       },
-       {
-        "title": "台中立委補選藍綠白都有人表態 何欣純：尊重黨內提名機制",
-        "publisher": "中廣新聞網（LINE TODAY轉載）",
-        "date": "2026-11-30",
-        "url": "https://today.line.me/tw/v3/article/5yOm1nV"
-       },
-       {
-        "title": "民進黨7席、國民黨1席立委補選戰開打！藍綠白潛在接班人選一次看",
-        "publisher": "NOWnews今日新聞",
-        "date": "2026-11-29",
-        "url": "https://www.nownews.com/news/6896699"
-       },
-       {
-        "title": "江和樹點頭參戰台中立委補選 不排除用民調與國民黨決定最強人選",
-        "publisher": "聯合報",
-        "date": "2026-12-14",
-        "url": "https://udn.com/news/story/125082/9938375"
        }
       ]
      },
@@ -2936,39 +2798,24 @@
     "reason": "當選彰化縣長",
     "candidates": [
      {
-      "name": "魏明谷",
-      "party": "DPP",
-      "status": "reported",
-      "background": "前彰化縣長（新系）；民進黨協調小組12/23會中有人力薦，待賴清德裁決",
-      "points": [],
-      "sources": [
-       {
-        "title": "綠營立委補選盤點人選 蘇治芬翁章梁陳世凱獲點名",
-        "publisher": "自由時報",
-        "date": "2026-12-23",
-        "url": "https://news.ltn.com.tw/news/politics/breakingnews/5681949"
-       },
-       {
-        "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
-        "publisher": "今周刊",
-        "date": "2026-11-29",
-        "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
-       },
-       {
-        "title": "立院8席出缺 民進黨7席保衛戰",
-        "publisher": "蕃新聞",
-        "date": "2026-11-29",
-        "url": "https://n.yam.com/Article/20261129737951"
-       }
-      ]
-     },
-     {
       "name": "吳音寧",
       "party": "DPP",
-      "status": "reported",
-      "background": "行政院中部聯合服務中心副執行長；列入民進黨協調小組討論，2024年參選的是彰化第3選區，是否願意跨區待協調（中央社12/27）",
+      "status": "nominee",
+      "background": "行政院中部聯合服務中心副執行長；12/30民進黨中執會通過徵召",
       "points": [],
       "sources": [
+       {
+        "title": "劉方慈選台中！民進黨今正式提名7選將戰立委補選",
+        "publisher": "中時新聞網",
+        "date": "2026-12-30",
+        "url": "https://www.chinatimes.com/realtimenews/20261230003448-260407"
+       },
+       {
+        "title": "民進黨通過7立委補選名單 賴清德讚劉方慈客觀溫暖有國際觀",
+        "publisher": "聯合報",
+        "date": "2026-12-30",
+        "url": "https://udn.com/news/story/125103/9971190"
+       },
        {
         "title": "區域立委補選名單浮現　民進黨30日中執會提名",
         "publisher": "中央社",
@@ -2980,33 +2827,6 @@
         "publisher": "自由時報",
         "date": "2026-12-23",
         "url": "https://news.ltn.com.tw/news/politics/breakingnews/5681949"
-       },
-       {
-        "title": "民進黨7席、國民黨1席立委補選戰開打！藍綠白潛在接班人選一次看",
-        "publisher": "NOWnews今日新聞",
-        "date": "2026-11-29",
-        "url": "https://www.nownews.com/news/6896699"
-       }
-      ]
-     },
-     {
-      "name": "張欣倩",
-      "party": "DPP",
-      "status": "reported",
-      "background": "彰化縣議員當選人，自由時報稱民進黨內呼聲高；賴清德希望盡量不找剛當選的議員",
-      "points": [],
-      "sources": [
-       {
-        "title": "彰化立委補選國民黨人選未定 魏平政呼聲高：尊重黨中央與大家意見",
-        "publisher": "自由時報",
-        "date": "2026-12-19",
-        "url": "https://news.ltn.com.tw/news/Changhua/breakingnews/5677909"
-       },
-       {
-        "title": "幕後》民進黨8席立委補選 這些選區恐成破口",
-        "publisher": "中時新聞網",
-        "date": "2026-12-19",
-        "url": "https://www.chinatimes.com/realtimenews/20261219003181-260407"
        }
       ]
      },
@@ -3185,42 +3005,24 @@
     "reason": "當選雲林縣長（重新計票後差距150票，中選會2026-12-18公告更正票數，當選人不變）",
     "candidates": [
      {
-      "name": "李泓儀",
-      "party": "DPP",
-      "status": "reported",
-      "background": "前崙背鄉長",
-      "points": [],
-      "sources": [
-       {
-        "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
-        "publisher": "今周刊",
-        "date": "2026-11-29",
-        "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
-       }
-      ]
-     },
-     {
-      "name": "張燕容",
-      "party": "DPP",
-      "status": "reported",
-      "background": "現任斗南農會（今周刊報導）",
-      "points": [],
-      "sources": [
-       {
-        "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
-        "publisher": "今周刊",
-        "date": "2026-11-29",
-        "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
-       }
-      ]
-     },
-     {
       "name": "蘇治芬",
       "party": "DPP",
-      "status": "reported",
-      "background": "前雲林縣長、前立委；據轉述，民進黨協調小組12/23會中對其參選較無異議，待12/30中執會。12/24縣長當選人劉建國公開支持；本人稱黨中央尚未正式徵詢、還沒有具體想法",
+      "status": "nominee",
+      "background": "前雲林縣長；12/30民進黨中執會通過徵召",
       "points": [],
       "sources": [
+       {
+        "title": "劉方慈選台中！民進黨今正式提名7選將戰立委補選",
+        "publisher": "中時新聞網",
+        "date": "2026-12-30",
+        "url": "https://www.chinatimes.com/realtimenews/20261230003448-260407"
+       },
+       {
+        "title": "民進黨通過7立委補選名單 賴清德讚劉方慈客觀溫暖有國際觀",
+        "publisher": "聯合報",
+        "date": "2026-12-30",
+        "url": "https://udn.com/news/story/125103/9971190"
+       },
        {
         "title": "劉建國挺蘇治芬戰立委補選！9鄉鎮競選總部不撤、人馬原地待命",
         "publisher": "Yahoo新聞（媒體轉載）",
@@ -3232,18 +3034,6 @@
         "publisher": "自由時報",
         "date": "2026-12-23",
         "url": "https://news.ltn.com.tw/news/politics/breakingnews/5681949"
-       },
-       {
-        "title": "民進黨立委補選討論名單曝光！翁章梁、蘇治芬幾乎確定出線、王義川參戰機率高",
-        "publisher": "Newtalk新聞",
-        "date": "2026-12-24",
-        "url": "https://newtalk.tw/news/view/2026-12-24/1078521"
-       },
-       {
-        "title": "幕後》民進黨8席立委補選 這些選區恐成破口",
-        "publisher": "中時新聞網",
-        "date": "2026-12-19",
-        "url": "https://www.chinatimes.com/realtimenews/20261219003181-260407"
        }
       ]
      },
@@ -3291,6 +3081,27 @@
         "url": "https://news.nextapple.com/politics/20261228/22CB5896E922F282ED9DD8895C9143FE"
        }
       ]
+     },
+     {
+      "name": "顏婉儒",
+      "party": "KMT",
+      "status": "declared",
+      "background": "31歲，前縣議員顏忠義之女、曾任其秘書；國民黨擬徵召，本人12/30證實願意接受挑戰、正積極爭取，尚未正式提名",
+      "points": [],
+      "sources": [
+       {
+        "title": "雲林山線立委補選 國民黨31歲美女刺客對決蘇治芬",
+        "publisher": "聯合報",
+        "date": "2026-12-30",
+        "url": "https://udn.com/news/story/125103/9971668"
+       },
+       {
+        "title": "藍營擬派「美女刺客」戰雲林！31歲政二代證實：正積極爭取",
+        "publisher": "ETtoday新聞雲",
+        "date": "2026-12-30",
+        "url": "https://www.ettoday.net/news/20261230/3297409.htm"
+       }
+      ]
      }
     ],
     "sources": [
@@ -3325,10 +3136,22 @@
      {
       "name": "翁章梁",
       "party": "DPP",
-      "status": "reported",
-      "background": "卸任嘉義縣長（英系）；縣長蔡易餘、立委陳冠廷12/28公開懇請民進黨徵召，待12/30中執會",
+      "status": "nominee",
+      "background": "前嘉義縣長；12/30民進黨中執會通過徵召",
       "points": [],
       "sources": [
+       {
+        "title": "劉方慈選台中！民進黨今正式提名7選將戰立委補選",
+        "publisher": "中時新聞網",
+        "date": "2026-12-30",
+        "url": "https://www.chinatimes.com/realtimenews/20261230003448-260407"
+       },
+       {
+        "title": "民進黨通過7立委補選名單 賴清德讚劉方慈客觀溫暖有國際觀",
+        "publisher": "聯合報",
+        "date": "2026-12-30",
+        "url": "https://udn.com/news/story/125103/9971190"
+       },
        {
         "title": "民進黨立委補選協調小組29日再開會 30日中執會提名",
         "publisher": "中央社",
@@ -3340,39 +3163,27 @@
         "publisher": "自由時報",
         "date": "2026-12-23",
         "url": "https://news.ltn.com.tw/news/politics/breakingnews/5681949"
-       },
-       {
-        "title": "綠立委補選名單月底拍板！陳世凱被點名戰台中 台南再陷「賴妃之爭」",
-        "publisher": "TVBS新聞網",
-        "date": "2026-12-23",
-        "url": "https://news.tvbs.com.tw/politics/4069687"
-       },
-       {
-        "title": "民進黨7席、國民黨1席立委補選戰開打！藍綠白潛在接班人選一次看",
-        "publisher": "NOWnews今日新聞",
-        "date": "2026-11-29",
-        "url": "https://www.nownews.com/news/6896699"
-       },
-       {
-        "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
-        "publisher": "今周刊",
-        "date": "2026-11-29",
-        "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
        }
       ]
      },
      {
-      "name": "黃貞瑜",
-      "party": "DPP",
+      "name": "吳品叡",
+      "party": "IND",
       "status": "reported",
-      "background": "嘉義縣農會總幹事，地方點名（NOWnews列於綠營討論）",
+      "background": "2026以無黨籍參選嘉義縣長；鄭麗文12/30公開肯定並鼓勵，本人尚未表態",
       "points": [],
       "sources": [
        {
-        "title": "民進黨7席、國民黨1席立委補選戰開打！藍綠白潛在接班人選一次看",
-        "publisher": "NOWnews今日新聞",
-        "date": "2026-11-29",
-        "url": "https://www.nownews.com/news/6896699"
+        "title": "立委補選進最後作業 鄭麗文曝2人得到肯定",
+        "publisher": "鏡週刊（三立）",
+        "date": "2026-12-30",
+        "url": "https://www.mirrormedia.mg/external/setn_1964224"
+       },
+       {
+        "title": "立委補選！鄭麗文宣布加速作業公布人選　民眾黨：柯莉絲汀有意選嘉義市",
+        "publisher": "知新聞",
+        "date": "2026-12-30",
+        "url": "https://www.knews.com.tw/news/52819C628BDE6AE694CBB81C8249C2A8"
        }
       ]
      }
@@ -3395,12 +3206,51 @@
     "reason": "當選嘉義市長",
     "candidates": [
      {
+      "name": "曾錦源",
+      "party": "DPP",
+      "status": "nominee",
+      "background": "律師；12/30民進黨中執會通過徵召",
+      "points": [],
+      "sources": [
+       {
+        "title": "劉方慈選台中！民進黨今正式提名7選將戰立委補選",
+        "publisher": "中時新聞網",
+        "date": "2026-12-30",
+        "url": "https://www.chinatimes.com/realtimenews/20261230003448-260407"
+       },
+       {
+        "title": "民進黨通過7立委補選名單 賴清德讚劉方慈客觀溫暖有國際觀",
+        "publisher": "聯合報",
+        "date": "2026-12-30",
+        "url": "https://udn.com/news/story/125103/9971190"
+       },
+       {
+        "title": "綠營立委補選盤點人選 蘇治芬翁章梁陳世凱獲點名",
+        "publisher": "自由時報",
+        "date": "2026-12-23",
+        "url": "https://news.ltn.com.tw/news/politics/breakingnews/5681949"
+       },
+       {
+        "title": "民進黨立委補選討論名單曝光！翁章梁、蘇治芬幾乎確定出線、王義川參戰機率高",
+        "publisher": "Newtalk新聞",
+        "date": "2026-12-24",
+        "url": "https://newtalk.tw/news/view/2026-12-24/1078521"
+       }
+      ]
+     },
+     {
       "name": "黃敏惠",
       "party": "KMT",
       "status": "reported",
-      "background": "卸任嘉義市長、前立委；鄭麗文12月1日當面邀請參選，黃敏惠回應會認真思考，尚未表態",
+      "background": "卸任嘉義市長、前立委；鄭麗文12月1日當面邀請參選，黃敏惠回應會認真思考，尚未表態；鄭麗文12/30稱對她「有最高的期待」，本人尚未表態參選",
       "points": [],
       "sources": [
+       {
+        "title": "立委補選！鄭麗文宣布加速作業公布人選　民眾黨：柯莉絲汀有意選嘉義市",
+        "publisher": "知新聞",
+        "date": "2026-12-30",
+        "url": "https://www.knews.com.tw/news/52819C628BDE6AE694CBB81C8249C2A8"
+       },
        {
         "title": "國民黨中常委建言徵召五虎將戰立委補選 鄭麗文徵詢黃敏惠",
         "publisher": "中華日報",
@@ -3443,92 +3293,23 @@
       ]
      },
      {
-      "name": "陳澤嘉",
-      "party": "DPP",
-      "status": "reported",
-      "background": "律師；中央社12/27稱呼聲較高，並引述媒體報導稱賴清德曾約見、希望他參選；因手上訴訟案件與尊重蔡碧仲，尚未明確表態",
+      "name": "柯莉絲汀",
+      "party": "TPP",
+      "status": "declared",
+      "background": "網紅，2026以無黨籍參選嘉義市議員未當選；12/30表態爭取民眾黨提名，民眾黨1/6再討論",
       "points": [],
       "sources": [
        {
-        "title": "立委補選下周登記…綠29日討論 藍見招拆招 白搶亮牌",
-        "publisher": "聯合報",
-        "date": "2026-12-29",
-        "url": "https://udn.com/news/story/125103/9967399"
+        "title": "立委補選！鄭麗文宣布加速作業公布人選　民眾黨：柯莉絲汀有意選嘉義市",
+        "publisher": "知新聞",
+        "date": "2026-12-30",
+        "url": "https://www.knews.com.tw/news/52819C628BDE6AE694CBB81C8249C2A8"
        },
        {
-        "title": "區域立委補選名單浮現　民進黨30日中執會提名",
+        "title": "黃國昌：台南嘉義立委補選有人爭取提名　民眾黨持續評估",
         "publisher": "中央社",
-        "date": "2026-12-27",
-        "url": "https://www.cna.com.tw/news/aipl/202612270103.aspx"
-       },
-       {
-        "title": "綠營立委補選盤點人選 蘇治芬翁章梁陳世凱獲點名",
-        "publisher": "自由時報",
-        "date": "2026-12-23",
-        "url": "https://news.ltn.com.tw/news/politics/breakingnews/5681949"
-       },
-       {
-        "title": "民進黨立委補選討論名單曝光！翁章梁、蘇治芬幾乎確定出線、王義川參戰機率高",
-        "publisher": "Newtalk新聞",
-        "date": "2026-12-24",
-        "url": "https://newtalk.tw/news/view/2026-12-24/1078521"
-       }
-      ]
-     },
-     {
-      "name": "曾錦源",
-      "party": "DPP",
-      "status": "reported",
-      "background": "律師；列入民進黨協調小組12/23討論",
-      "points": [],
-      "sources": [
-       {
-        "title": "綠營立委補選盤點人選 蘇治芬翁章梁陳世凱獲點名",
-        "publisher": "自由時報",
-        "date": "2026-12-23",
-        "url": "https://news.ltn.com.tw/news/politics/breakingnews/5681949"
-       },
-       {
-        "title": "民進黨立委補選討論名單曝光！翁章梁、蘇治芬幾乎確定出線、王義川參戰機率高",
-        "publisher": "Newtalk新聞",
-        "date": "2026-12-24",
-        "url": "https://newtalk.tw/news/view/2026-12-24/1078521"
-       }
-      ]
-     },
-     {
-      "name": "蔡碧仲",
-      "party": "DPP",
-      "status": "reported",
-      "background": "前法務部次長；列入民進黨協調小組12/23討論",
-      "points": [],
-      "sources": [
-       {
-        "title": "民進黨立委補選討論名單曝光！翁章梁、蘇治芬幾乎確定出線、王義川參戰機率高",
-        "publisher": "Newtalk新聞",
-        "date": "2026-12-24",
-        "url": "https://newtalk.tw/news/view/2026-12-24/1078521"
-       }
-      ]
-     },
-     {
-      "name": "黃露慧",
-      "party": "DPP",
-      "status": "reported",
-      "background": "嘉義市議員（六連霸）；有意爭取，但民進黨原則上盡量不徵召甫當選的議員",
-      "points": [],
-      "sources": [
-       {
-        "title": "綠營立委補選盤點人選 蘇治芬翁章梁陳世凱獲點名",
-        "publisher": "自由時報",
-        "date": "2026-12-23",
-        "url": "https://news.ltn.com.tw/news/politics/breakingnews/5681949"
-       },
-       {
-        "title": "民進黨立委補選討論名單曝光！翁章梁、蘇治芬幾乎確定出線、王義川參戰機率高",
-        "publisher": "Newtalk新聞",
-        "date": "2026-12-24",
-        "url": "https://newtalk.tw/news/view/2026-12-24/1078521"
+        "date": "2026-12-30",
+        "url": "https://www.cna.com.tw/news/aipl/202612300220.aspx"
        }
       ]
      }
@@ -3557,117 +3338,24 @@
     "reason": "當選臺南市長",
     "candidates": [
      {
-      "name": "陳怡珍",
-      "party": "DPP",
-      "status": "reported",
-      "background": "臺南市議員、陳亭妃胞妹，未爭取議員連任；12/23報導稱陳亭妃已代為表示她將出國遊學",
-      "points": [],
-      "sources": [
-       {
-        "title": "台南立委補選熱！白營傳黨代表欲參戰 藍營：人選近日出爐",
-        "publisher": "Yahoo新聞（媒體轉載）",
-        "date": "2026-12-23",
-        "url": "https://tw.news.yahoo.com/%E5%8F%B0%E5%8D%97%E7%AB%8B%E5%A7%94%E8%A3%9C%E9%81%B8%E7%86%B1-%E7%99%BD%E7%87%9F%E5%82%B3%E9%BB%A8%E4%BB%A3%E8%A1%A8%E6%AC%B2%E5%8F%83%E6%88%B0-%E8%97%8D%E7%87%9F-%E4%BA%BA%E9%81%B8%E8%BF%91%E6%97%A5%E5%87%BA%E7%88%90-062840498.html"
-       },
-       {
-        "title": "民進黨7席、國民黨1席立委補選戰開打！藍綠白潛在接班人選一次看",
-        "publisher": "NOWnews今日新聞",
-        "date": "2026-11-29",
-        "url": "https://www.nownews.com/news/6896699"
-       },
-       {
-        "title": "九合一延長賽！立委補選8席次牽動國會版圖 綠委：藍白合是場硬戰",
-        "publisher": "台視新聞",
-        "date": "2026-11-30",
-        "url": "https://news.ttv.com.tw/news/11511300030500N"
-       }
-      ]
-     },
-     {
-      "name": "林飛帆",
-      "party": "DPP",
-      "status": "reported",
-      "background": "國安會副秘書長",
-      "points": [],
-      "sources": [
-       {
-        "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
-        "publisher": "今周刊",
-        "date": "2026-11-29",
-        "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
-       }
-      ]
-     },
-     {
-      "name": "陳柏惟",
-      "party": "DPP",
-      "status": "reported",
-      "background": "前立委（今周刊列為綠營人選）",
-      "points": [],
-      "sources": [
-       {
-        "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
-        "publisher": "今周刊",
-        "date": "2026-11-29",
-        "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
-       }
-      ]
-     },
-     {
       "name": "王義川",
       "party": "DPP",
-      "status": "reported",
-      "background": "不分區立委；民進黨協調小組12/23會中呼聲較高，待賴清德裁決。本人12月11日稱有心理準備",
+      "status": "nominee",
+      "background": "民進黨不分區立委；12/30民進黨中執會通過徵召",
       "points": [],
       "sources": [
        {
-        "title": "綠營立委補選盤點人選 蘇治芬翁章梁陳世凱獲點名",
-        "publisher": "自由時報",
-        "date": "2026-12-23",
-        "url": "https://news.ltn.com.tw/news/politics/breakingnews/5681949"
-       },
-       {
-        "title": "民進黨立委補選討論名單曝光！翁章梁、蘇治芬幾乎確定出線、王義川參戰機率高",
-        "publisher": "Newtalk新聞",
-        "date": "2026-12-24",
-        "url": "https://newtalk.tw/news/view/2026-12-24/1078521"
-       },
-       {
-        "title": "參與立委補選？王義川：有心理準備、不分區終究要投入選舉",
-        "publisher": "中央社",
-        "date": "2026-12-11",
-        "url": "https://www.cna.com.tw/news/aipl/202612110080.aspx"
-       },
-       {
-        "title": "幕後》民進黨8席立委補選 這些選區恐成破口",
+        "title": "劉方慈選台中！民進黨今正式提名7選將戰立委補選",
         "publisher": "中時新聞網",
-        "date": "2026-12-19",
-        "url": "https://www.chinatimes.com/realtimenews/20261219003181-260407"
-       }
-      ]
-     },
-     {
-      "name": "李文正",
-      "party": "DPP",
-      "status": "reported",
-      "background": "前臺南市議員；Newtalk報導列入民進黨協調小組12/23討論",
-      "points": [],
-      "sources": [
+        "date": "2026-12-30",
+        "url": "https://www.chinatimes.com/realtimenews/20261230003448-260407"
+       },
        {
-        "title": "民進黨立委補選討論名單曝光！翁章梁、蘇治芬幾乎確定出線、王義川參戰機率高",
-        "publisher": "Newtalk新聞",
-        "date": "2026-12-24",
-        "url": "https://newtalk.tw/news/view/2026-12-24/1078521"
-       }
-      ]
-     },
-     {
-      "name": "黃偉哲",
-      "party": "DPP",
-      "status": "reported",
-      "background": "卸任臺南市長；民進黨協調小組有成員建議列入，也有與會者認為應尊重本人意願",
-      "points": [],
-      "sources": [
+        "title": "民進黨通過7立委補選名單 賴清德讚劉方慈客觀溫暖有國際觀",
+        "publisher": "聯合報",
+        "date": "2026-12-30",
+        "url": "https://udn.com/news/story/125103/9971190"
+       },
        {
         "title": "綠營立委補選盤點人選 蘇治芬翁章梁陳世凱獲點名",
         "publisher": "自由時報",
@@ -3779,78 +3467,24 @@
     "reason": "當選高雄市長",
     "candidates": [
      {
-      "name": "鄭光峰",
-      "party": "DPP",
-      "status": "declared",
-      "background": "高雄市議員；12/21宣布參加補選（尚未獲提名）",
-      "points": [],
-      "sources": [
-       {
-        "title": "高雄市立委補選 民進黨高雄市議員鄭光峰宣布參加",
-        "publisher": "中央社",
-        "date": "2026-12-21",
-        "url": "https://www.cna.com.tw/news/aipl/202612210114.aspx"
-       },
-       {
-        "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
-        "publisher": "今周刊",
-        "date": "2026-11-29",
-        "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
-       }
-      ]
-     },
-     {
-      "name": "簡煥宗",
-      "party": "DPP",
-      "status": "reported",
-      "background": "高雄市議員",
-      "points": [],
-      "sources": [
-       {
-        "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
-        "publisher": "今周刊",
-        "date": "2026-11-29",
-        "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
-       }
-      ]
-     },
-     {
-      "name": "林智鴻",
-      "party": "DPP",
-      "status": "reported",
-      "background": "高雄市議員",
-      "points": [],
-      "sources": [
-       {
-        "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
-        "publisher": "今周刊",
-        "date": "2026-11-29",
-        "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
-       }
-      ]
-     },
-     {
-      "name": "林浤澤",
-      "party": "DPP",
-      "status": "reported",
-      "background": "市議員，議員初選落選，傳有意爭取",
-      "points": [],
-      "sources": [
-       {
-        "title": "立委補選8席次！選完縣市長3個月後硬仗開打，哪些區域要補選、藍綠可能接棒人選…流程、日程一次看",
-        "publisher": "今周刊",
-        "date": "2026-11-29",
-        "url": "https://www.businesstoday.com.tw/article/category/183027/post/202611290011/"
-       }
-      ]
-     },
-     {
       "name": "高閔琳",
       "party": "DPP",
-      "status": "reported",
-      "background": "前高雄市觀光局長；中央社12/27稱呼聲高，待民進黨12/30中執會",
+      "status": "nominee",
+      "background": "前高雄市觀光局長；12/30民進黨中執會通過徵召",
       "points": [],
       "sources": [
+       {
+        "title": "劉方慈選台中！民進黨今正式提名7選將戰立委補選",
+        "publisher": "中時新聞網",
+        "date": "2026-12-30",
+        "url": "https://www.chinatimes.com/realtimenews/20261230003448-260407"
+       },
+       {
+        "title": "民進黨通過7立委補選名單 賴清德讚劉方慈客觀溫暖有國際觀",
+        "publisher": "聯合報",
+        "date": "2026-12-30",
+        "url": "https://udn.com/news/story/125103/9971190"
+       },
        {
         "title": "區域立委補選名單浮現　民進黨30日中執會提名",
         "publisher": "中央社",
@@ -3862,33 +3496,6 @@
         "publisher": "自由時報",
         "date": "2026-12-23",
         "url": "https://news.ltn.com.tw/news/politics/breakingnews/5681949"
-       },
-       {
-        "title": "民進黨立委補選討論名單曝光！翁章梁、蘇治芬幾乎確定出線、王義川參戰機率高",
-        "publisher": "Newtalk新聞",
-        "date": "2026-12-24",
-        "url": "https://newtalk.tw/news/view/2026-12-24/1078521"
-       },
-       {
-        "title": "民進黨7席、國民黨1席立委補選戰開打！藍綠白潛在接班人選一次看",
-        "publisher": "NOWnews今日新聞",
-        "date": "2026-11-29",
-        "url": "https://www.nownews.com/news/6896699"
-       }
-      ]
-     },
-     {
-      "name": "黃彥毓",
-      "party": "DPP",
-      "status": "reported",
-      "background": "前民進黨高雄市黨部主委，前鎮小港議員初選落選",
-      "points": [],
-      "sources": [
-       {
-        "title": "民進黨7席、國民黨1席立委補選戰開打！藍綠白潛在接班人選一次看",
-        "publisher": "NOWnews今日新聞",
-        "date": "2026-11-29",
-        "url": "https://www.nownews.com/news/6896699"
        }
       ]
      },

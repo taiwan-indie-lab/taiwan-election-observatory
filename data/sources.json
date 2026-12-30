@@ -39,6 +39,24 @@
   },
   {
    "category": "poll",
+   "name": "TVBS 民調中心（2026/12 下旬）",
+   "url": "https://news.tvbs.com.tw/politics/4072717",
+   "stance": "賴清德施政滿意 40%、不滿意 46%；信任 43%、不信任 48%。沒有問 2028 對決"
+  },
+  {
+   "category": "poll",
+   "name": "台灣民心調查／戴立安（2026/12）",
+   "url": "https://newtalk.tw/news/view/2026-12-28/1079047",
+   "stance": "賴清德執政滿意 48.0%、不滿意 43.0%；認為經濟不好的 54.3%。查到的報導沒有 2028 對決數字"
+  },
+  {
+   "category": "poll",
+   "name": "艾普羅／新國會智庫（2026/12，國民黨立院黨團共同發布）",
+   "url": "https://www.storm.mg/article/11195145",
+   "stance": "2028「換黨做做看」42.6%、民進黨繼續執政 35.0%；政黨支持 綠34.4／藍17.4／白13.9。政黨陣營委託，題目不是候選人對決，不列入模型"
+  },
+  {
+   "category": "poll",
    "name": "震傳媒／山水民調（2026/8）",
    "url": "https://www.storm.mg/article/11157853",
    "stance": "藍營人選：蔣20.4、韓18.9、盧16.6、鄭4.3"
@@ -180,6 +198,12 @@
    "name": "史汀生中心（Stimson Center）：Taiwan's Local Elections Have Limited Implications for Its Upcoming Presidential Race",
    "url": "https://www.stimson.org/2026/taiwans-local-elections-have-limited-implications-for-its-upcoming-presidential-race/",
    "stance": "2026-12-04：地方選舉對總統選舉的預測力向來不佳，影響間接而有限；盧秀燕因台中失守受損，但仍是國民黨最可能人選；蔣萬安連任後表示要做滿任期"
+  },
+  {
+   "category": "academic",
+   "name": "張佑宗：誰能撼動賴清德的2028？（美麗島電子報 2026/12/29）",
+   "url": "https://tw.news.yahoo.com/%E8%AA%B0%E8%83%BD%E6%92%BC%E5%8B%95%E8%B3%B4%E6%B8%85%E5%BE%B7%E7%9A%842028%EF%BC%9F-021353147.html",
+   "stance": "以美麗島 12 月民調分析：經濟評價跌到年度最低，但國民黨內還沒有能與賴清德勢均力敵的人選"
   }
  ]
 }

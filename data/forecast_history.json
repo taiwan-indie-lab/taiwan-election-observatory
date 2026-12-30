@@ -695,6 +695,34 @@
     "p": 58.0,
     "model": "gemini-3.5-flash"
    }
+  },
+  {
+   "date": "2026-12-31",
+   "model_version": "v1.8",
+   "p_dpp": 80.3,
+   "core": 52.13,
+   "signals": {
+    "fund": 47.94,
+    "poll": 61.12,
+    "appr": 48.75,
+    "local": 51.01,
+    "acad": 58.75
+   },
+   "weights": {
+    "fund": 0.315,
+    "poll": 0.18,
+    "appr": 0.225,
+    "local": 0.18,
+    "acad": 0.1
+   },
+   "approval_avg": 46.42,
+   "p_dpp_majority": 82.1,
+   "dpp_seats": 67.0,
+   "claude_judgment": 71.0,
+   "second_ai": {
+    "p": 57.5,
+    "model": "gemini-3.5-flash"
+   }
   }
  ]
 }
