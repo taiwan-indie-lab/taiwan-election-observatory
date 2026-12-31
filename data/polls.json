@@ -187,6 +187,26 @@
       "metric_type": "governance"
     },
     {
+      "pollster": "TVBS 民調中心",
+      "field_start": "2026-08-31",
+      "field_end": "2026-09-02",
+      "n": 1127,
+      "method": "市話後四碼＋手機後五碼隨機抽樣雙底冊，人員電話訪問（市話 553＋手機 574）；加權；全國 20 歲以上，95% 信心水準誤差 ±2.9%",
+      "metric": "賴清德施政滿意度",
+      "value": 39.0,
+      "extra": {
+        "不滿意": 38.0,
+        "沒有意見": 22.0
+      },
+      "verified": true,
+      "verified_on": "2027-01-01",
+      "executed_by": "TVBS",
+      "commissioned_by": "TVBS（自費）",
+      "url": "https://www.storm.mg/article/11162032",
+      "_note": "2027-01-01 補收：由 12 月報導的「較 9 月」回頭找到；風傳媒與上報（PChome 轉載）兩篇報導的期間、樣本數、數字一致",
+      "metric_type": "governance"
+    },
+    {
       "pollster": "美麗島電子報 國政民調",
       "field_start": "2026-07-28",
       "field_end": "2026-07-30",
